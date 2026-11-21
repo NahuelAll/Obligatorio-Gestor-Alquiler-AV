@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmRegistro));
             btnCerrar = new Button();
             textBoxCorreo = new TextBox();
             RegistroTitulo = new Label();
@@ -39,64 +40,68 @@
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(61, 284);
+            btnCerrar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            btnCerrar.Location = new Point(107, 255);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(102, 24);
-            btnCerrar.TabIndex = 0;
+            btnCerrar.Size = new Size(91, 35);
+            btnCerrar.TabIndex = 7;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
             // 
             // textBoxCorreo
             // 
-            textBoxCorreo.Location = new Point(61, 110);
+            textBoxCorreo.Location = new Point(68, 88);
             textBoxCorreo.Name = "textBoxCorreo";
-            textBoxCorreo.Size = new Size(252, 23);
-            textBoxCorreo.TabIndex = 1;
+            textBoxCorreo.PlaceholderText = "usuario@gmail.com";
+            textBoxCorreo.Size = new Size(325, 23);
+            textBoxCorreo.TabIndex = 3;
             // 
             // RegistroTitulo
             // 
             RegistroTitulo.AutoSize = true;
-            RegistroTitulo.Font = new Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            RegistroTitulo.Location = new Point(128, 23);
+            RegistroTitulo.Font = new Font("Arial Black", 14.25F, FontStyle.Bold);
+            RegistroTitulo.Location = new Point(171, 9);
             RegistroTitulo.Name = "RegistroTitulo";
-            RegistroTitulo.Size = new Size(110, 29);
-            RegistroTitulo.TabIndex = 2;
+            RegistroTitulo.Size = new Size(100, 27);
+            RegistroTitulo.TabIndex = 1;
             RegistroTitulo.Text = "Registro";
             RegistroTitulo.TextAlign = ContentAlignment.TopCenter;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(61, 88);
+            label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            label1.Location = new Point(68, 64);
             label1.Name = "label1";
-            label1.Size = new Size(48, 19);
-            label1.TabIndex = 3;
-            label1.Text = "E-mail";
+            label1.Size = new Size(151, 21);
+            label1.TabIndex = 2;
+            label1.Text = "Correo Electronico:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(61, 165);
+            label2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            label2.Location = new Point(68, 170);
             label2.Name = "label2";
-            label2.Size = new Size(78, 19);
-            label2.TabIndex = 5;
-            label2.Text = "Contraseña";
+            label2.Size = new Size(96, 21);
+            label2.TabIndex = 4;
+            label2.Text = "Contraseña:";
             // 
             // textBoxContraseña
             // 
-            textBoxContraseña.Location = new Point(61, 187);
+            textBoxContraseña.Location = new Point(68, 194);
             textBoxContraseña.Name = "textBoxContraseña";
-            textBoxContraseña.Size = new Size(252, 23);
-            textBoxContraseña.TabIndex = 4;
+            textBoxContraseña.PlaceholderText = "contraseña";
+            textBoxContraseña.Size = new Size(325, 23);
+            textBoxContraseña.TabIndex = 5;
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(211, 284);
+            btnRegistrar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            btnRegistrar.Location = new Point(260, 255);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(102, 24);
+            btnRegistrar.Size = new Size(91, 35);
             btnRegistrar.TabIndex = 6;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
@@ -106,7 +111,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(379, 366);
+            ClientSize = new Size(456, 357);
             Controls.Add(btnRegistrar);
             Controls.Add(label2);
             Controls.Add(textBoxContraseña);
@@ -114,9 +119,12 @@
             Controls.Add(RegistroTitulo);
             Controls.Add(textBoxCorreo);
             Controls.Add(btnCerrar);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FrmRegistro";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Registro";
             ResumeLayout(false);
             PerformLayout();
         }
