@@ -6,7 +6,7 @@ namespace AV.Entities.Clientes
 {
     public abstract class Cliente
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public required string Email { get; set; }
         public required string Telefono { get; set; }
     }

@@ -6,19 +6,18 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace AVManager.Desktop
+namespace AVManager.Desktop.Evento
 {
-    public partial class FrmAgregarEvento : Form
+    public partial class FrmEvento : Form
     {
-        public FrmAgregarEvento()
+        public FrmEvento()
         {
             InitializeComponent();
         }
-        private int digitosColocados = 0;
 
-        private void dtpHoraInicio_ValueChanged(object sender, EventArgs e)
+        private void btnAgregarEvento_Click(object sender, EventArgs e)
         {
-
+            new FrmAgregarEvento().Show();
         }
     }
 }

@@ -16,6 +16,10 @@ namespace AVManager.Desktop
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
+
+            if (String.IsNullOrEmpty(textBoxCorreo.Text) || String.IsNullOrEmpty(textBoxContraseña.Text))
+                MessageBox.Show("Complete todos los campos","error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+
             List<Administrador> admins = GestorAdmins.LeerAdmin();
             if(admins == null)
             {

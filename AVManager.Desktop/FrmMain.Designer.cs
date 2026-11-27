@@ -34,7 +34,7 @@
             btnEquipo = new Button();
             btnEvento = new Button();
             btnSolicitud = new Button();
-            btnPago = new Button();
+            btnPagos = new Button();
             btnCerrar = new Button();
             SuspendLayout();
             // 
@@ -81,7 +81,7 @@
             btnEquipo.TabIndex = 3;
             btnEquipo.Text = "Equipo";
             btnEquipo.UseVisualStyleBackColor = false;
-            btnEquipo.Click += button1_Click;
+            btnEquipo.Click += btnEquipo_Click;
             // 
             // btnEvento
             // 
@@ -94,6 +94,7 @@
             btnEvento.TabIndex = 4;
             btnEvento.Text = "Evento";
             btnEvento.UseVisualStyleBackColor = false;
+            btnEvento.Click += btnEvento_Click;
             // 
             // btnSolicitud
             // 
@@ -106,19 +107,20 @@
             btnSolicitud.TabIndex = 5;
             btnSolicitud.Text = "Solicitud";
             btnSolicitud.UseVisualStyleBackColor = false;
-            btnSolicitud.Click += button3_Click;
+            btnSolicitud.Click += btnSolicitud_Click;
             // 
-            // btnPago
+            // btnPagos
             // 
-            btnPago.BackColor = Color.PaleGreen;
-            btnPago.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPago.ForeColor = SystemColors.ControlText;
-            btnPago.Location = new Point(35, 614);
-            btnPago.Name = "btnPago";
-            btnPago.Size = new Size(187, 26);
-            btnPago.TabIndex = 7;
-            btnPago.Text = "Pago";
-            btnPago.UseVisualStyleBackColor = false;
+            btnPagos.BackColor = Color.PaleGreen;
+            btnPagos.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPagos.ForeColor = SystemColors.ControlText;
+            btnPagos.Location = new Point(35, 614);
+            btnPagos.Name = "btnPagos";
+            btnPagos.Size = new Size(187, 26);
+            btnPagos.TabIndex = 7;
+            btnPagos.Text = "Pago";
+            btnPagos.UseVisualStyleBackColor = false;
+            btnPagos.Click += btnPagos_Click;
             // 
             // btnCerrar
             // 
@@ -138,7 +140,7 @@
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(1367, 829);
             Controls.Add(btnCerrar);
-            Controls.Add(btnPago);
+            Controls.Add(btnPagos);
             Controls.Add(btnSolicitud);
             Controls.Add(btnEvento);
             Controls.Add(btnEquipo);
@@ -160,7 +162,7 @@
         private Button btnEquipo;
         private Button btnEvento;
         private Button btnSolicitud;
-        private Button btnPago;
+        private Button btnPagos;
         private Button btnCerrar;
     }
 }

@@ -36,6 +36,13 @@ namespace AVManager.Desktop
                 tbxPassword.Focus();
                 return;
             }
+
+            if(tbxEmail.Text == "admin" && tbxPassword.Text == "1234")
+            {
+                new FrmMain().Show();
+                this.Hide();
+            }
+
         }
 
         private void llblRegister_Link_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

@@ -50,13 +50,14 @@
             // lblAgregarEvento
             // 
             lblAgregarEvento.AutoSize = true;
-            lblAgregarEvento.Font = new Font("Arial Black", 14.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
-            lblAgregarEvento.Location = new Point(12, 9);
+            lblAgregarEvento.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAgregarEvento.Location = new Point(128, 9);
             lblAgregarEvento.Name = "lblAgregarEvento";
             lblAgregarEvento.RightToLeft = RightToLeft.No;
-            lblAgregarEvento.Size = new Size(164, 27);
+            lblAgregarEvento.Size = new Size(197, 32);
             lblAgregarEvento.TabIndex = 1;
-            lblAgregarEvento.Text = "Nuevo Evento:";
+            lblAgregarEvento.Text = "Nuevo Evento";
+            lblAgregarEvento.TextAlign = ContentAlignment.TopCenter;
             // 
             // lblTipo
             // 
@@ -205,6 +206,7 @@
             btnCancelar.TabIndex = 16;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // btnAgregar
             // 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AVManager.Desktop.Evento;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -34,19 +35,29 @@ namespace AVManager.Desktop
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void btnSolicitud_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new FrmSolicitud());
+        }
+
+        private void btnEquipo_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmEquipo());
+        }
+
+        private void btnPagos_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmPagos());
+        }
+
+        private void btnEvento_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmEvento());
         }
     }
 }

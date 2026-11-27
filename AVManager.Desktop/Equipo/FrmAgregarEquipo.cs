@@ -6,18 +6,13 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace AVManager.Desktop
+namespace AVManager.Desktop.Equipo
 {
-    public partial class FrmClientes : Form
+    public partial class FrmAgregarEquipo : Form
     {
-        public FrmClientes()
+        public FrmAgregarEquipo()
         {
             InitializeComponent();
-        }
-
-        private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            
         }
     }
 }
