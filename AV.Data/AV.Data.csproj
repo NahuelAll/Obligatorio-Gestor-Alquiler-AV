@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AV.Entities\AV.Entities.csproj" />
+    <ProjectReference Include="..\AV.Persistencia\AV.Persistencia.csproj" />
   </ItemGroup>
 
 </Project>

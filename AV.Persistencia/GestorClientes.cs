@@ -1,4 +1,6 @@
 ﻿using AV.Entities;
+using AV.Entities.Clientes;
+using AV.Persistencia.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -6,25 +8,38 @@ using System.Text.Json;
 
 namespace AV.Persistencia
 {
-    internal class GestorClientes
+    public class GestorClientes
     {
-        public static void GuardarRegistroAdmin(List<Administrador> listaAdmin)
+        private readonly IClienteRepositorio repositorio;
+
+        public GestorClientes(IClienteRepositorio repositorio)
         {
-            const string PATH = "D:\\Temporal\\library.files\\admin.json";
-            var json = JsonSerializer.Serialize(listaAdmin);
-            File.WriteAllText(PATH, json);
+            this.repositorio = repositorio;
         }
 
-        public static List<Administrador> LeerAdmin()
+        public void GuardarCliente(Cliente cliente)
         {
-            const string PATH = "D:\\Temporal\\library.files\\admin.json";
-            string content;
-            if (!File.Exists(PATH))
-                return null;
-            else
-                content = File.ReadAllText(PATH);
-            List<Administrador> admin = JsonSerializer.Deserialize<List<Administrador>>(content) ?? [];
-            return admin;
+            repositorio.AgregarCliente(cliente);
+        }
+
+        public void ActualizarCliente(Cliente cliente)
+        {
+            repositorio.ActualizarCliente(cliente);
+        }
+
+        public void EliminarCliente(Guid id)
+        {
+            repositorio.EliminarCliente(id);
+        }
+
+        public List<Cliente> LeerClientes()
+        {
+            return repositorio.ObtenerClientes();
+        }
+
+        public Cliente? ObtenerClienteId(Guid id)
+        {
+            return repositorio.ObtenerPorId(id);
         }
     }
 }
