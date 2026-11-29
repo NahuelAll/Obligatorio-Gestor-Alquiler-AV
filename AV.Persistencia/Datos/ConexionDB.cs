@@ -7,11 +7,7 @@ namespace AV.Persistencia.Datos
 {
     public class ConexionDB
     {
-        private readonly string cadenaConexion =
-            @"Server = localhost\SQLEXPRESS;
-                        Database = ObligatorioAlquilerAV;
-                        trusted_Connection = True;
-                        TrustServerCertificate = True;";
+        private readonly string cadenaConexion = @"Data Source=localhost\SQLEXPRESS;Initial Catalog=Obligatorio_Alquiler_AV;Integrated Security=True;Trust Server Certificate=True";
         
         public SqlConnection ObtenerConexion()
         {
