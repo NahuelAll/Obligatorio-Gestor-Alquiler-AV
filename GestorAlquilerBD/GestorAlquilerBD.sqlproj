@@ -64,6 +64,7 @@
   <ItemGroup>
     <Build Include="dbo\Tables\Deposito.sql" />
     <Build Include="dbo\Tables\Proveedor.sql" />
+    <Build Include="dbo\Tables\Cliente_Organizacion.sql" />
     <Build Include="dbo\Tables\Compra.sql" />
     <Build Include="dbo\Tables\TipoEquipo_Compra.sql" />
     <Build Include="dbo\Tables\Equipo.sql" />
@@ -88,7 +89,6 @@
     <Build Include="dbo\Tables\Cliente_Particular.sql" />
     <Build Include="dbo\Tables\Cliente_Empresa.sql" />
     <Build Include="dbo\Tables\Traslado.sql" />
-    <Build Include="dbo\Tables\Cliente_Organizacion.sql" />
     <Build Include="dbo\Tables\Equipo_Traslado.sql" />
     <Build Include="dbo\Tables\Evento.sql" />
     <Build Include="dbo\Tables\Tarifa.sql" />

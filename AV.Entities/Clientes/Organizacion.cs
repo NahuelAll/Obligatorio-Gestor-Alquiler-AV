@@ -4,7 +4,7 @@ using System.Text;
 
 namespace AV.Entities.Clientes
 {
-    public class Organizacion
+    public class Organizacion : Cliente
     {
         public required string RUT { get; set; }
         public required string NombreOrganizacion { get; set; }

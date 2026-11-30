@@ -6,7 +6,7 @@ namespace AV.Entities.Clientes
 {
     public class Empresa : Cliente
     {
-        public int RUT { get; set; }
+        public required string RUT { get; set; }
         public required string RazonSocial { get; set; }
     }
 }
