@@ -1,7 +1,7 @@
 ﻿CREATE TABLE [dbo].[Cliente] (
     [IdCli]    UNIQUEIDENTIFIER NOT NULL,
-    [EmailCli] VARCHAR (100)    NULL,
-    [TelCli]   VARCHAR (20)     NULL,
+    [EmailCli] VARCHAR (100)    NOT NULL,
+    [TelCli]   VARCHAR (20)     NOT NULL,
     PRIMARY KEY CLUSTERED ([IdCli] ASC),
     UNIQUE NONCLUSTERED ([EmailCli] ASC),
     UNIQUE NONCLUSTERED ([TelCli] ASC)

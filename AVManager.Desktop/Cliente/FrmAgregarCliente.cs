@@ -15,7 +15,7 @@ namespace AVManager.Desktop.Cliente
         public FrmAgregarCliente()
         {
             InitializeComponent();
-            cbxResponsable.DataSource = Enum.GetValues(typeof(TipoCliente));
+            cbxTipoCliente.DataSource = Enum.GetValues(typeof(TipoCliente));
         }
 
         
@@ -33,7 +33,7 @@ namespace AVManager.Desktop.Cliente
 
         private void cbxResponsable_SelectedIndexChanged(object sender, EventArgs e)
         {
-            TipoCliente seleccionado = (TipoCliente)cbxResponsable.SelectedItem;
+            TipoCliente seleccionado = (TipoCliente)cbxTipoCliente.SelectedItem;
 
             if (seleccionado == TipoCliente.ClienteParticular)
                 AbrirFormulario(new FrmClienteParticular());

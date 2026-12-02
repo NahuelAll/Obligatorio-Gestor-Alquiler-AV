@@ -29,44 +29,44 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            lblAgregarEvento = new Label();
-            cbxResponsable = new ComboBox();
-            lblResponsable = new Label();
+            lblNuevoCliente = new Label();
+            cbxTipoCliente = new ComboBox();
+            lblTipoCliente = new Label();
             panelAgregarCliente = new Panel();
             tipoEquipoBindingSource = new BindingSource(components);
             ((System.ComponentModel.ISupportInitialize)tipoEquipoBindingSource).BeginInit();
             SuspendLayout();
             // 
-            // lblAgregarEvento
+            // lblNuevoCliente
             // 
-            lblAgregarEvento.AutoSize = true;
-            lblAgregarEvento.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAgregarEvento.Location = new Point(122, 25);
-            lblAgregarEvento.Name = "lblAgregarEvento";
-            lblAgregarEvento.RightToLeft = RightToLeft.No;
-            lblAgregarEvento.Size = new Size(198, 32);
-            lblAgregarEvento.TabIndex = 2;
-            lblAgregarEvento.Text = "Nuevo Cliente";
-            lblAgregarEvento.TextAlign = ContentAlignment.TopCenter;
+            lblNuevoCliente.AutoSize = true;
+            lblNuevoCliente.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNuevoCliente.Location = new Point(122, 25);
+            lblNuevoCliente.Name = "lblNuevoCliente";
+            lblNuevoCliente.RightToLeft = RightToLeft.No;
+            lblNuevoCliente.Size = new Size(198, 32);
+            lblNuevoCliente.TabIndex = 2;
+            lblNuevoCliente.Text = "Nuevo Cliente";
+            lblNuevoCliente.TextAlign = ContentAlignment.TopCenter;
             // 
-            // cbxResponsable
+            // cbxTipoCliente
             // 
-            cbxResponsable.FormattingEnabled = true;
-            cbxResponsable.Location = new Point(84, 86);
-            cbxResponsable.Name = "cbxResponsable";
-            cbxResponsable.Size = new Size(302, 23);
-            cbxResponsable.TabIndex = 4;
-            cbxResponsable.SelectedIndexChanged += cbxResponsable_SelectedIndexChanged;
+            cbxTipoCliente.FormattingEnabled = true;
+            cbxTipoCliente.Location = new Point(84, 86);
+            cbxTipoCliente.Name = "cbxTipoCliente";
+            cbxTipoCliente.Size = new Size(302, 23);
+            cbxTipoCliente.TabIndex = 1;
+            cbxTipoCliente.SelectedIndexChanged += cbxResponsable_SelectedIndexChanged;
             // 
-            // lblResponsable
+            // lblTipoCliente
             // 
-            lblResponsable.AutoSize = true;
-            lblResponsable.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblResponsable.Location = new Point(84, 62);
-            lblResponsable.Name = "lblResponsable";
-            lblResponsable.Size = new Size(123, 21);
-            lblResponsable.TabIndex = 5;
-            lblResponsable.Text = "Tipo de cliente:";
+            lblTipoCliente.AutoSize = true;
+            lblTipoCliente.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTipoCliente.Location = new Point(84, 62);
+            lblTipoCliente.Name = "lblTipoCliente";
+            lblTipoCliente.Size = new Size(123, 21);
+            lblTipoCliente.TabIndex = 5;
+            lblTipoCliente.Text = "Tipo de cliente:";
             // 
             // panelAgregarCliente
             // 
@@ -85,9 +85,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(488, 635);
             Controls.Add(panelAgregarCliente);
-            Controls.Add(lblResponsable);
-            Controls.Add(cbxResponsable);
-            Controls.Add(lblAgregarEvento);
+            Controls.Add(lblTipoCliente);
+            Controls.Add(cbxTipoCliente);
+            Controls.Add(lblNuevoCliente);
             Name = "FrmAgregarCliente";
             Text = "Agregar Cliente";
             ((System.ComponentModel.ISupportInitialize)tipoEquipoBindingSource).EndInit();
@@ -99,9 +99,9 @@
 
         #endregion
 
-        private Label lblAgregarEvento;
-        private ComboBox cbxResponsable;
-        private Label lblResponsable;
+        private Label lblNuevoCliente;
+        private ComboBox cbxTipoCliente;
+        private Label lblTipoCliente;
         private Panel panelAgregarCliente;
         private BindingSource tipoEquipoBindingSource;
     }

@@ -21,76 +21,68 @@ namespace AV.Data.Repositorios
         public void AgregarCliente(Cliente cliente)
         {
             SqlConnection conexiondb = conexion.ObtenerConexion();
+            bool libreError = false;
 
-            conexiondb.Open();
+            if (cliente is not ClienteParticular && cliente is not Empresa && cliente is not Organizacion)
+                throw new Exception("Tipo de cliente no encontrado");
 
-            SqlTransaction transaccion = conexiondb.BeginTransaction();
             try
             {
-                string tipoCliente = "";
+                conexiondb.Open();
 
-                if (cliente is ClienteParticular)
-                    tipoCliente = "PARTICULAR";
-                else if (cliente is Empresa)
-                    tipoCliente = "EMPRESA";
-                else if (cliente is Organizacion)
-                    tipoCliente = "ORGANIZACION";
+                string consulta = @"insert into Cliente (IdCli, EmailCli, TelCli) 
+                                    values (@IdCli, @EmailCli, @TelCli)";
 
-                string consulta = @"insert into Cliente
-                                (IdCli, EmailCli, TelCli, TipoCliente) values (@IdCli, @EmailCli, @TelCli, @TipoCliente)";
-
-                SqlCommand comando = new SqlCommand(consulta, conexiondb, transaccion);
+                SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
                 comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                 comando.Parameters.AddWithValue("@EmailCli", cliente.Email);
                 comando.Parameters.AddWithValue("@TelCli", cliente.Telefono);
-                comando.Parameters.AddWithValue("@TipoCliente", tipoCliente);
-
                 comando.ExecuteNonQuery();
+                libreError = true;
                 
                 if(cliente is ClienteParticular particular)
                 {
-                    consulta = @"insert into ClienteParticular
-                                (IdCli, CI, Nombre, Apellido) values (@IdCli, @CI, @Nombre, @Apellido)";
+                    consulta = @"insert into Cliente_Particular (IdCli_P, CI, NombreCli, ApellidoCli)
+                                values (@IdCli, @CI, @Nombre, @Apellido)";
 
-                    comando = new SqlCommand(consulta, conexiondb, transaccion);
+                    comando = new SqlCommand(consulta, conexiondb);
                     comando.Parameters.AddWithValue("@IdCli", particular.Id);
                     comando.Parameters.AddWithValue("@CI", particular.CI);
                     comando.Parameters.AddWithValue("@Nombre", particular.Nombre);
                     comando.Parameters.AddWithValue("@Apellido", particular.Apellido);
-
-                    comando.ExecuteNonQuery();
                 }
                 else if(cliente is Empresa empresa)
                 {
-                    consulta = @"insert into Empresa
-                                (IdCli, RUT, RazonSocial) values (@IdCli, @RUT, @RazonSocial)";
+                    consulta = @"insert into Cliente_Empresa (IdCli_E, RUT, RazonSocial)
+                                values (@IdCli, @RUT, @RazonSocial)";
 
-                    comando = new SqlCommand(consulta, conexiondb, transaccion);
+                    comando = new SqlCommand(consulta, conexiondb);
                     comando.Parameters.AddWithValue("@IdCli", empresa.Id);
                     comando.Parameters.AddWithValue("@RUT", empresa.RUT);
                     comando.Parameters.AddWithValue("@RazonSocial", empresa.RazonSocial);
-
-                    comando.ExecuteNonQuery();
                 }
                 else if(cliente is Organizacion organizacion)
                 {
-                    consulta = @"insert into Organizacion
-                                (IdCli, RUT, NombreOrganizacion, Proposito) values (@IdCli, @RUT, @NombreOrganizacion, @Proposito)";
+                    consulta = @"insert into Cliente_Organizacion (IdCli_O, RUT, NombreOrganizacion, Proposito)
+                                values (@IdCli, @RUT, @NombreOrganizacion, @Proposito)";
 
-                    comando = new SqlCommand(consulta, conexiondb, transaccion);
+                    comando = new SqlCommand(consulta, conexiondb);
                     comando.Parameters.AddWithValue("@IdCli", organizacion.Id);
                     comando.Parameters.AddWithValue("@RUT", organizacion.RUT);
                     comando.Parameters.AddWithValue("@NombreOrganizacion", organizacion.NombreOrganizacion);
-                    comando.Parameters.AddWithValue("@RazonSocial", organizacion.Proposito);
-
-                    comando.ExecuteNonQuery();
+                    comando.Parameters.AddWithValue("@Proposito", organizacion.Proposito);
                 }
-                transaccion.Commit();
+                comando.ExecuteNonQuery();
             }
             catch(Exception)
             {
-                transaccion.Rollback();
+                if (libreError)
+                {
+                    SqlCommand comando = new SqlCommand("delete from Cliente where IdCli = @IdCli", conexiondb);
+                    comando.Parameters.AddWithValue("@IdCli", cliente.Id);
+                    comando.ExecuteNonQuery();
+                }
                 throw;
             }
             finally
@@ -107,67 +99,79 @@ namespace AV.Data.Repositorios
         public List<Cliente> ObtenerClientes()
         {
             List<Cliente> clientes = new List<Cliente>();
-
+            SqlDataReader? dataReader = null;
             SqlConnection conexiondb = conexion.ObtenerConexion();
-            conexiondb.Open();
-
-            string consulta = "select c.Id, c.Email, c.Telefono, c.TipoCliente, cp.CI, cp.Nombre, cp.Apellido, e.RUT, e.RazonSocial, o.RUT, o.NombreOrganizacion, o.Proposito " +
-                                "FROM Cliente c " +
-                                "left join ClienteParticular cp on c.Id = cp.IdCliente " +
-                                "left join Empresa e on c.Id = e.IdCliente " +
-                                "left join Organizacion o ON c.Id = o.IdCliente";
-            SqlCommand comando = new SqlCommand(consulta, conexiondb);
-            SqlDataReader dataReader = comando.ExecuteReader();
-
-            while (dataReader.Read())
+            try
             {
-                Cliente cliente;
-                string tipo = dataReader.GetString(3);
-                if (tipo == "PARTICULAR")
+                conexiondb.Open();
+
+                string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.IdCli_P, cp.CI, cp.NombreCli, cp.ApellidoCli,
+                                    e.IdCli_E, e.RUT, e.RazonSocial, o.IdCli_O, o.RUT, o.NombreOrganizacion, o.Proposito
+                                    from Cliente c
+                                    left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
+                                    left join Cliente_Empresa e on c.IdCli = e.IdCli_E
+                                    left join Cliente_Organizacion o on c.IdCli = o.IdCli_O";
+                SqlCommand comando = new SqlCommand(consulta, conexiondb);
+                dataReader = comando.ExecuteReader();
+
+                while (dataReader.Read())
                 {
-                    cliente = new ClienteParticular()
+                    Guid id = dataReader.GetGuid(0);
+                    string email = dataReader.GetString(1);
+                    string telefono = dataReader.GetString(2);
+
+                    Cliente cliente;
+                    string tipo = dataReader.GetString(3);
+                    if (tipo == "PARTICULAR")
                     {
-                        Id = dataReader.GetGuid(0),
-                        Email = dataReader.GetString(1),
-                        Telefono = dataReader.GetString(2),
-                        CI = dataReader.GetString(4),
-                        Nombre = dataReader.GetString(5),
-                        Apellido = dataReader.GetString(6),
-                    };
+                        cliente = new ClienteParticular()
+                        {
+                            Id = dataReader.GetGuid(0),
+                            Email = dataReader.GetString(1),
+                            Telefono = dataReader.GetString(2),
+                            CI = dataReader.GetString(4),
+                            Nombre = dataReader.GetString(5),
+                            Apellido = dataReader.GetString(6),
+                        };
+                        clientes.Add(cliente);
+                    }
+                    else if (tipo == "EMPRESA")
+                    {
+                        cliente = new Empresa()
+                        {
+                            Id = dataReader.GetGuid(0),
+                            Email = dataReader.GetString(1),
+                            Telefono = dataReader.GetString(2),
+                            RUT = dataReader.GetString(7),
+                            RazonSocial = dataReader.GetString(8)
+                        };
+                    }
+                    else if (tipo == "ORGANIZACION")
+                    {
+                        cliente = new Organizacion()
+                        {
+                            Id = dataReader.GetGuid(0),
+                            Email = dataReader.GetString(1),
+                            Telefono = dataReader.GetString(2),
+                            RUT = dataReader.GetString(9),
+                            NombreOrganizacion = dataReader.GetString(10),
+                            Proposito = dataReader.GetString(11)
+                        };
+                    }
+                    else
+                    {
+                        throw new Exception("No encontramos el tipo de cliente");
+                    }
+
                     clientes.Add(cliente);
                 }
-                else if(tipo == "EMPRESA")
-                {
-                    cliente = new Empresa()
-                    {
-                        Id = dataReader.GetGuid(0),
-                        Email = dataReader.GetString(1),
-                        Telefono = dataReader.GetString(2),
-                        RUT = dataReader.GetString(7),
-                        RazonSocial = dataReader.GetString(8)
-                    };
-                }
-                else if(tipo =="ORGANIZACION")
-                {
-                    cliente = new Organizacion()
-                    {
-                        Id = dataReader.GetGuid(0),
-                        Email = dataReader.GetString(1),
-                        Telefono = dataReader.GetString(2),
-                        RUT = dataReader.GetString(9),
-                        NombreOrganizacion = dataReader.GetString(10),
-                        Proposito = dataReader.GetString(11)
-                    };
-                }
-                else
-                {
-                    throw new Exception("No encontramos el tipo de cliente");
-                }
-                clientes.Add(cliente);
             }
-            dataReader.Close();
-            conexiondb.Close();
-
+            finally
+            {
+                if (dataReader != null)
+                    dataReader.Close();
+                conexiondb.Close();
+            }
             return clientes;
         }
 
