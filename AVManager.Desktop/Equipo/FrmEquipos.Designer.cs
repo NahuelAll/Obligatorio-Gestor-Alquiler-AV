@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             dataGridView1 = new DataGridView();
-            button1 = new Button();
+            btnAgregarEquipo = new Button();
             button2 = new Button();
             label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -38,19 +38,20 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(26, 121);
+            dataGridView1.Location = new Point(30, 127);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(1027, 411);
             dataGridView1.TabIndex = 0;
             // 
-            // button1
+            // btnAgregarEquipo
             // 
-            button1.Location = new Point(694, 629);
-            button1.Name = "button1";
-            button1.Size = new Size(138, 39);
-            button1.TabIndex = 1;
-            button1.Text = "Agregar Equipo";
-            button1.UseVisualStyleBackColor = true;
+            btnAgregarEquipo.Location = new Point(694, 629);
+            btnAgregarEquipo.Name = "btnAgregarEquipo";
+            btnAgregarEquipo.Size = new Size(138, 39);
+            btnAgregarEquipo.TabIndex = 1;
+            btnAgregarEquipo.Text = "Agregar Equipo";
+            btnAgregarEquipo.UseVisualStyleBackColor = true;
+            btnAgregarEquipo.Click += btnAgregarEquipo_Click;
             // 
             // button2
             // 
@@ -78,7 +79,7 @@
             ClientSize = new Size(1088, 796);
             Controls.Add(label1);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnAgregarEquipo);
             Controls.Add(dataGridView1);
             Name = "FrmEquipo";
             Text = "Form1";
@@ -90,7 +91,7 @@
         #endregion
 
         private DataGridView dataGridView1;
-        private Button button1;
+        private Button btnAgregarEquipo;
         private Button button2;
         private Label label1;
     }

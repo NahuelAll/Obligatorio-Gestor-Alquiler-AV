@@ -16,6 +16,11 @@ namespace AVManager.Desktop
             InitializeComponent();
         }
 
+        //private void MostrarDatos()
+        //{
+        //    dgvClientes.DataSource = ;
+        //}
+
         private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 

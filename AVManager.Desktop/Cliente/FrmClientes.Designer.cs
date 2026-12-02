@@ -28,21 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dataGridView1 = new DataGridView();
+            dgvClientes = new DataGridView();
             label1 = new Label();
             button2 = new Button();
             btnAgregarCliente = new Button();
             button3 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvClientes
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 1;
+            dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvClientes.Location = new Point(30, 127);
+            dgvClientes.Name = "dgvClientes";
+            dgvClientes.Size = new Size(1027, 411);
+            dgvClientes.TabIndex = 1;
             // 
             // label1
             // 
@@ -91,17 +91,17 @@
             Controls.Add(btnAgregarCliente);
             Controls.Add(button2);
             Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvClientes);
             Name = "FrmClientes";
             Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvClientes;
         private Label label1;
         private Button button2;
         private Button btnAgregarCliente;

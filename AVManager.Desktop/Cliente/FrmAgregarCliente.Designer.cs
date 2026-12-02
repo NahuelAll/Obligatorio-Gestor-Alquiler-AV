@@ -89,6 +89,7 @@
             Controls.Add(cbxResponsable);
             Controls.Add(lblAgregarEvento);
             Name = "FrmAgregarCliente";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Agregar Cliente";
             ((System.ComponentModel.ISupportInitialize)tipoEquipoBindingSource).EndInit();
             ResumeLayout(false);

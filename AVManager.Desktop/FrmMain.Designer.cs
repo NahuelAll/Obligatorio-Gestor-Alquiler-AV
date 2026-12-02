@@ -149,6 +149,7 @@
             Controls.Add(btnClientes);
             MaximizeBox = false;
             Name = "FrmMain";
+            StartPosition = FormStartPosition.CenterScreen;
             ResumeLayout(false);
             PerformLayout();
         }

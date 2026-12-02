@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AVManager.Desktop.Equipo;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,6 +14,11 @@ namespace AVManager.Desktop
         public FrmEquipo()
         {
             InitializeComponent();
+        }
+
+        private void btnAgregarEquipo_Click(object sender, EventArgs e)
+        {
+            new FrmAgregarEquipo().Show();
         }
     }
 }

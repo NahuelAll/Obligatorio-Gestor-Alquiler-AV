@@ -38,7 +38,7 @@
             // 
             // button3
             // 
-            button3.Location = new Point(124, 686);
+            button3.Location = new Point(123, 662);
             button3.Name = "button3";
             button3.Size = new Size(138, 39);
             button3.TabIndex = 12;
@@ -47,7 +47,7 @@
             // 
             // button1
             // 
-            button1.Location = new Point(837, 686);
+            button1.Location = new Point(836, 662);
             button1.Name = "button1";
             button1.Size = new Size(138, 39);
             button1.TabIndex = 11;
@@ -56,7 +56,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(467, 686);
+            button2.Location = new Point(466, 662);
             button2.Name = "button2";
             button2.Size = new Size(138, 39);
             button2.TabIndex = 10;
@@ -67,7 +67,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(461, 72);
+            label1.Location = new Point(460, 48);
             label1.Name = "label1";
             label1.Size = new Size(154, 37);
             label1.TabIndex = 9;
@@ -76,7 +76,7 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(31, 151);
+            dataGridView1.Location = new Point(30, 127);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(1027, 411);
             dataGridView1.TabIndex = 8;
