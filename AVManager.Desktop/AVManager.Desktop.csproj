@@ -10,13 +10,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Properties\DataSources\**" />
+    <EmbeddedResource Remove="Properties\DataSources\**" />
+    <None Remove="Properties\DataSources\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\AV.Data\AV.Data.csproj" />
     <ProjectReference Include="..\AV.Entities\AV.Entities.csproj" />
     <ProjectReference Include="..\AV.Persistencia\AV.Persistencia.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Properties\DataSources\" />
+    <Folder Include="Properties\" />
   </ItemGroup>
 
   <ItemGroup>

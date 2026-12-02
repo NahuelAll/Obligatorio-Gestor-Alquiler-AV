@@ -28,127 +28,129 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label2 = new Label();
-            textBox1 = new TextBox();
-            label1 = new Label();
-            textBox2 = new TextBox();
-            label3 = new Label();
-            textBox3 = new TextBox();
-            label4 = new Label();
-            textBox4 = new TextBox();
-            label5 = new Label();
-            textBox5 = new TextBox();
-            button2 = new Button();
-            button1 = new Button();
+            lblEmail = new Label();
+            tbxEmail = new TextBox();
+            lblTel = new Label();
+            tbxTel = new TextBox();
+            lblCi = new Label();
+            tbxCi = new TextBox();
+            lblNombre = new Label();
+            tbxNombre = new TextBox();
+            lblApellido = new Label();
+            tbxApellido = new TextBox();
+            btnCerrar = new Button();
+            btnAgregar = new Button();
             SuspendLayout();
             // 
-            // label2
+            // lblEmail
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label2.ForeColor = Color.AliceBlue;
-            label2.Location = new Point(82, 25);
-            label2.Name = "label2";
-            label2.Size = new Size(151, 21);
-            label2.TabIndex = 6;
-            label2.Text = "Correo Electronico";
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblEmail.ForeColor = Color.AliceBlue;
+            lblEmail.Location = new Point(82, 25);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(151, 21);
+            lblEmail.TabIndex = 1;
+            lblEmail.Text = "Correo Electronico";
             // 
-            // textBox1
+            // tbxEmail
             // 
-            textBox1.Location = new Point(82, 49);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(252, 23);
-            textBox1.TabIndex = 5;
+            tbxEmail.Location = new Point(82, 49);
+            tbxEmail.Name = "tbxEmail";
+            tbxEmail.Size = new Size(252, 23);
+            tbxEmail.TabIndex = 1;
             // 
-            // label1
+            // lblTel
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label1.ForeColor = Color.AliceBlue;
-            label1.Location = new Point(82, 151);
-            label1.Name = "label1";
-            label1.Size = new Size(77, 21);
-            label1.TabIndex = 8;
-            label1.Text = "Telefono";
+            lblTel.AutoSize = true;
+            lblTel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblTel.ForeColor = Color.AliceBlue;
+            lblTel.Location = new Point(82, 151);
+            lblTel.Name = "lblTel";
+            lblTel.Size = new Size(77, 21);
+            lblTel.TabIndex = 3;
+            lblTel.Text = "Telefono";
             // 
-            // textBox2
+            // tbxTel
             // 
-            textBox2.Location = new Point(82, 175);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(252, 23);
-            textBox2.TabIndex = 7;
+            tbxTel.Location = new Point(82, 175);
+            tbxTel.Name = "tbxTel";
+            tbxTel.Size = new Size(252, 23);
+            tbxTel.TabIndex = 3;
             // 
-            // label3
+            // lblCi
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label3.ForeColor = Color.AliceBlue;
-            label3.Location = new Point(82, 92);
-            label3.Name = "label3";
-            label3.Size = new Size(141, 21);
-            label3.TabIndex = 10;
-            label3.Text = "Cedula identidad";
+            lblCi.AutoSize = true;
+            lblCi.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCi.ForeColor = Color.AliceBlue;
+            lblCi.Location = new Point(82, 92);
+            lblCi.Name = "lblCi";
+            lblCi.Size = new Size(141, 21);
+            lblCi.TabIndex = 2;
+            lblCi.Text = "Cedula identidad";
             // 
-            // textBox3
+            // tbxCi
             // 
-            textBox3.Location = new Point(82, 116);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(252, 23);
-            textBox3.TabIndex = 9;
+            tbxCi.Location = new Point(82, 116);
+            tbxCi.Name = "tbxCi";
+            tbxCi.Size = new Size(252, 23);
+            tbxCi.TabIndex = 2;
             // 
-            // label4
+            // lblNombre
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label4.ForeColor = Color.AliceBlue;
-            label4.Location = new Point(82, 218);
-            label4.Name = "label4";
-            label4.Size = new Size(73, 21);
-            label4.TabIndex = 12;
-            label4.Text = "Nombre";
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblNombre.ForeColor = Color.AliceBlue;
+            lblNombre.Location = new Point(82, 218);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(73, 21);
+            lblNombre.TabIndex = 4;
+            lblNombre.Text = "Nombre";
             // 
-            // textBox4
+            // tbxNombre
             // 
-            textBox4.Location = new Point(82, 242);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(252, 23);
-            textBox4.TabIndex = 11;
+            tbxNombre.Location = new Point(82, 242);
+            tbxNombre.Name = "tbxNombre";
+            tbxNombre.Size = new Size(252, 23);
+            tbxNombre.TabIndex = 4;
             // 
-            // label5
+            // lblApellido
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label5.ForeColor = Color.AliceBlue;
-            label5.Location = new Point(82, 291);
-            label5.Name = "label5";
-            label5.Size = new Size(75, 21);
-            label5.TabIndex = 14;
-            label5.Text = "Apellido";
+            lblApellido.AutoSize = true;
+            lblApellido.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblApellido.ForeColor = Color.AliceBlue;
+            lblApellido.Location = new Point(82, 291);
+            lblApellido.Name = "lblApellido";
+            lblApellido.Size = new Size(75, 21);
+            lblApellido.TabIndex = 5;
+            lblApellido.Text = "Apellido";
             // 
-            // textBox5
+            // tbxApellido
             // 
-            textBox5.Location = new Point(82, 315);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(252, 23);
-            textBox5.TabIndex = 13;
+            tbxApellido.Location = new Point(82, 315);
+            tbxApellido.Name = "tbxApellido";
+            tbxApellido.Size = new Size(252, 23);
+            tbxApellido.TabIndex = 5;
             // 
-            // button2
+            // btnCerrar
             // 
-            button2.Location = new Point(82, 372);
-            button2.Name = "button2";
-            button2.Size = new Size(101, 35);
-            button2.TabIndex = 16;
-            button2.Text = "Cerrar";
-            button2.UseVisualStyleBackColor = true;
+            btnCerrar.Location = new Point(82, 372);
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Size = new Size(101, 35);
+            btnCerrar.TabIndex = 7;
+            btnCerrar.Text = "Cerrar";
+            btnCerrar.UseVisualStyleBackColor = true;
+            btnCerrar.Click += btnCerrar_Click;
             // 
-            // button1
+            // btnAgregar
             // 
-            button1.Location = new Point(233, 372);
-            button1.Name = "button1";
-            button1.Size = new Size(101, 35);
-            button1.TabIndex = 15;
-            button1.Text = "Agregar";
-            button1.UseVisualStyleBackColor = true;
+            btnAgregar.Location = new Point(233, 372);
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.Size = new Size(101, 35);
+            btnAgregar.TabIndex = 6;
+            btnAgregar.Text = "Agregar";
+            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // FrmClienteParticular
             // 
@@ -156,18 +158,19 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(420, 450);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(label5);
-            Controls.Add(textBox5);
-            Controls.Add(label4);
-            Controls.Add(textBox4);
-            Controls.Add(label3);
-            Controls.Add(textBox3);
-            Controls.Add(label1);
-            Controls.Add(textBox2);
-            Controls.Add(label2);
-            Controls.Add(textBox1);
+            Controls.Add(btnCerrar);
+            Controls.Add(btnAgregar);
+            Controls.Add(lblApellido);
+            Controls.Add(tbxApellido);
+            Controls.Add(lblNombre);
+            Controls.Add(tbxNombre);
+            Controls.Add(lblCi);
+            Controls.Add(tbxCi);
+            Controls.Add(lblTel);
+            Controls.Add(tbxTel);
+            Controls.Add(lblEmail);
+            Controls.Add(tbxEmail);
+            MaximizeBox = false;
             Name = "FrmClienteParticular";
             Text = "Form1";
             ResumeLayout(false);
@@ -176,17 +179,17 @@
 
         #endregion
 
-        private Label label2;
-        private TextBox textBox1;
-        private Label label1;
-        private TextBox textBox2;
-        private Label label3;
-        private TextBox textBox3;
-        private Label label4;
-        private TextBox textBox4;
-        private Label label5;
-        private TextBox textBox5;
-        private Button button2;
-        private Button button1;
+        private Label lblEmail;
+        private TextBox tbxEmail;
+        private Label lblTel;
+        private TextBox tbxTel;
+        private Label lblCi;
+        private TextBox tbxCi;
+        private Label lblNombre;
+        private TextBox tbxNombre;
+        private Label lblApellido;
+        private TextBox tbxApellido;
+        private Button btnCerrar;
+        private Button btnAgregar;
     }
 }
