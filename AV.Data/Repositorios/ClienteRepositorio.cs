@@ -40,8 +40,8 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@TelCli", cliente.Telefono);
                 comando.ExecuteNonQuery();
                 libreError = true;
-                
-                if(cliente is ClienteParticular particular)
+
+                if (cliente is ClienteParticular particular)
                 {
                     consulta = @"insert into Cliente_Particular (IdCli_P, CI, NombreCli, ApellidoCli)
                                 values (@IdCli, @CI, @Nombre, @Apellido)";
@@ -52,7 +52,7 @@ namespace AV.Data.Repositorios
                     comando.Parameters.AddWithValue("@Nombre", particular.Nombre);
                     comando.Parameters.AddWithValue("@Apellido", particular.Apellido);
                 }
-                else if(cliente is Empresa empresa)
+                else if (cliente is Empresa empresa)
                 {
                     consulta = @"insert into Cliente_Empresa (IdCli_E, RUT, RazonSocial)
                                 values (@IdCli, @RUT, @RazonSocial)";
@@ -62,7 +62,7 @@ namespace AV.Data.Repositorios
                     comando.Parameters.AddWithValue("@RUT", empresa.RUT);
                     comando.Parameters.AddWithValue("@RazonSocial", empresa.RazonSocial);
                 }
-                else if(cliente is Organizacion organizacion)
+                else if (cliente is Organizacion organizacion)
                 {
                     consulta = @"insert into Cliente_Organizacion (IdCli_O, RUT, NombreOrganizacion, Proposito)
                                 values (@IdCli, @RUT, @NombreOrganizacion, @Proposito)";
@@ -75,7 +75,7 @@ namespace AV.Data.Repositorios
                 }
                 comando.ExecuteNonQuery();
             }
-            catch(Exception)
+            catch (Exception)
             {
                 if (libreError)
                 {
@@ -87,13 +87,47 @@ namespace AV.Data.Repositorios
             }
             finally
             {
-                conexiondb.Close();
+                if (conexiondb.State == System.Data.ConnectionState.Open)
+                    conexiondb.Close();
             }
         }
 
         public void EliminarCliente(Guid id)
         {
-            throw new NotImplementedException();
+            SqlConnection conexiondb = conexion.ObtenerConexion();
+
+            try
+            {
+                conexiondb.Open();
+                string consulta = @"
+                                    if exists (select 1 from Solicitud where IdCli = @IdCli)
+                                    throw 51404, 'El cliente tiene solicitudes registradas.', 1;
+
+                                    if exists (select 1 from Valoracion where IdCli = @IdCli)
+                                    throw 51404, 'El cliente tiene valoraciones registradas.', 1;
+
+                                    delete from Cliente_Particular
+                                    where IdCli_P = @IdCli;
+                                    
+                                    delete from Cliente_Empresa
+                                    where IdCli_E = @IdCli;
+
+                                    delete from Cliente_Organizacion
+                                    where IdCli_O = @IdCli;
+                                    
+                                    delete from Cliente
+                                    where IdCli = @IdCli;";
+
+                SqlCommand comando = new SqlCommand(consulta, conexiondb);
+
+                comando.Parameters.AddWithValue("@IdCli", id);
+                comando.ExecuteNonQuery();
+            }
+            finally
+            {
+                if (conexiondb.State == System.Data.ConnectionState.Open)
+                    conexiondb.Close();
+            }
         }
 
         public List<Cliente> ObtenerClientes()
@@ -105,8 +139,8 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.IdCli_P, cp.CI, cp.NombreCli, cp.ApellidoCli,
-                                    e.IdCli_E, e.RUT, e.RazonSocial, o.IdCli_O, o.RUT, o.NombreOrganizacion, o.Proposito
+                string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.CI, cp.NombreCli, cp.ApellidoCli,
+                                    e.RUT, e.RazonSocial, o.RUT, o.NombreOrganizacion, o.Proposito
                                     from Cliente c
                                     left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
                                     left join Cliente_Empresa e on c.IdCli = e.IdCli_E
@@ -116,46 +150,40 @@ namespace AV.Data.Repositorios
 
                 while (dataReader.Read())
                 {
-                    Guid id = dataReader.GetGuid(0);
-                    string email = dataReader.GetString(1);
-                    string telefono = dataReader.GetString(2);
-
                     Cliente cliente;
-                    string tipo = dataReader.GetString(3);
-                    if (tipo == "PARTICULAR")
+                    if (!dataReader.IsDBNull(3))
                     {
                         cliente = new ClienteParticular()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            CI = dataReader.GetString(4),
-                            Nombre = dataReader.GetString(5),
-                            Apellido = dataReader.GetString(6),
+                            CI = dataReader.GetString(3),
+                            Nombre = dataReader.GetString(4),
+                            Apellido = dataReader.GetString(5),
                         };
-                        clientes.Add(cliente);
                     }
-                    else if (tipo == "EMPRESA")
+                    else if (!dataReader.IsDBNull(6))
                     {
                         cliente = new Empresa()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            RUT = dataReader.GetString(7),
-                            RazonSocial = dataReader.GetString(8)
+                            RUT = dataReader.GetString(6),
+                            RazonSocial = dataReader.GetString(7)
                         };
                     }
-                    else if (tipo == "ORGANIZACION")
+                    else if (!dataReader.IsDBNull(8))
                     {
                         cliente = new Organizacion()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            RUT = dataReader.GetString(9),
-                            NombreOrganizacion = dataReader.GetString(10),
-                            Proposito = dataReader.GetString(11)
+                            RUT = dataReader.GetString(8),
+                            NombreOrganizacion = dataReader.GetString(9),
+                            Proposito = dataReader.GetString(10)
                         };
                     }
                     else
@@ -170,7 +198,9 @@ namespace AV.Data.Repositorios
             {
                 if (dataReader != null)
                     dataReader.Close();
-                conexiondb.Close();
+
+                if (conexiondb.State == System.Data.ConnectionState.Open)
+                    conexiondb.Close();
             }
             return clientes;
         }
@@ -178,6 +208,42 @@ namespace AV.Data.Repositorios
         public Cliente? ObtenerPorId(Guid id)
         {
             throw new NotImplementedException();
+            //List<Cliente> clientes = new List<Cliente>();
+            //SqlDataReader? dataReader = null;
+            //SqlConnection conexiondb = conexion.ObtenerConexion();
+
+            //try
+            //{
+            //    conexiondb.Open();
+
+            //    string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.IdCli_P, cp.CI, cp.NombreCli, cp.ApellidoCli,
+            //                        e.IdCli_E, e.RUT, e.RazonSocial, o.IdCli_O, o.RUT, o.NombreOrganizacion, o.Proposito
+            //                        from Cliente c
+            //                        left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
+            //                        left join Cliente_Empresa e on c.IdCli = e.IdCli_E
+            //                        left join Cliente_Organizacion o on c.IdCli = o.IdCli_O";
+            //    SqlCommand comando = new SqlCommand(consulta, conexiondb);
+            //    dataReader = comando.ExecuteReader();
+
+            //    while (dataReader.Read())
+            //    {
+            //        id = dataReader.GetGuid(0);
+
+            //        Cliente cliente;
+            //    }
+            //    ;
+            //}
+            //catch (Exception)
+            //{
+            //    throw;
+            //}
+            //finally
+            //{
+            //    if (dataReader != null)
+            //        dataReader.Close();
+
+            //    if (conexiondb.State == System.Data.ConnectionState.Open)
+            //        conexiondb.Close();
         }
     }
 }

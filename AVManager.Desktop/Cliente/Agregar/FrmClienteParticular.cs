@@ -39,8 +39,8 @@ namespace AVManager.Desktop.Cliente.Agregar
                 };
 
                 gestorClientes.GuardarCliente(particular);
-                MessageBox.Show("Se guardo con exito el cliente");
-                this.Close();
+                MessageBox.Show("Se guardo el cliente");
+                limpiarCampos();
             }
             catch (Exception ex)
             {
