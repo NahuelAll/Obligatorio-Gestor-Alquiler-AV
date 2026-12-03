@@ -14,5 +14,10 @@ namespace AVManager.Desktop.Equipo
         {
             InitializeComponent();
         }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

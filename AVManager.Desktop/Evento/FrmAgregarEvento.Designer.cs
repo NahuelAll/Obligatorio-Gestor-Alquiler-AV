@@ -51,6 +51,7 @@
             // 
             lblAgregarEvento.AutoSize = true;
             lblAgregarEvento.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAgregarEvento.ForeColor = Color.AliceBlue;
             lblAgregarEvento.Location = new Point(128, 9);
             lblAgregarEvento.Name = "lblAgregarEvento";
             lblAgregarEvento.RightToLeft = RightToLeft.No;
@@ -62,10 +63,11 @@
             // lblTipo
             // 
             lblTipo.AutoSize = true;
-            lblTipo.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTipo.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblTipo.ForeColor = Color.AliceBlue;
             lblTipo.Location = new Point(76, 117);
             lblTipo.Name = "lblTipo";
-            lblTipo.Size = new Size(47, 21);
+            lblTipo.Size = new Size(49, 19);
             lblTipo.TabIndex = 4;
             lblTipo.Text = "Tipo:";
             // 
@@ -80,10 +82,11 @@
             // lblResponsable
             // 
             lblResponsable.AutoSize = true;
-            lblResponsable.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblResponsable.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblResponsable.ForeColor = Color.AliceBlue;
             lblResponsable.Location = new Point(76, 57);
             lblResponsable.Name = "lblResponsable";
-            lblResponsable.Size = new Size(107, 21);
+            lblResponsable.Size = new Size(116, 19);
             lblResponsable.TabIndex = 2;
             lblResponsable.Text = "Responsable:";
             // 
@@ -98,10 +101,11 @@
             // lblFechaInicio
             // 
             lblFechaInicio.AutoSize = true;
-            lblFechaInicio.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFechaInicio.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblFechaInicio.ForeColor = Color.AliceBlue;
             lblFechaInicio.Location = new Point(76, 177);
             lblFechaInicio.Name = "lblFechaInicio";
-            lblFechaInicio.Size = new Size(122, 21);
+            lblFechaInicio.Size = new Size(130, 19);
             lblFechaInicio.TabIndex = 6;
             lblFechaInicio.Text = "Fecha de inicio:";
             // 
@@ -118,10 +122,11 @@
             // lblHoraInicio
             // 
             lblHoraInicio.AutoSize = true;
-            lblHoraInicio.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHoraInicio.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblHoraInicio.ForeColor = Color.AliceBlue;
             lblHoraInicio.Location = new Point(76, 240);
             lblHoraInicio.Name = "lblHoraInicio";
-            lblHoraInicio.Size = new Size(136, 21);
+            lblHoraInicio.Size = new Size(140, 19);
             lblHoraInicio.TabIndex = 10;
             lblHoraInicio.Text = "Horario de inicio:";
             // 
@@ -153,10 +158,11 @@
             // lblHoraFin
             // 
             lblHoraFin.AutoSize = true;
-            lblHoraFin.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHoraFin.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblHoraFin.ForeColor = Color.AliceBlue;
             lblHoraFin.Location = new Point(242, 240);
             lblHoraFin.Name = "lblHoraFin";
-            lblHoraFin.Size = new Size(105, 21);
+            lblHoraFin.Size = new Size(108, 19);
             lblHoraFin.TabIndex = 12;
             lblHoraFin.Text = "Horario final:";
             // 
@@ -173,10 +179,11 @@
             // lblFechaFin
             // 
             lblFechaFin.AutoSize = true;
-            lblFechaFin.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFechaFin.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblFechaFin.ForeColor = Color.AliceBlue;
             lblFechaFin.Location = new Point(242, 177);
             lblFechaFin.Name = "lblFechaFin";
-            lblFechaFin.Size = new Size(93, 21);
+            lblFechaFin.Size = new Size(103, 19);
             lblFechaFin.TabIndex = 8;
             lblFechaFin.Text = "Fecha Final:";
             // 
@@ -190,10 +197,11 @@
             // lblDireccion
             // 
             lblDireccion.AutoSize = true;
-            lblDireccion.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDireccion.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblDireccion.ForeColor = Color.AliceBlue;
             lblDireccion.Location = new Point(76, 300);
             lblDireccion.Name = "lblDireccion";
-            lblDireccion.Size = new Size(83, 21);
+            lblDireccion.Size = new Size(88, 19);
             lblDireccion.TabIndex = 14;
             lblDireccion.Text = "Direccion:";
             // 
@@ -222,6 +230,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.DarkSlateGray;
             ClientSize = new Size(449, 478);
             Controls.Add(btnAgregar);
             Controls.Add(btnCancelar);
@@ -242,7 +251,7 @@
             Controls.Add(lblAgregarEvento);
             Name = "FrmAgregarEvento";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "FrmAgregarEvento";
+            Text = "Agregar Evento";
             ResumeLayout(false);
             PerformLayout();
         }

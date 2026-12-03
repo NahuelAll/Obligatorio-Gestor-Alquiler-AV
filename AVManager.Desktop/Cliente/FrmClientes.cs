@@ -29,6 +29,11 @@ namespace AVManager.Desktop
             dgvClientes.DataSource = new ClienteRepositorio().ObtenerClientes();
         }
 
+        //private void MostrarDatos()
+        //{
+        //    dgvClientes.DataSource = ;
+        //}
+
         private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
