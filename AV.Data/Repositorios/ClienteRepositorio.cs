@@ -15,7 +15,58 @@ namespace AV.Data.Repositorios
 
         public void ActualizarCliente(Cliente cliente)
         {
-            throw new NotImplementedException();
+            SqlConnection conexiondb = conexion.ObtenerConexion();
+            if (cliente is not ClienteParticular && cliente is not Empresa && cliente is not Organizacion)
+                throw new Exception("Tipo de cliente no encontrado");
+
+            try
+            {
+                conexiondb.Open();
+                string consulta = @"update Cliente
+                                    set EmailCli = @EmailCli, TelCli = @TelCli
+                                    where IdCli = @IdCli;";
+                SqlCommand comando = new SqlCommand(consulta, conexiondb);
+                comando.Parameters.AddWithValue("@IdCli", cliente.Id);
+                comando.Parameters.AddWithValue("@EmailCli", cliente.Email);
+                comando.Parameters.AddWithValue("@TelCli", cliente.Telefono);
+                int cambios = comando.ExecuteNonQuery();
+                if (cambios == 0)
+                    throw new Exception("No se encontro al cliente");
+
+                if (cliente is ClienteParticular particular)
+                {
+                    consulta = @"update Cliente_Particular
+                                set CI = @CI, NombreCli = @Nombre, ApellidoCli = @Apellido
+                                where IdCli_P = @IdCli;";
+                    comando.Parameters.AddWithValue("@CI", particular.CI);
+                    comando.Parameters.AddWithValue("@Nombre", particular.Nombre);
+                    comando.Parameters.AddWithValue("@Apellido", particular.Apellido);
+                }
+                else if (cliente is Empresa empresa)
+                {
+                    consulta = @"update Cliente_Empresa
+                                set RUT = @RUT, RazonSocial = @RazonSocial
+                                where IdCli = @IdCli;";
+                    comando.Parameters.AddWithValue("@RUT", empresa.RUT);
+                    comando.Parameters.AddWithValue("@RazonSocial", empresa.RazonSocial);
+                }
+                else if(cliente is Organizacion organizacion)
+                {
+                    consulta = @"update Cliente_Organizacion
+                                set o.RUT = @RUT, NombreOrganizacion = @NombreOrganizacion, Proposito = @Proposito
+                                where IdCli = @IdCli;";
+                    comando.Parameters.AddWithValue("@RUT", organizacion.RUT);
+                    comando.Parameters.AddWithValue("@NombreOrganizacion", organizacion.NombreOrganizacion);
+                    comando.Parameters.AddWithValue("@Proposito", organizacion.Proposito);
+                }
+                comando.ExecuteNonQuery();
+            }
+            finally
+            {
+                if (conexiondb.State == System.Data.ConnectionState.Open)
+                    conexiondb.Close();
+            }
+
         }
 
         public void AgregarCliente(Cliente cliente)

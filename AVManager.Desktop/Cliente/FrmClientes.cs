@@ -2,6 +2,7 @@
 using AV.Entities.Clientes;
 using AV.Persistencia;
 using AVManager.Desktop.Cliente;
+using AVManager.Desktop.Cliente.Agregar;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,18 +22,13 @@ namespace AVManager.Desktop
             ClienteRepositorio repositorio = new ClienteRepositorio();
             gestorClientes = new GestorClientes(repositorio);
             MostrarDatos();
-            
+
         }
 
         private void MostrarDatos()
         {
-            dgvClientes.DataSource = new ClienteRepositorio().ObtenerClientes();
+            dgvClientes.DataSource = gestorClientes.LeerClientes();
         }
-
-        //private void MostrarDatos()
-        //{
-        //    dgvClientes.DataSource = ;
-        //}
 
         private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -66,10 +62,36 @@ namespace AVManager.Desktop
                 MessageBox.Show("Cliente eliminado");
                 MostrarDatos();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("No se pudo eliminar el cliente");
+                MessageBox.Show(ex.Message);
             }
+        }
+
+        private void btnModificarCli_Click(object sender, EventArgs e)
+        {
+            if (dgvClientes.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Sin cliente seleccionado");
+                return;
+            }
+
+            AV.Entities.Clientes.Cliente? cliente = dgvClientes.SelectedRows[0].DataBoundItem as AV.Entities.Clientes.Cliente;
+            if (cliente == null)
+                return;
+
+            Form form;
+            if (cliente is ClienteParticular particular)
+                form = new FrmClienteParticular(particular);
+            else if (cliente is Empresa empresa)
+                form = new FrmClienteEmpresa(empresa);
+            else if (cliente is Organizacion organizacion)
+                form = new FrmClienteOrganizacion(organizacion);
+            else
+                return;
+
+            form.ShowDialog();
+            MostrarDatos();
         }
     }
 }

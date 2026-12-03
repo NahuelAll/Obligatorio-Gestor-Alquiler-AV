@@ -62,6 +62,7 @@
             btnModificarCli.TabIndex = 2;
             btnModificarCli.Text = "Modificar Cliente";
             btnModificarCli.UseVisualStyleBackColor = true;
+            btnModificarCli.Click += btnModificarCli_Click;
             // 
             // btnAgregarCliente
             // 

@@ -10,18 +10,31 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AVManager.Desktop.Cliente.Agregar
 {
     public partial class FrmClienteParticular : Form
     {
         private GestorClientes gestorClientes;
+        private Guid? idExistente = null;
         public FrmClienteParticular()
         {
             InitializeComponent();
             ClienteRepositorio repositorio = new ClienteRepositorio();
             gestorClientes = new GestorClientes(repositorio);
+        }
+
+        public FrmClienteParticular(ClienteParticular particular) : this()
+        {
+            idExistente = particular.Id;
+            tbxEmail.Text = particular.Email;
+            tbxTel.Text = particular.Telefono;
+            tbxCi.Text = particular.CI;
+            tbxNombre.Text = particular.Nombre;
+            tbxApellido.Text = particular.Apellido;
+
+            Text = "Modificar Cliente";
+            btnAgregar.Text = "Guardar";
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -30,7 +43,7 @@ namespace AVManager.Desktop.Cliente.Agregar
             {
                 ClienteParticular particular = new ClienteParticular()
                 {
-                    Id = Guid.NewGuid(),
+                    Id = idExistente ?? Guid.NewGuid(),
                     Email = tbxEmail.Text,
                     Telefono = tbxTel.Text,
                     CI = tbxCi.Text,
@@ -38,9 +51,13 @@ namespace AVManager.Desktop.Cliente.Agregar
                     Apellido = tbxApellido.Text
                 };
 
-                gestorClientes.GuardarCliente(particular);
+                if (idExistente == null)
+                    gestorClientes.GuardarCliente(particular);
+                else
+                    gestorClientes.ActualizarCliente(particular);
+
                 MessageBox.Show("Se guardo el cliente");
-                limpiarCampos();
+                Close();
             }
             catch (Exception ex)
             {
@@ -62,5 +79,6 @@ namespace AVManager.Desktop.Cliente.Agregar
             tbxNombre.Text = string.Empty;
             tbxApellido.Text = string.Empty;
         }
+
     }
 }
