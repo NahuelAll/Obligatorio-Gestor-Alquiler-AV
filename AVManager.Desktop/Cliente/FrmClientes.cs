@@ -1,4 +1,5 @@
-﻿using AV.Data.Repositorios;
+﻿using System.Linq;
+using AV.Data.Repositorios;
 using AV.Entities.Clientes;
 using AV.Persistencia;
 using AVManager.Desktop.Cliente;
@@ -11,23 +12,24 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
+
 namespace AVManager.Desktop
 {
     public partial class FrmClientes : Form
     {
         GestorClientes gestorClientes;
+        private string tipoActual = "Todos";
         public FrmClientes()
         {
             InitializeComponent();
             ClienteRepositorio repositorio = new ClienteRepositorio();
             gestorClientes = new GestorClientes(repositorio);
             MostrarDatos();
-
         }
 
         private void MostrarDatos()
         {
-            dgvClientes.DataSource = gestorClientes.LeerClientes();
+            Vista_DataGridView(gestorClientes.LeerClientes());
         }
 
         private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -57,8 +59,11 @@ namespace AVManager.Desktop
 
             try
             {
-                Guid id = (Guid)dgvClientes.SelectedRows[0].Cells["Id"].Value;
-                gestorClientes.EliminarCliente(id);
+                var cliente = dgvClientes.SelectedRows[0].DataBoundItem as AV.Entities.Clientes.Cliente;
+                if (cliente == null)
+                    return;
+
+                gestorClientes.EliminarCliente(cliente.Id);
                 MessageBox.Show("Cliente eliminado");
                 MostrarDatos();
             }
@@ -91,6 +96,85 @@ namespace AVManager.Desktop
                 return;
 
             form.ShowDialog();
+            MostrarDatos();
+        }
+
+        private void Vista_DataGridView(List<AV.Entities.Clientes.Cliente> clientes)
+        {
+            dgvClientes.DataSource = null;
+            dgvClientes.Columns.Clear();
+            dgvClientes.AutoGenerateColumns = false;
+
+            switch (tipoActual)
+            {
+                default:
+                    AgregarColumna("Email", "Correo");
+                    AgregarColumna("Telefono", "Telefono");
+                    AgregarColumna("Tipo", "Tipo de Cliente");
+                    dgvClientes.DataSource = clientes;
+                    break;
+
+                case "Particulares":
+                    AgregarColumna("Email", "Correo");
+                    AgregarColumna("Telefono", "Telefono");
+                    AgregarColumna("CI", "Cedula");
+                    AgregarColumna("Nombre", "Nombre");
+                    AgregarColumna("Apellido", "Apellido");
+                    dgvClientes.DataSource = clientes.OfType<ClienteParticular>().ToList();
+                    break;
+
+                case "Empresas":
+                    AgregarColumna("Email", "Correo");
+                    AgregarColumna("Telefono", "Telefono");
+                    AgregarColumna("RUT", "RUT");
+                    AgregarColumna("RazonSocial", "Razon Social");
+                    dgvClientes.DataSource = clientes.OfType<Empresa>().ToList();
+                    break;
+
+                case "Organizaciones":
+                    AgregarColumna("Email", "Correo");
+                    AgregarColumna("Telefono", "Telefono");
+                    AgregarColumna("RUT", "RUT");
+                    AgregarColumna("NombreOrganizacion", "Nombre Organizacion");
+                    AgregarColumna("Proposito", "Proposito");
+                    dgvClientes.DataSource = clientes.OfType<Organizacion>().ToList();
+                    break;
+            }
+        }
+
+        private void AgregarColumna(string propiedad, string textoMuestra)
+        {
+            DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn()
+            {
+                Name = propiedad,
+                DataPropertyName = propiedad,
+                HeaderText = textoMuestra,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            };
+            dgvClientes.Columns.Add(column);
+        }
+
+        private void btnTodos_Click(object sender, EventArgs e)
+        {
+            tipoActual = "Todos";
+            MostrarDatos();
+        }
+
+        private void btnParticular_Click(object sender, EventArgs e)
+        {
+            tipoActual = "Particulares";
+            MostrarDatos();
+        }
+
+        private void btnEmpresa_Click(object sender, EventArgs e)
+        {
+            tipoActual = "Empresas";
+            MostrarDatos();
+        }
+
+        private void btnOrganizacion_Click(object sender, EventArgs e)
+        {
+            tipoActual = "Organizaciones";
             MostrarDatos();
         }
     }

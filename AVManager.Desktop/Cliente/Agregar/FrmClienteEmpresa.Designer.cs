@@ -42,7 +42,7 @@
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(84, 381);
+            btnCerrar.Location = new Point(82, 372);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(101, 35);
             btnCerrar.TabIndex = 12;
@@ -51,7 +51,7 @@
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(235, 381);
+            btnAgregar.Location = new Point(233, 372);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(101, 35);
             btnAgregar.TabIndex = 11;
@@ -64,7 +64,7 @@
             lblRazonSocial.AutoSize = true;
             lblRazonSocial.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblRazonSocial.ForeColor = Color.AliceBlue;
-            lblRazonSocial.Location = new Point(84, 257);
+            lblRazonSocial.Location = new Point(82, 218);
             lblRazonSocial.Name = "lblRazonSocial";
             lblRazonSocial.Size = new Size(107, 21);
             lblRazonSocial.TabIndex = 9;
@@ -72,7 +72,7 @@
             // 
             // tbxRazonSocial
             // 
-            tbxRazonSocial.Location = new Point(84, 281);
+            tbxRazonSocial.Location = new Point(82, 242);
             tbxRazonSocial.Multiline = true;
             tbxRazonSocial.Name = "tbxRazonSocial";
             tbxRazonSocial.Size = new Size(252, 23);
@@ -83,7 +83,7 @@
             lblRUT.AutoSize = true;
             lblRUT.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblRUT.ForeColor = Color.AliceBlue;
-            lblRUT.Location = new Point(84, 201);
+            lblRUT.Location = new Point(82, 151);
             lblRUT.Name = "lblRUT";
             lblRUT.Size = new Size(41, 21);
             lblRUT.TabIndex = 19;
@@ -91,7 +91,7 @@
             // 
             // tbxRUT
             // 
-            tbxRUT.Location = new Point(84, 225);
+            tbxRUT.Location = new Point(82, 175);
             tbxRUT.Name = "tbxRUT";
             tbxRUT.Size = new Size(252, 23);
             tbxRUT.TabIndex = 20;
@@ -101,7 +101,7 @@
             lblTel.AutoSize = true;
             lblTel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblTel.ForeColor = Color.AliceBlue;
-            lblTel.Location = new Point(84, 147);
+            lblTel.Location = new Point(82, 92);
             lblTel.Name = "lblTel";
             lblTel.Size = new Size(77, 21);
             lblTel.TabIndex = 17;
@@ -109,7 +109,7 @@
             // 
             // tbxTel
             // 
-            tbxTel.Location = new Point(84, 171);
+            tbxTel.Location = new Point(82, 116);
             tbxTel.Name = "tbxTel";
             tbxTel.Size = new Size(252, 23);
             tbxTel.TabIndex = 18;
@@ -119,7 +119,7 @@
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblEmail.ForeColor = Color.AliceBlue;
-            lblEmail.Location = new Point(84, 97);
+            lblEmail.Location = new Point(82, 25);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(151, 21);
             lblEmail.TabIndex = 1;
@@ -127,7 +127,7 @@
             // 
             // tbxEmail
             // 
-            tbxEmail.Location = new Point(84, 121);
+            tbxEmail.Location = new Point(82, 49);
             tbxEmail.Name = "tbxEmail";
             tbxEmail.Size = new Size(252, 23);
             tbxEmail.TabIndex = 2;

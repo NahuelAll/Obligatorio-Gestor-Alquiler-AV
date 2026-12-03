@@ -9,5 +9,7 @@ namespace AV.Entities.Clientes
         public required string CI { get; set; }
         public required string Nombre { get; set; }
         public required string Apellido { get; set; }
+
+        public override string Tipo => "Particular";
     }
 }

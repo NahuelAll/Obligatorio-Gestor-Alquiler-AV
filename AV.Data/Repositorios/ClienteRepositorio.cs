@@ -38,6 +38,8 @@ namespace AV.Data.Repositorios
                     consulta = @"update Cliente_Particular
                                 set CI = @CI, NombreCli = @Nombre, ApellidoCli = @Apellido
                                 where IdCli_P = @IdCli;";
+                    comando = new SqlCommand(consulta, conexiondb);
+                    comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                     comando.Parameters.AddWithValue("@CI", particular.CI);
                     comando.Parameters.AddWithValue("@Nombre", particular.Nombre);
                     comando.Parameters.AddWithValue("@Apellido", particular.Apellido);
@@ -47,6 +49,8 @@ namespace AV.Data.Repositorios
                     consulta = @"update Cliente_Empresa
                                 set RUT = @RUT, RazonSocial = @RazonSocial
                                 where IdCli = @IdCli;";
+                    comando = new SqlCommand(consulta, conexiondb);
+                    comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                     comando.Parameters.AddWithValue("@RUT", empresa.RUT);
                     comando.Parameters.AddWithValue("@RazonSocial", empresa.RazonSocial);
                 }
@@ -55,6 +59,8 @@ namespace AV.Data.Repositorios
                     consulta = @"update Cliente_Organizacion
                                 set o.RUT = @RUT, NombreOrganizacion = @NombreOrganizacion, Proposito = @Proposito
                                 where IdCli = @IdCli;";
+                    comando = new SqlCommand(consulta, conexiondb);
+                    comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                     comando.Parameters.AddWithValue("@RUT", organizacion.RUT);
                     comando.Parameters.AddWithValue("@NombreOrganizacion", organizacion.NombreOrganizacion);
                     comando.Parameters.AddWithValue("@Proposito", organizacion.Proposito);

@@ -8,5 +8,7 @@ namespace AV.Entities.Clientes
     {
         public required string RUT { get; set; }
         public required string RazonSocial { get; set; }
+
+        public override string Tipo => "Empresa";
     }
 }
