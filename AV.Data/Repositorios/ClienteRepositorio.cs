@@ -48,7 +48,7 @@ namespace AV.Data.Repositorios
                 {
                     consulta = @"update Cliente_Empresa
                                 set RUT = @RUT, RazonSocial = @RazonSocial
-                                where IdCli = @IdCli;";
+                                where IdCli_E = @IdCli;";
                     comando = new SqlCommand(consulta, conexiondb);
                     comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                     comando.Parameters.AddWithValue("@RUT", empresa.RUT);
@@ -57,8 +57,8 @@ namespace AV.Data.Repositorios
                 else if(cliente is Organizacion organizacion)
                 {
                     consulta = @"update Cliente_Organizacion
-                                set o.RUT = @RUT, NombreOrganizacion = @NombreOrganizacion, Proposito = @Proposito
-                                where IdCli = @IdCli;";
+                                set RUT = @RUT, NombreOrganizacion = @NombreOrganizacion, Proposito = @Proposito
+                                where IdCli_O = @IdCli;";
                     comando = new SqlCommand(consulta, conexiondb);
                     comando.Parameters.AddWithValue("@IdCli", cliente.Id);
                     comando.Parameters.AddWithValue("@RUT", organizacion.RUT);

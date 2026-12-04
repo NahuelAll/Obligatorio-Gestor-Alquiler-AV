@@ -120,7 +120,10 @@ namespace AVManager.Desktop
                     AgregarColumna("CI", "Cedula");
                     AgregarColumna("Nombre", "Nombre");
                     AgregarColumna("Apellido", "Apellido");
-                    dgvClientes.DataSource = clientes.OfType<ClienteParticular>().ToList();
+                    var particulares = clientes.Where(c => c is ClienteParticular)
+                                        .Cast<ClienteParticular>().ToList();
+
+                    dgvClientes.DataSource = particulares;
                     break;
 
                 case "Empresas":
@@ -128,7 +131,10 @@ namespace AVManager.Desktop
                     AgregarColumna("Telefono", "Telefono");
                     AgregarColumna("RUT", "RUT");
                     AgregarColumna("RazonSocial", "Razon Social");
-                    dgvClientes.DataSource = clientes.OfType<Empresa>().ToList();
+                    var empresas = clientes.Where(c => c is Empresa)
+                                        .Cast<Empresa>().ToList();
+
+                    dgvClientes.DataSource = empresas;
                     break;
 
                 case "Organizaciones":
@@ -137,7 +143,10 @@ namespace AVManager.Desktop
                     AgregarColumna("RUT", "RUT");
                     AgregarColumna("NombreOrganizacion", "Nombre Organizacion");
                     AgregarColumna("Proposito", "Proposito");
-                    dgvClientes.DataSource = clientes.OfType<Organizacion>().ToList();
+                    var organizaciones = clientes.Where(c => c is Organizacion)
+                                        .Cast<Organizacion>().ToList();
+
+                    dgvClientes.DataSource = organizaciones;
                     break;
             }
         }
