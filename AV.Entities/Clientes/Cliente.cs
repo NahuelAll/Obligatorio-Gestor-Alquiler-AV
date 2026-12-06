@@ -9,5 +9,7 @@ namespace AV.Entities.Clientes
         public Guid Id { get; set; }
         public required string Email { get; set; }
         public required string Telefono { get; set; }
+
+        public abstract string Tipo { get; }
     }
 }

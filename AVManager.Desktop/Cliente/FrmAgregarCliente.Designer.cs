@@ -88,6 +88,8 @@
             Controls.Add(lblTipoCliente);
             Controls.Add(cbxTipoCliente);
             Controls.Add(lblNuevoCliente);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "FrmAgregarCliente";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Agregar Cliente";

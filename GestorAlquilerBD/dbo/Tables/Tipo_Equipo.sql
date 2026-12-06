@@ -3,6 +3,6 @@
     [Nombre]       VARCHAR (60) NULL,
     [Categoria]    VARCHAR (3)  NOT NULL,
     PRIMARY KEY CLUSTERED ([IdTipo_Equip] ASC),
-    CHECK ([categoria]='OTR' OR [categoria]='CAB' OR [categoria]='EST' OR [categoria]='CAM' OR [categoria]='LUZ' OR [categoria]='PAN' OR [categoria]='PRO' OR [categoria]='CNS' OR [categoria]='MIC' OR [categoria]='PAR')
+    CHECK ([Categoria]='OTR' OR [Categoria]='CAB' OR [Categoria]='EST' OR [Categoria]='CAM' OR [Categoria]='LUZ' OR [Categoria]='PAN' OR [Categoria]='PRO' OR [Categoria]='CNS' OR [Categoria]='MIC' OR [Categoria]='PAR')
 );
 

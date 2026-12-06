@@ -8,24 +8,33 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AVManager.Desktop.Cliente.Agregar
 {
     public partial class FrmClienteParticular : Form
     {
-        private FrmAgregarCliente _frmAgregarCliente;
         private GestorClientes gestorClientes;
-        public FrmClienteParticular(FrmAgregarCliente frmAgregarCliente)
+        private Guid? idExistente = null;
+        public FrmClienteParticular()
         {
             InitializeComponent();
-            _frmAgregarCliente = frmAgregarCliente;
             ClienteRepositorio repositorio = new ClienteRepositorio();
             gestorClientes = new GestorClientes(repositorio);
-            
+        }
+
+        public FrmClienteParticular(ClienteParticular particular) : this()
+        {
+            idExistente = particular.Id;
+            tbxEmail.Text = particular.Email;
+            tbxTel.Text = particular.Telefono;
+            tbxCi.Text = particular.CI;
+            tbxNombre.Text = particular.Nombre;
+            tbxApellido.Text = particular.Apellido;
+
+            Text = "Modificar Cliente";
+            btnAgregar.Text = "Guardar";
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -34,7 +43,7 @@ namespace AVManager.Desktop.Cliente.Agregar
             {
                 ClienteParticular particular = new ClienteParticular()
                 {
-                    Id = Guid.NewGuid(),
+                    Id = idExistente ?? Guid.NewGuid(),
                     Email = tbxEmail.Text,
                     Telefono = tbxTel.Text,
                     CI = tbxCi.Text,
@@ -42,9 +51,13 @@ namespace AVManager.Desktop.Cliente.Agregar
                     Apellido = tbxApellido.Text
                 };
 
-                gestorClientes.GuardarCliente(particular);
-                MessageBox.Show("Se guardo con exito el cliente");
-                this.Close();
+                if (idExistente == null)
+                    gestorClientes.GuardarCliente(particular);
+                else
+                    gestorClientes.ActualizarCliente(particular);
+
+                MessageBox.Show("Se guardo el cliente");
+                Close();
             }
             catch (Exception ex)
             {
@@ -55,7 +68,6 @@ namespace AVManager.Desktop.Cliente.Agregar
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-            _frmAgregarCliente.Close();
             limpiarCampos();
         }
 
@@ -67,5 +79,6 @@ namespace AVManager.Desktop.Cliente.Agregar
             tbxNombre.Text = string.Empty;
             tbxApellido.Text = string.Empty;
         }
+
     }
 }

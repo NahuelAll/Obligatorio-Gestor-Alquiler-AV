@@ -119,7 +119,7 @@
             lblApellido.AutoSize = true;
             lblApellido.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblApellido.ForeColor = Color.AliceBlue;
-            lblApellido.Location = new Point(82, 291);
+            lblApellido.Location = new Point(82, 278);
             lblApellido.Name = "lblApellido";
             lblApellido.Size = new Size(75, 21);
             lblApellido.TabIndex = 5;
@@ -127,7 +127,7 @@
             // 
             // tbxApellido
             // 
-            tbxApellido.Location = new Point(82, 315);
+            tbxApellido.Location = new Point(82, 302);
             tbxApellido.Name = "tbxApellido";
             tbxApellido.Size = new Size(252, 23);
             tbxApellido.TabIndex = 5;
