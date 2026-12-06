@@ -10,7 +10,7 @@ namespace AVManager.Desktop.Cliente.Agregar
 {
     public partial class FrmClienteOrganizacion : Form
     {
-        public FrmClienteOrganizacion()
+        public FrmClienteOrganizacion(FrmAgregarCliente frmAgregarCliente)
         {
             InitializeComponent();
         }

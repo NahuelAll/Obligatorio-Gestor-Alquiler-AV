@@ -105,57 +105,51 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.IdCli_P, cp.CI, cp.NombreCli, cp.ApellidoCli,
-                                    e.IdCli_E, e.RUT, e.RazonSocial, o.IdCli_O, o.RUT, o.NombreOrganizacion, o.Proposito
-                                    from Cliente c
-                                    left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
-                                    left join Cliente_Empresa e on c.IdCli = e.IdCli_E
-                                    left join Cliente_Organizacion o on c.IdCli = o.IdCli_O";
+                string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.CI, cp.NombreCli, cp.ApellidoCli,
+                            e.RUT, e.RazonSocial, o.RUT, o.NombreOrganizacion, o.Proposito
+                            from Cliente c
+                            left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
+                            left join Cliente_Empresa e on c.IdCli = e.IdCli_E
+                            left join Cliente_Organizacion o on c.IdCli = o.IdCli_O";
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
                 dataReader = comando.ExecuteReader();
 
                 while (dataReader.Read())
                 {
-                    Guid id = dataReader.GetGuid(0);
-                    string email = dataReader.GetString(1);
-                    string telefono = dataReader.GetString(2);
-
                     Cliente cliente;
-                    string tipo = dataReader.GetString(3);
-                    if (tipo == "PARTICULAR")
+                    if (!dataReader.IsDBNull(3))
                     {
                         cliente = new ClienteParticular()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            CI = dataReader.GetString(4),
-                            Nombre = dataReader.GetString(5),
-                            Apellido = dataReader.GetString(6),
+                            CI = dataReader.GetString(3),
+                            Nombre = dataReader.GetString(4),
+                            Apellido = dataReader.GetString(5),
                         };
-                        clientes.Add(cliente);
                     }
-                    else if (tipo == "EMPRESA")
+                    else if (!dataReader.IsDBNull(6))
                     {
                         cliente = new Empresa()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            RUT = dataReader.GetString(7),
-                            RazonSocial = dataReader.GetString(8)
+                            RUT = dataReader.GetString(6),
+                            RazonSocial = dataReader.GetString(7)
                         };
                     }
-                    else if (tipo == "ORGANIZACION")
+                    else if (!dataReader.IsDBNull(8))
                     {
                         cliente = new Organizacion()
                         {
                             Id = dataReader.GetGuid(0),
                             Email = dataReader.GetString(1),
                             Telefono = dataReader.GetString(2),
-                            RUT = dataReader.GetString(9),
-                            NombreOrganizacion = dataReader.GetString(10),
-                            Proposito = dataReader.GetString(11)
+                            RUT = dataReader.GetString(8),
+                            NombreOrganizacion = dataReader.GetString(9),
+                            Proposito = dataReader.GetString(10)
                         };
                     }
                     else
@@ -170,7 +164,9 @@ namespace AV.Data.Repositorios
             {
                 if (dataReader != null)
                     dataReader.Close();
-                conexiondb.Close();
+
+                if (conexiondb.State == System.Data.ConnectionState.Open)
+                    conexiondb.Close();
             }
             return clientes;
         }

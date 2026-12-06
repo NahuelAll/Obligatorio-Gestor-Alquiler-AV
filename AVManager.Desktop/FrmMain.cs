@@ -1,4 +1,5 @@
-﻿using AVManager.Desktop.Evento;
+﻿using AVManager.Desktop.Depositos;
+using AVManager.Desktop.Evento;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -58,6 +59,11 @@ namespace AVManager.Desktop
         private void btnEvento_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new FrmEvento());
+        }
+
+        private void btnDeposito_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmDepositos());
         }
     }
 }

@@ -38,7 +38,7 @@
             // 
             // button3
             // 
-            button3.Location = new Point(123, 662);
+            button3.Location = new Point(134, 662);
             button3.Name = "button3";
             button3.Size = new Size(138, 39);
             button3.TabIndex = 12;

@@ -10,14 +10,21 @@ namespace AVManager.Desktop.Cliente.Agregar
 {
     public partial class FrmClienteEmpresa : Form
     {
-        public FrmClienteEmpresa()
+        private FrmAgregarCliente frmAgregarCliente;
+        public FrmClienteEmpresa(FrmAgregarCliente frmAgregarCliente)
         {
             InitializeComponent();
+            
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

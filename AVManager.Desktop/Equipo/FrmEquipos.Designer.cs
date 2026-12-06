@@ -32,6 +32,7 @@
             btnAgregarEquipo = new Button();
             button2 = new Button();
             label1 = new Label();
+            button3 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -45,7 +46,7 @@
             // 
             // btnAgregarEquipo
             // 
-            btnAgregarEquipo.Location = new Point(694, 629);
+            btnAgregarEquipo.Location = new Point(836, 662);
             btnAgregarEquipo.Name = "btnAgregarEquipo";
             btnAgregarEquipo.Size = new Size(138, 39);
             btnAgregarEquipo.TabIndex = 1;
@@ -55,7 +56,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(248, 629);
+            button2.Location = new Point(466, 662);
             button2.Name = "button2";
             button2.Size = new Size(138, 39);
             button2.TabIndex = 2;
@@ -66,17 +67,27 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(421, 33);
+            label1.Location = new Point(419, 44);
             label1.Name = "label1";
             label1.Size = new Size(228, 37);
             label1.TabIndex = 3;
             label1.Text = "Equipamiento";
+            // 
+            // button3
+            // 
+            button3.Location = new Point(134, 662);
+            button3.Name = "button3";
+            button3.Size = new Size(138, 39);
+            button3.TabIndex = 8;
+            button3.Text = "Modificar Equipo";
+            button3.UseVisualStyleBackColor = true;
             // 
             // FrmEquipo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
+            Controls.Add(button3);
             Controls.Add(label1);
             Controls.Add(button2);
             Controls.Add(btnAgregarEquipo);
@@ -94,5 +105,6 @@
         private Button btnAgregarEquipo;
         private Button button2;
         private Label label1;
+        private Button button3;
     }
 }

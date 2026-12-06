@@ -18,7 +18,6 @@ namespace AVManager.Desktop.Cliente
             cbxTipoCliente.DataSource = Enum.GetValues(typeof(TipoCliente));
         }
 
-        
         private void AbrirFormulario(Form formulario)
         {
             panelAgregarCliente.Controls.Clear();
@@ -33,14 +32,16 @@ namespace AVManager.Desktop.Cliente
 
         private void cbxResponsable_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
+
             TipoCliente seleccionado = (TipoCliente)cbxTipoCliente.SelectedItem;
 
             if (seleccionado == TipoCliente.ClienteParticular)
-                AbrirFormulario(new FrmClienteParticular());
+                AbrirFormulario(new FrmClienteParticular(this));
             else if(seleccionado == TipoCliente.ClienteEmpresa)
-                AbrirFormulario(new FrmClienteEmpresa());
+                AbrirFormulario(new FrmClienteEmpresa(this));
             else
-                AbrirFormulario(new FrmClienteOrganizacion());
+                AbrirFormulario(new FrmClienteOrganizacion(this));
         }
     }
 }

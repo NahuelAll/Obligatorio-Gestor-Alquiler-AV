@@ -1,4 +1,5 @@
-﻿using AVManager.Desktop.Cliente;
+﻿using AV.Data.Repositorios;
+using AVManager.Desktop.Cliente;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,12 +15,13 @@ namespace AVManager.Desktop
         public FrmClientes()
         {
             InitializeComponent();
+            MostrarDatos();
         }
 
-        //private void MostrarDatos()
-        //{
-        //    dgvClientes.DataSource = ;
-        //}
+        private void MostrarDatos()
+        {
+            dgvClientes.DataSource = new ClienteRepositorio().ObtenerClientes();
+        }
 
         private void linkRegresar_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
