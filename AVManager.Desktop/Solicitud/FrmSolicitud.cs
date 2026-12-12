@@ -1,5 +1,6 @@
 ﻿using AV.Data.Repositorios;
 using AV.LogicaNegocio;
+using AVManager.Desktop.Contratacion;
 using AVManager.Desktop.Pago;
 using AVManager.Desktop.Solicitud;
 using System;
@@ -17,12 +18,15 @@ namespace AVManager.Desktop
         GestorSolicitud gestorSolicitud;
         GestorClientes gestorCliente;
         GestorEvento gestorEvento;
-        public FrmSolicitud()
+        private FrmMain main;
+        public FrmSolicitud(FrmMain FM)
         {
             InitializeComponent();
             SolicitudRepositorio repositorio1 = new SolicitudRepositorio();
             ClienteRepositorio repositorio2 = new ClienteRepositorio();
             EventoRepositorio repositorio3 = new EventoRepositorio();
+
+            main = FM;
 
             gestorSolicitud = new GestorSolicitud(repositorio1);
             gestorCliente = new GestorClientes(repositorio2);
@@ -39,7 +43,7 @@ namespace AVManager.Desktop
                 List<AV.Entities.Clientes.Cliente> clientes = gestorCliente.LeerClientes();
                 List<AV.Entities.Evento> eventos = gestorEvento.LeerEventos();
 
-                foreach(AV.Entities.Solicitud solicitud in solicitudes)
+                foreach (AV.Entities.Solicitud solicitud in solicitudes)
                 {
                     solicitud.NombreCliente = BuscarNombreCliente(clientes, solicitud.IdCliente);
 
@@ -188,7 +192,7 @@ namespace AVManager.Desktop
                 return;
             }
 
-            FrmAgregarSolicitud frmAgregarSolicitud = new FrmAgregarSolicitud(solicitud);
+            FrmAgregarSolicitud frmAgregarSolicitud = new FrmAgregarSolicitud();
             frmAgregarSolicitud.ShowDialog();
             MostrarDatos();
         }
@@ -208,6 +212,12 @@ namespace AVManager.Desktop
                 }
             }
             return "";
+        }
+
+        private void btnContrataciones_Click(object sender, EventArgs e)
+        {
+            FrmContratacion formC = new FrmContratacion(main);
+            main.AbrirFormulario(formC);
         }
     }
 }

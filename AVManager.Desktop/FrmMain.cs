@@ -12,7 +12,7 @@ namespace AVManager.Desktop
             AbrirFormulario(new FrmClientes());
         }
 
-        private void AbrirFormulario(Form formulario)
+        internal void AbrirFormulario(Form formulario)
         {
             panelForms.Controls.Clear();
 
@@ -37,7 +37,7 @@ namespace AVManager.Desktop
 
         private void btnSolicitud_Click(object sender, EventArgs e)
         {
-            AbrirFormulario(new FrmSolicitud());
+            AbrirFormulario(new FrmSolicitud(this));
         }
 
         private void btnEquipo_Click(object sender, EventArgs e)

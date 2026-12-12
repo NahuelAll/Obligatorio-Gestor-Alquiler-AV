@@ -46,7 +46,7 @@
             // 
             // nudCantidad
             // 
-            nudCantidad.Location = new Point(73, 330);
+            nudCantidad.Location = new Point(72, 199);
             nudCantidad.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             nudCantidad.Name = "nudCantidad";
             nudCantidad.Size = new Size(302, 23);
@@ -57,7 +57,7 @@
             lblCantidad.AutoSize = true;
             lblCantidad.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblCantidad.ForeColor = Color.AliceBlue;
-            lblCantidad.Location = new Point(73, 308);
+            lblCantidad.Location = new Point(72, 177);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(78, 19);
             lblCantidad.TabIndex = 10;
@@ -68,7 +68,7 @@
             lblCliente.AutoSize = true;
             lblCliente.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblCliente.ForeColor = Color.AliceBlue;
-            lblCliente.Location = new Point(73, 93);
+            lblCliente.Location = new Point(72, 58);
             lblCliente.Name = "lblCliente";
             lblCliente.Size = new Size(62, 19);
             lblCliente.TabIndex = 2;
@@ -77,9 +77,9 @@
             // btnAgregar
             // 
             btnAgregar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnAgregar.Location = new Point(240, 402);
+            btnAgregar.Location = new Point(255, 420);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(91, 35);
+            btnAgregar.Size = new Size(115, 35);
             btnAgregar.TabIndex = 12;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
@@ -87,9 +87,9 @@
             // btnCancelar
             // 
             btnCancelar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnCancelar.Location = new Point(110, 402);
+            btnCancelar.Location = new Point(72, 420);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(91, 35);
+            btnCancelar.Size = new Size(115, 35);
             btnCancelar.TabIndex = 13;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -98,7 +98,7 @@
             // 
             cbxEvento.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEvento.FormattingEnabled = true;
-            cbxEvento.Location = new Point(73, 167);
+            cbxEvento.Location = new Point(72, 132);
             cbxEvento.Name = "cbxEvento";
             cbxEvento.Size = new Size(302, 23);
             cbxEvento.TabIndex = 5;
@@ -108,7 +108,7 @@
             lblEvento.AutoSize = true;
             lblEvento.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblEvento.ForeColor = Color.AliceBlue;
-            lblEvento.Location = new Point(73, 143);
+            lblEvento.Location = new Point(72, 108);
             lblEvento.Name = "lblEvento";
             lblEvento.Size = new Size(63, 19);
             lblEvento.TabIndex = 4;
@@ -131,7 +131,7 @@
             // 
             cbxCliente.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxCliente.FormattingEnabled = true;
-            cbxCliente.Location = new Point(73, 115);
+            cbxCliente.Location = new Point(72, 80);
             cbxCliente.Name = "cbxCliente";
             cbxCliente.Size = new Size(302, 23);
             cbxCliente.TabIndex = 3;
@@ -140,7 +140,7 @@
             // 
             cbxEquipo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEquipo.FormattingEnabled = true;
-            cbxEquipo.Location = new Point(73, 225);
+            cbxEquipo.Location = new Point(68, 267);
             cbxEquipo.Name = "cbxEquipo";
             cbxEquipo.Size = new Size(302, 23);
             cbxEquipo.TabIndex = 7;
@@ -150,7 +150,7 @@
             lblEquipo.AutoSize = true;
             lblEquipo.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblEquipo.ForeColor = Color.AliceBlue;
-            lblEquipo.Location = new Point(73, 201);
+            lblEquipo.Location = new Point(68, 243);
             lblEquipo.Name = "lblEquipo";
             lblEquipo.Size = new Size(64, 19);
             lblEquipo.TabIndex = 6;
@@ -158,7 +158,7 @@
             // 
             // btnAgregarEquipo
             // 
-            btnAgregarEquipo.Location = new Point(229, 265);
+            btnAgregarEquipo.Location = new Point(224, 307);
             btnAgregarEquipo.Name = "btnAgregarEquipo";
             btnAgregarEquipo.Size = new Size(150, 30);
             btnAgregarEquipo.TabIndex = 8;
@@ -167,7 +167,7 @@
             // 
             // btnQuitarEquipo
             // 
-            btnQuitarEquipo.Location = new Point(73, 265);
+            btnQuitarEquipo.Location = new Point(68, 307);
             btnQuitarEquipo.Name = "btnQuitarEquipo";
             btnQuitarEquipo.Size = new Size(150, 30);
             btnQuitarEquipo.TabIndex = 9;
