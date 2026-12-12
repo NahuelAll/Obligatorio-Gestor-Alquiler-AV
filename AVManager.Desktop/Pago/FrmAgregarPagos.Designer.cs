@@ -172,10 +172,8 @@
 
         #endregion
 
-        private Button button2;
-        private Button button1;
-        private Label label5;
-        private TextBox textBox5;
+
+
         private Label lblFecha;
         private Label lblMonto;
         private Label lblMedioPago;

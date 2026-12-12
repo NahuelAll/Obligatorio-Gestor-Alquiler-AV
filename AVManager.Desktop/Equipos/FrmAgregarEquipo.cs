@@ -24,7 +24,7 @@ namespace AVManager.Desktop.Equipos
         public FrmAgregarEquipo(FrmEquipo formEq)
         {
             InitializeComponent();
-            
+
             IDepositoRepositorio repoD = new DepositoRepositorio();
             gestorDeposito = new GestorDeposito(repoD);
 
@@ -32,10 +32,11 @@ namespace AVManager.Desktop.Equipos
             gestorEquipo = new GestorEquipo(repoE);
 
             formEquipos = formEq;
-            
+
             cbxDeposito.DataSource = gestorDeposito.ObtenerDepositos();
+            cbxGrupo.SelectedIndexChanged += cbxGrupo_SelectedIndexChanged;
             cbxDeposito.DisplayMember = "Nombre";
-            
+
 
             cbxEstado.DataSource = Enum.GetValues(typeof(EstadoEquipo));
             cbxTipo.DataSource = Enum.GetValues(typeof(TipoEquipo));
@@ -72,18 +73,30 @@ namespace AVManager.Desktop.Equipos
                     Estado = estado,
                     Tipo = tipo,
                     Deposito = deposito,
-                    Grupo = grupo
+                    Grupo = grupo,
+                    CantidadTotal = (int)nudCantidadTotal.Value,
+                    Precio = nudPrecio.Value
                 };
 
                 gestorEquipo.AgregarEquipo(equipo);
                 formEquipos.MostrarEquipos();
+                MessageBox.Show("El equipo se guardo correctamente");
+                Close();
             }
             catch (Exception ex)
             {
+                Exception error = ex;
+                while (error.InnerException != null)
+                    error = error.InnerException;
 
-                throw new Exception("No se pudo agregar el equipo", ex);
+                MessageBox.Show("No se pudo agregar el equipo: " + error.Message);
             }
 
+        }
+
+        private void cbxGrupo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            nudCantidadTotal.Enabled = cbxGrupo.SelectedValue is GrupoEquipo grupo && grupo == GrupoEquipo.Cantidad;
         }
     }
 }

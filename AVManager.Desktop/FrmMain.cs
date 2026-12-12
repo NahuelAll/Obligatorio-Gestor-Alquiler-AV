@@ -1,4 +1,5 @@
-﻿using AVManager.Desktop.Depositos;
+﻿using AVManager.Desktop.Contratacion;
+using AVManager.Desktop.Depositos;
 using AVManager.Desktop.Equipos;
 using AVManager.Desktop.Evento;
 
@@ -22,6 +23,11 @@ namespace AVManager.Desktop
 
             panelForms.Controls.Add(formulario);
             formulario.Show();
+        }
+
+        private void btnContratacion_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmContratacion());
         }
 
         private void btnClientes_Click(object sender, EventArgs e)
@@ -58,8 +64,6 @@ namespace AVManager.Desktop
         private void btnDeposito_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new FrmDepositos());
-        }
-
-        
+        }        
     }
 }

@@ -8,9 +8,11 @@
     [TipoEquipo]  VARCHAR (50) NOT NULL,
     [Estado]      VARCHAR (50) NOT NULL,
     [Grupo]       VARCHAR (50) NOT NULL,
+    [Precio]      DECIMAL (12, 2) DEFAULT (0) NOT NULL,
     [IdDeposito]  INT          NOT NULL,
     PRIMARY KEY CLUSTERED ([IdEquipo] ASC),
     CHECK ([Anio]<=datepart(year,getdate())),
+    CHECK ([Precio]>=(0)),
     FOREIGN KEY ([IdDeposito]) REFERENCES [dbo].[Deposito] ([IdDeposito]),
     UNIQUE NONCLUSTERED ([NumSerie] ASC)
 );

@@ -82,7 +82,7 @@ namespace AVManager.Desktop
                 return;
 
             string columna = dgvPagos.Columns[args.ColumnIndex].Name;
-            AV.Entities.Pago pago = dgvPagos.Rows[args.RowIndex].DataBoundItem as AV.Entities.Pago;
+            AV.Entities.Pago? pago = dgvPagos.Rows[args.RowIndex].DataBoundItem as AV.Entities.Pago;
             if (pago == null)
                 return;
 

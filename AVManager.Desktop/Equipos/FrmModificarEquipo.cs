@@ -34,6 +34,7 @@ namespace AVManager.Desktop.Equipos
 
             cbxDeposito.DataSource = gestorDeposito.ObtenerDepositos();
             cbxDeposito.DisplayMember = "Nombre";
+            cbxDeposito.ValueMember = "Id";
 
             cbxEstado.DataSource = Enum.GetValues(typeof(EstadoEquipo));
             cbxTipo.DataSource = Enum.GetValues(typeof(TipoEquipo));
@@ -44,11 +45,12 @@ namespace AVManager.Desktop.Equipos
             tbxMarca.Text = equipo.Marca;
             tbxModelo.Text = equipo.Modelo;
             numAnio.Value = equipo.Anio;
+            nudPrecio.Value = equipo.Precio;
 
             cbxEstado.SelectedItem = equipo.Estado;
             cbxTipo.SelectedItem = equipo.Tipo;
             cbxGrupo.SelectedItem = equipo.Grupo;
-            cbxDeposito.SelectedItem = equipo.Deposito;
+            cbxDeposito.SelectedValue = equipo.Deposito.Id;
 
             IdExistente = equipo.Id;
         }
@@ -62,10 +64,10 @@ namespace AVManager.Desktop.Equipos
                 string marca = tbxMarca.Text;
                 string modelo = tbxModelo.Text;
                 int anio = (int)numAnio.Value;
-                EstadoEquipo estado = (EstadoEquipo)cbxEstado.SelectedItem;
-                TipoEquipo tipo = (TipoEquipo)cbxEstado.SelectedItem;
-                GrupoEquipo grupo = (GrupoEquipo)cbxGrupo.SelectedItem;
-                Deposito deposito = (Deposito)cbxDeposito.SelectedItem;
+                EstadoEquipo estado = (EstadoEquipo)cbxEstado.SelectedItem!;
+                TipoEquipo tipo = (TipoEquipo)cbxTipo.SelectedItem!;       // antes leía cbxEstado
+                GrupoEquipo grupo = (GrupoEquipo)cbxGrupo.SelectedItem!;
+                Deposito deposito = (Deposito)cbxDeposito.SelectedItem!;
 
                 Equipo equipo = new Equipo()
                 {
@@ -78,27 +80,34 @@ namespace AVManager.Desktop.Equipos
                     Anio = anio,
                     Tipo = tipo,
                     Grupo = grupo,
-                    Deposito = deposito
+                    Deposito = deposito,
+                    CantidadTotal = (int)nudCantidadTotal.Value,
                 };
 
                 gestor.ModificarEquipo(equipo);
                 formEquipo.MostrarEquipos();
 
-                MessageBox.Show("Se ha Modificado el equipo correctamente");
+                MessageBox.Show("Se ha modificado el equipo correctamente");
+                Close();
             }
             catch (Exception ex)
             {
-                throw new Exception("No se pudo modificar el Equipo", ex);
-            }
-            finally
-            {
-                this.Close();
+                Exception error = ex;
+                while (error.InnerException != null)
+                    error = error.InnerException;
+
+                MessageBox.Show("No se pudo modificar el equipo: " + error.Message);
             }
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void cbxGrupo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            nudCantidadTotal.Enabled = cbxGrupo.SelectedValue is GrupoEquipo grupo && grupo == GrupoEquipo.Cantidad;
         }
     }
 }

@@ -41,12 +41,14 @@
             lblEquipo = new Label();
             btnAgregarEquipo = new Button();
             btnQuitarEquipo = new Button();
+            lstEquipos = new ListBox();
+            lblDatosEvento = new Label();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             SuspendLayout();
             // 
             // nudCantidad
             // 
-            nudCantidad.Location = new Point(72, 199);
+            nudCantidad.Location = new Point(75, 361);
             nudCantidad.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             nudCantidad.Name = "nudCantidad";
             nudCantidad.Size = new Size(302, 23);
@@ -57,7 +59,7 @@
             lblCantidad.AutoSize = true;
             lblCantidad.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblCantidad.ForeColor = Color.AliceBlue;
-            lblCantidad.Location = new Point(72, 177);
+            lblCantidad.Location = new Point(75, 339);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(78, 19);
             lblCantidad.TabIndex = 10;
@@ -68,7 +70,7 @@
             lblCliente.AutoSize = true;
             lblCliente.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblCliente.ForeColor = Color.AliceBlue;
-            lblCliente.Location = new Point(72, 58);
+            lblCliente.Location = new Point(75, 131);
             lblCliente.Name = "lblCliente";
             lblCliente.Size = new Size(62, 19);
             lblCliente.TabIndex = 2;
@@ -83,6 +85,7 @@
             btnAgregar.TabIndex = 12;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // btnCancelar
             // 
@@ -93,22 +96,24 @@
             btnCancelar.TabIndex = 13;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // cbxEvento
             // 
             cbxEvento.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEvento.FormattingEnabled = true;
-            cbxEvento.Location = new Point(72, 132);
+            cbxEvento.Location = new Point(75, 205);
             cbxEvento.Name = "cbxEvento";
             cbxEvento.Size = new Size(302, 23);
             cbxEvento.TabIndex = 5;
+            cbxEvento.SelectedIndexChanged += cbxEvento_SelectedIndexChanged;
             // 
             // lblEvento
             // 
             lblEvento.AutoSize = true;
             lblEvento.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblEvento.ForeColor = Color.AliceBlue;
-            lblEvento.Location = new Point(72, 108);
+            lblEvento.Location = new Point(75, 181);
             lblEvento.Name = "lblEvento";
             lblEvento.Size = new Size(63, 19);
             lblEvento.TabIndex = 4;
@@ -119,7 +124,7 @@
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.AliceBlue;
-            lblTitulo.Location = new Point(110, 22);
+            lblTitulo.Location = new Point(110, 9);
             lblTitulo.Name = "lblTitulo";
             lblTitulo.RightToLeft = RightToLeft.No;
             lblTitulo.Size = new Size(221, 32);
@@ -131,7 +136,7 @@
             // 
             cbxCliente.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxCliente.FormattingEnabled = true;
-            cbxCliente.Location = new Point(72, 80);
+            cbxCliente.Location = new Point(75, 153);
             cbxCliente.Name = "cbxCliente";
             cbxCliente.Size = new Size(302, 23);
             cbxCliente.TabIndex = 3;
@@ -140,7 +145,7 @@
             // 
             cbxEquipo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEquipo.FormattingEnabled = true;
-            cbxEquipo.Location = new Point(68, 267);
+            cbxEquipo.Location = new Point(75, 263);
             cbxEquipo.Name = "cbxEquipo";
             cbxEquipo.Size = new Size(302, 23);
             cbxEquipo.TabIndex = 7;
@@ -150,7 +155,7 @@
             lblEquipo.AutoSize = true;
             lblEquipo.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblEquipo.ForeColor = Color.AliceBlue;
-            lblEquipo.Location = new Point(68, 243);
+            lblEquipo.Location = new Point(75, 239);
             lblEquipo.Name = "lblEquipo";
             lblEquipo.Size = new Size(64, 19);
             lblEquipo.TabIndex = 6;
@@ -158,21 +163,39 @@
             // 
             // btnAgregarEquipo
             // 
-            btnAgregarEquipo.Location = new Point(224, 307);
+            btnAgregarEquipo.Location = new Point(231, 303);
             btnAgregarEquipo.Name = "btnAgregarEquipo";
             btnAgregarEquipo.Size = new Size(150, 30);
             btnAgregarEquipo.TabIndex = 8;
             btnAgregarEquipo.Text = "Agregar equipo";
             btnAgregarEquipo.UseVisualStyleBackColor = true;
+            btnAgregarEquipo.Click += btnAgregarEquipo_Click;
             // 
             // btnQuitarEquipo
             // 
-            btnQuitarEquipo.Location = new Point(68, 307);
+            btnQuitarEquipo.Location = new Point(75, 303);
             btnQuitarEquipo.Name = "btnQuitarEquipo";
             btnQuitarEquipo.Size = new Size(150, 30);
             btnQuitarEquipo.TabIndex = 9;
             btnQuitarEquipo.Text = "Quitar equipo";
             btnQuitarEquipo.UseVisualStyleBackColor = true;
+            btnQuitarEquipo.Click += btnQuitarEquipo_Click;
+            // 
+            // lstEquipos
+            // 
+            lstEquipos.FormattingEnabled = true;
+            lstEquipos.Location = new Point(75, 59);
+            lstEquipos.Name = "lstEquipos";
+            lstEquipos.Size = new Size(302, 64);
+            lstEquipos.TabIndex = 14;
+            // 
+            // lblDatosEvento
+            // 
+            lblDatosEvento.ForeColor = Color.AliceBlue;
+            lblDatosEvento.Location = new Point(73, 201);
+            lblDatosEvento.Name = "lblDatosEvento";
+            lblDatosEvento.Size = new Size(302, 70);
+            lblDatosEvento.TabIndex = 5;
             // 
             // FrmAgregarSolicitud
             // 
@@ -180,6 +203,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(449, 478);
+            Controls.Add(lstEquipos);
             Controls.Add(btnQuitarEquipo);
             Controls.Add(btnAgregarEquipo);
             Controls.Add(cbxEquipo);
@@ -194,6 +218,7 @@
             Controls.Add(lblEvento);
             Controls.Add(lblTitulo);
             Name = "FrmAgregarSolicitud";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Solicitud";
             ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
             ResumeLayout(false);
@@ -215,5 +240,8 @@
         private Label lblEquipo;
         private Button btnAgregarEquipo;
         private Button btnQuitarEquipo;
+        private Label lblDatosEvento;
+        private ListBox lstEquipos;
+        private Label label1;
     }
 }

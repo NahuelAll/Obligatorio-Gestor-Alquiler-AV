@@ -19,7 +19,9 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"insert into Equipo (NumSerie, NombreEquip,ModeloEquip, MarcaEquip, Anio, Estado,TipoEquipo, IdDeposito,Grupo) values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @TipoEquipo, @IdDeposito, @Grupo)";
+                string consulta = @"insert into Equipo (NumSerie, NombreEquip, ModeloEquip, MarcaEquip, Anio, Estado, TipoEquipo, IdDeposito, Grupo, Precio)
+                                    output inserted.IdEquipo
+                                    values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @TipoEquipo, @IdDeposito, @Grupo, @Precio)";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -32,9 +34,19 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
-
-                comando.ExecuteNonQuery();
-
+                comando.Parameters.AddWithValue("@Precio", equipo.Precio);
+                int idEquipo = (int)comando.ExecuteScalar();
+                
+                if (equipo.Grupo == GrupoEquipo.Cantidad)
+                {
+                    consulta = @"insert into Existencia (CantidadTotal, IdEquipo, IdDeposito)
+                                values (@Cantidad, @IdEquipo, @IdDeposito)";
+                    comando = new SqlCommand(consulta, conexiondb);
+                    comando.Parameters.AddWithValue("@Cantidad", equipo.CantidadTotal);
+                    comando.Parameters.AddWithValue("@IdEquipo", idEquipo);
+                    comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
+                    comando.ExecuteNonQuery();
+                }
             }
             catch (Exception ex)
             {
@@ -55,7 +67,10 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, TipoEquipo = @TipoEquipo, IdDeposito = @IdDeposito,Grupo = @Grupo where IdEquipo = @IdEquipo";
+                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, 
+                                    MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, TipoEquipo = @TipoEquipo, IdDeposito = @IdDeposito,
+                                    Grupo = @Grupo, Precio = @Precio 
+                                    where IdEquipo = @IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -68,10 +83,34 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@Precio", equipo.Precio);
                 comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
 
 
                 comando.ExecuteNonQuery();
+
+                if (equipo.Grupo == GrupoEquipo.Cantidad)
+                {
+                    consulta = @"update Existencia
+                                set CantidadTotal = @Cantidad, IdDeposito = @IdDeposito
+                                where IdEquipo = @IdEquipo";
+                    comando = new SqlCommand(consulta, conexiondb);
+                    comando.Parameters.AddWithValue("@Cantidad", equipo.CantidadTotal);
+                    comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
+                    comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
+                    
+                    if (comando.ExecuteNonQuery() == 0)
+                    {
+                        consulta = @"insert into Existencia (CantidadTotal, IdEquipo, IdDeposito)
+                     values (@Cantidad, @IdEquipo, @IdDeposito)";
+                        comando = new SqlCommand(consulta, conexiondb);
+                        comando.Parameters.AddWithValue("@Cantidad", equipo.CantidadTotal);
+                        comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
+                        comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
+                        comando.ExecuteNonQuery();
+                    }
+                }
+                
             }
             catch (Exception ex)
             {
@@ -91,7 +130,8 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"delete from Equipo where IdEquipo = @IdEquipo";
+                string consulta = @"delete from Existencia where IdEquipo = @IdEquipo;
+                                delete from Equipo where IdEquipo = @IdEquipo;";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -120,7 +160,11 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select e.IdEquipo, e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.TipoEquipo, e.Estado, e.IdDeposito, e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo from Equipo e inner join Deposito d on e.IdDeposito = d.IdDeposito";
+                string consulta = @"select e.IdEquipo, e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.TipoEquipo, e.Estado, e.IdDeposito, 
+                                    e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo, x.CantidadTotal, e.Precio
+                                    from Equipo e
+                                    inner join Deposito d on e.IdDeposito = d.IdDeposito
+                                    left join Existencia x on x.IdEquipo = e.IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -147,8 +191,14 @@ namespace AV.Data.Repositorios
                         Tipo = Enum.Parse<TipoEquipo>(lector.GetString(6)),
                         Estado = Enum.Parse<EstadoEquipo>(lector.GetString(7)),
                         Deposito = deposito,
-                        Grupo = Enum.Parse<GrupoEquipo>(lector.GetString(9))
+                        Grupo = Enum.Parse<GrupoEquipo>(lector.GetString(9)),
+                        Precio = lector.GetDecimal(15)
                     };
+
+                    if (lector.IsDBNull(14))
+                        equipo.CantidadTotal = 1;
+                    else
+                        equipo.CantidadTotal = lector.GetInt32(14);
 
                     equipos.Add(equipo);
                 }

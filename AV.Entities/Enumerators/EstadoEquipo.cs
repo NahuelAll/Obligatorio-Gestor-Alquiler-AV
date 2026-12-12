@@ -10,7 +10,7 @@ namespace AV.Entities.Enumerators
         EnPreparacion,
         Disponible,
         EnMantenimiento,
-        reservado,
+        Reservado,
         FueraDeServicio
     }
 }

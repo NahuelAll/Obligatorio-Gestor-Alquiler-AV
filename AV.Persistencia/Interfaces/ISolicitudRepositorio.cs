@@ -13,5 +13,6 @@ namespace AV.Persistencia.Interfaces
         void CambiarEstado(int idSolicitud, EstadoSolicitud estado);
         List<Solicitud> ObtenerSolicitudes();
         int ObtenerDisponibilidad(int idEquipo, int idEvento);
+        void AceptarSolicitud(Solicitud solicitud, Contratacion contratacion);
     }
 }

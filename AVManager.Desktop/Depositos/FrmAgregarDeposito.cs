@@ -41,25 +41,21 @@ namespace AVManager.Desktop.Depositos
                 Nombre = nombre,
                 Direccion = direccion,
                 Telefono = Telefono
+
             };
 
             try
             {
                 gestor.GuardarDeposito(deposito);
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("No se ha podido guardar los datos del deposito");
-                throw new Exception("No se ha podido");
-            }
-            finally
-            {
+                MessageBox.Show("El deposito se ha guardado correctamente");
                 tbxNombre.Text = string.Empty;
                 tbxDireccion.Text = string.Empty;
                 tbxTelefono.Text = string.Empty;
-
-                MessageBox.Show("El deposito se ha guardado correctamente");
                 formDepositos.MostrarDepositos();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se ha podido guardar los datos del deposito: " + ex.Message);
             }
         }
     }
