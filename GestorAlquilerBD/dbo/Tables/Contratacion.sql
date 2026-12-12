@@ -10,7 +10,7 @@
     PRIMARY KEY CLUSTERED ([IdContrat] ASC),
     -- A = aceptada, M = modificada, R = rechazada, F = Finalizada.
     CHECK ([Estado]='F' OR [Estado]='R' OR [Estado]='M' OR [Estado]='A'),
-    CHECK ([FechaHasta] > [FechaDesde]),
+    CHECK ([FechaHasta] >= [FechaDesde]),
     FOREIGN KEY ([IdSolicitud]) REFERENCES [dbo].[Solicitud] ([IdSolicitud]),
     UNIQUE NONCLUSTERED ([IdSolicitud] ASC)
 );

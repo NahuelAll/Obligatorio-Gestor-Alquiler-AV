@@ -28,82 +28,71 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button3 = new Button();
-            button1 = new Button();
-            button2 = new Button();
-            label1 = new Label();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            btnAgregarSolicitud = new Button();
+            btnModificarSolicitud = new Button();
+            lblTitulo = new Label();
+            dgvSolicitud = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvSolicitud).BeginInit();
             SuspendLayout();
             // 
-            // button3
+            // btnAgregarSolicitud
             // 
-            button3.Location = new Point(123, 662);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 39);
-            button3.TabIndex = 12;
-            button3.Text = "Buscar Solicitud";
-            button3.UseVisualStyleBackColor = true;
+            btnAgregarSolicitud.Location = new Point(694, 662);
+            btnAgregarSolicitud.Name = "btnAgregarSolicitud";
+            btnAgregarSolicitud.Size = new Size(138, 39);
+            btnAgregarSolicitud.TabIndex = 3;
+            btnAgregarSolicitud.Text = "Agregar Solicitud";
+            btnAgregarSolicitud.UseVisualStyleBackColor = true;
+            btnAgregarSolicitud.Click += btnAgregarSolicitud_Click;
             // 
-            // button1
+            // btnModificarSolicitud
             // 
-            button1.Location = new Point(836, 662);
-            button1.Name = "button1";
-            button1.Size = new Size(138, 39);
-            button1.TabIndex = 11;
-            button1.Text = "Agregar Solicitud";
-            button1.UseVisualStyleBackColor = true;
+            btnModificarSolicitud.Location = new Point(200, 662);
+            btnModificarSolicitud.Name = "btnModificarSolicitud";
+            btnModificarSolicitud.Size = new Size(138, 39);
+            btnModificarSolicitud.TabIndex = 4;
+            btnModificarSolicitud.Text = "Modificar Solicitud";
+            btnModificarSolicitud.UseVisualStyleBackColor = true;
+            btnModificarSolicitud.Click += btnModificarSolicitud_Click;
             // 
-            // button2
+            // lblTitulo
             // 
-            button2.Location = new Point(466, 662);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 39);
-            button2.TabIndex = 10;
-            button2.Text = "Modificar Solicitud";
-            button2.UseVisualStyleBackColor = true;
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(460, 48);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(154, 37);
+            lblTitulo.TabIndex = 1;
+            lblTitulo.Text = "Solicitud";
             // 
-            // label1
+            // dgvSolicitud
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(460, 48);
-            label1.Name = "label1";
-            label1.Size = new Size(154, 37);
-            label1.TabIndex = 9;
-            label1.Text = "Solicitud";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 8;
+            dgvSolicitud.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSolicitud.Location = new Point(30, 127);
+            dgvSolicitud.Name = "dgvSolicitud";
+            dgvSolicitud.Size = new Size(1027, 411);
+            dgvSolicitud.TabIndex = 2;
             // 
             // FrmSolicitud
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(button3);
-            Controls.Add(button1);
-            Controls.Add(button2);
-            Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(btnAgregarSolicitud);
+            Controls.Add(btnModificarSolicitud);
+            Controls.Add(lblTitulo);
+            Controls.Add(dgvSolicitud);
             Name = "FrmSolicitud";
             Text = "Solicitud";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvSolicitud).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button button3;
-        private Button button1;
-        private Button button2;
-        private Label label1;
-        private DataGridView dataGridView1;
+        private Button btnAgregarSolicitud;
+        private Button btnModificarSolicitud;
+        private Label lblTitulo;
+        private DataGridView dgvSolicitud;
     }
 }

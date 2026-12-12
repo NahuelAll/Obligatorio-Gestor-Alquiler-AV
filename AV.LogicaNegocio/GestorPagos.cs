@@ -17,6 +17,8 @@ namespace AV.LogicaNegocio
         public void RegistrarPagos(Pago pago)
         {
             SaldoContratacion saldo = repositorio.ObtenerSaldo(pago.IdContratacion);
+            if (saldo == null)
+                throw new Exception("No existe un Contrato asociado");
             if (pago.Monto <= 0)
                 throw new Exception("El saldo a abonar no puede ser negativos");
             if (pago.Monto > saldo.Saldo)
