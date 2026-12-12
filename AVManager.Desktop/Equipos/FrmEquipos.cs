@@ -18,7 +18,7 @@ namespace AVManager.Desktop
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)
         {
-            new FrmAgregarEquipo().Show();
+            new FrmAgregarEquipo(this).Show();
         }
     }
 }

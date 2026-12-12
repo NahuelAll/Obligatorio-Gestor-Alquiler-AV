@@ -68,17 +68,18 @@ namespace AVManager.Desktop.Cliente.Agregar
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-            limpiarCampos();
+            Form formulario = Application.OpenForms["FrmAgregarCliente"];
+            formulario?.Close();
         }
 
-        private void limpiarCampos()
-        {
-            tbxEmail.Text = string.Empty;
-            tbxTel.Text = string.Empty;
-            tbxCi.Text = string.Empty;
-            tbxNombre.Text = string.Empty;
-            tbxApellido.Text = string.Empty;
-        }
+        //private void limpiarCampos()
+        //{
+        //    tbxEmail.Text = string.Empty;
+        //    tbxTel.Text = string.Empty;
+        //    tbxCi.Text = string.Empty;
+        //    tbxNombre.Text = string.Empty;
+        //    tbxApellido.Text = string.Empty;
+        //}
 
     }
 }

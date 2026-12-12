@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Operations Version="1.0" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+  <Operation Name="Rename Refactor" Key="f31dd650-5b08-4299-b0bb-bdeef6988613" ChangeDateTime="12/11/2026 22:51:36">
+    <Property Name="ElementName" Value="[dbo].[Equipo].[IdTipo_Equip]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Equipo]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Tipo_Equipo" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="2f9cdf82-93a2-4a48-9c94-25c187e2d2eb" ChangeDateTime="12/11/2026 22:51:41">
+    <Property Name="ElementName" Value="[dbo].[Equipo].[IdEstado]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Equipo]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Estado" />
+  </Operation>
+</Operations>

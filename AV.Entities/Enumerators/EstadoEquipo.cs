@@ -6,10 +6,11 @@ namespace AV.Entities.Enumerators
 {
     public enum EstadoEquipo
     {
-        Averiado,
-        EnServicio,
+        Alquilado,
+        EnPreparacion,
         Disponible,
-        EnMantenimiento
-
+        EnMantenimiento,
+        reservado,
+        FueraDeServicio
     }
 }

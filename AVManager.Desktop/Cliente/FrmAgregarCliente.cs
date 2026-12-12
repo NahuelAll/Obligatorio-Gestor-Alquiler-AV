@@ -32,16 +32,15 @@ namespace AVManager.Desktop.Cliente
 
         private void cbxResponsable_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
 
             TipoCliente seleccionado = (TipoCliente)cbxTipoCliente.SelectedItem;
 
             if (seleccionado == TipoCliente.ClienteParticular)
-                AbrirFormulario(new FrmClienteParticular(this));
+                AbrirFormulario(new FrmClienteParticular());
             else if(seleccionado == TipoCliente.ClienteEmpresa)
-                AbrirFormulario(new FrmClienteEmpresa(this));
-            else
-                AbrirFormulario(new FrmClienteOrganizacion(this));
+                AbrirFormulario(new FrmClienteEmpresa());
+            else if(seleccionado == TipoCliente.ClienteOrganizacion)
+                AbrirFormulario(new FrmClienteOrganizacion());
         }
     }
 }

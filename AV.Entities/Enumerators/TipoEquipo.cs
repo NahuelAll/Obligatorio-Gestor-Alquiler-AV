@@ -4,8 +4,17 @@ using System.Text;
 
 namespace AV.Entities.Enumerators
 {
-    public class TipoEquipo
+    public enum TipoEquipo
     {
-        List<string> TipoEquipos = [];
+        Vizualizacion,
+        proyeccion,
+        CapturaDeAudio,
+        MezclaDeAudio,
+        Reproduccion,
+        Sonido,
+        Procesamiento,
+        Controles,
+        Iluminacion,
+        Soporte
     }
 }

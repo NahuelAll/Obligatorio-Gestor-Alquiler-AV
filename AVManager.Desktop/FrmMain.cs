@@ -1,4 +1,5 @@
 ﻿using AVManager.Desktop.Depositos;
+using AVManager.Desktop.Equipo;
 using AVManager.Desktop.Evento;
 using System;
 using System.Collections.Generic;
@@ -65,5 +66,7 @@ namespace AVManager.Desktop
         {
             AbrirFormulario(new FrmDepositos());
         }
+
+        
     }
 }

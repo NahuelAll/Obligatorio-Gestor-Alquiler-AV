@@ -5,16 +5,17 @@
     [ModeloEquip]  VARCHAR (50) NOT NULL,
     [MarcaEquip]   VARCHAR (50) NOT NULL,
     [Anio]         SMALLINT     DEFAULT (datepart(year,getdate())) NOT NULL,
-    [IdTipo_Equip] INT          NOT NULL,
-    [IdEstado]     INT          NOT NULL,
+    [Tipo_Equipo] VARCHAR(50)          NOT NULL,
+    [Estado]     VARCHAR(50)          NOT NULL,
     [IdDeposito]   INT          NOT NULL,
-    [IdCompra]     INT          NOT NULL,
+    [IdCompra]     INT          
     PRIMARY KEY CLUSTERED ([IdEquipo] ASC),
+    [GrupoEquip] VARCHAR(50) NOT NULL, 
     CHECK ([Anio]<=datepart(year,getdate())),
     FOREIGN KEY ([IdCompra]) REFERENCES [dbo].[Compra] ([IdCompra]),
     FOREIGN KEY ([IdDeposito]) REFERENCES [dbo].[Deposito] ([IdDeposito]),
-    FOREIGN KEY ([IdEstado]) REFERENCES [dbo].[EstadoEquipo] ([IdEstado]),
-    FOREIGN KEY ([IdTipo_Equip]) REFERENCES [dbo].[Tipo_Equipo] ([IdTipo_Equip]),
+    FOREIGN KEY ([Estado]) REFERENCES [dbo].[EstadoEquipo] ([IdEstado]),
+    FOREIGN KEY ([Tipo_Equipo]) REFERENCES [dbo].[Tipo_Equipo] ([IdTipo_Equip]),
     UNIQUE NONCLUSTERED ([NumSerie] ASC)
 );
 

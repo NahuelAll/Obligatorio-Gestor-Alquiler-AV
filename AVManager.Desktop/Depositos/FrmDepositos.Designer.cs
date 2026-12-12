@@ -28,22 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button3 = new Button();
+            btnEliminarDeposito = new Button();
             label1 = new Label();
-            button2 = new Button();
+            btnModificarDeposito = new Button();
             btnAgregarEquipo = new Button();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            dgvDepositos = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvDepositos).BeginInit();
             SuspendLayout();
             // 
-            // button3
+            // btnEliminarDeposito
             // 
-            button3.Location = new Point(134, 662);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 39);
-            button3.TabIndex = 13;
-            button3.Text = "Eliminar Equipo";
-            button3.UseVisualStyleBackColor = true;
+            btnEliminarDeposito.Location = new Point(134, 662);
+            btnEliminarDeposito.Name = "btnEliminarDeposito";
+            btnEliminarDeposito.Size = new Size(138, 39);
+            btnEliminarDeposito.TabIndex = 13;
+            btnEliminarDeposito.Text = "Eliminar Deposito";
+            btnEliminarDeposito.UseVisualStyleBackColor = true;
+            btnEliminarDeposito.Click += btnEliminarDeposito_Click;
             // 
             // label1
             // 
@@ -55,14 +56,15 @@
             label1.TabIndex = 12;
             label1.Text = "Depositos";
             // 
-            // button2
+            // btnModificarDeposito
             // 
-            button2.Location = new Point(466, 662);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 39);
-            button2.TabIndex = 11;
-            button2.Text = "Modificar Deposito";
-            button2.UseVisualStyleBackColor = true;
+            btnModificarDeposito.Location = new Point(466, 662);
+            btnModificarDeposito.Name = "btnModificarDeposito";
+            btnModificarDeposito.Size = new Size(138, 39);
+            btnModificarDeposito.TabIndex = 11;
+            btnModificarDeposito.Text = "Modificar Deposito";
+            btnModificarDeposito.UseVisualStyleBackColor = true;
+            btnModificarDeposito.Click += btnModificarDeposito_Click;
             // 
             // btnAgregarEquipo
             // 
@@ -72,38 +74,43 @@
             btnAgregarEquipo.TabIndex = 10;
             btnAgregarEquipo.Text = "Agregar Deposito";
             btnAgregarEquipo.UseVisualStyleBackColor = true;
+            btnAgregarEquipo.Click += btnAgregarDeposito_Click;
             // 
-            // dataGridView1
+            // dgvDepositos
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 9;
+            dgvDepositos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDepositos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDepositos.Location = new Point(30, 127);
+            dgvDepositos.Name = "dgvDepositos";
+            dgvDepositos.Size = new Size(1027, 411);
+            dgvDepositos.TabIndex = 9;
+            dgvDepositos.DoubleClick += dgvDepositos_DoubleClick;
             // 
             // FrmDepositos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(button3);
+            Controls.Add(btnEliminarDeposito);
             Controls.Add(label1);
-            Controls.Add(button2);
+            Controls.Add(btnModificarDeposito);
             Controls.Add(btnAgregarEquipo);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvDepositos);
             Name = "FrmDepositos";
             Text = "FrmDepositos";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDepositos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
+
+
         #endregion
 
-        private Button button3;
+        private Button btnEliminarDeposito;
         private Label label1;
-        private Button button2;
+        private Button btnModificarDeposito;
         private Button btnAgregarEquipo;
-        private DataGridView dataGridView1;
+        private DataGridView dgvDepositos;
     }
 }

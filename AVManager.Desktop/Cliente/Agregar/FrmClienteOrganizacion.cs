@@ -63,7 +63,8 @@ namespace AVManager.Desktop.Cliente.Agregar
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-
+            Form formulario = Application.OpenForms["FrmAgregarCliente"];
+            formulario?.Close();
         }
     }
 }

@@ -20,6 +20,7 @@ namespace AVManager.Desktop.Cliente.Agregar
             InitializeComponent();
             ClienteRepositorio repositorio = new ClienteRepositorio();
             gestorClientes = new GestorClientes(repositorio);
+            
         }
 
         public FrmClienteEmpresa(Empresa empresa) : this()
@@ -58,6 +59,12 @@ namespace AVManager.Desktop.Cliente.Agregar
             {
                 MessageBox.Show("Error al subir el cliente " + ex.Message);
             }
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            Form formulario = Application.OpenForms["FrmAgregarCliente"];
+            formulario?.Close();
         }
     }
 }

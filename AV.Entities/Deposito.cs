@@ -6,10 +6,10 @@ namespace AV.Entities
 {
     public class Deposito
     {
-        int id { get; set; }
-        string ? nombre { get; set; }
-        string ? direccion { get; set; }
-        int telefono { get; set; }
+        public int Id { get; set; }
+        public required string ? Nombre { get; set; }
+        public required string ? Direccion { get; set; }
+        public required string Telefono { get; set; }
 
     }
 }

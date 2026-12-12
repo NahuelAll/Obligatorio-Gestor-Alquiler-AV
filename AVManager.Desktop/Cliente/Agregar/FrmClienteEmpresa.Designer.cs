@@ -156,6 +156,8 @@
             PerformLayout();
         }
 
+        
+
         #endregion
 
         private Button btnCerrar;

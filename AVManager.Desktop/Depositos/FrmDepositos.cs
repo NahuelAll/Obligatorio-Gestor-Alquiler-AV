@@ -1,4 +1,8 @@
-﻿using System;
+﻿using AV.Entities;
+using AV.Data.Repositorios;
+using AV.Persistencia;
+using AV.Persistencia.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,9 +14,42 @@ namespace AVManager.Desktop.Depositos
 {
     public partial class FrmDepositos : Form
     {
+        private GestorDeposito gestor;
+        internal void MostrarDepositos()
+        {
+            dgvDepositos.DataSource = gestor.ObtenerDepositos();
+        }
         public FrmDepositos()
         {
             InitializeComponent();
+            IDepositoRepositorio repositorio = new DepositoRepositorio();
+            gestor = new GestorDeposito(repositorio);
+            MostrarDepositos();
+        }
+
+        private void btnAgregarDeposito_Click(object sender, EventArgs e)
+        {
+            new FrmAgregarDeposito(this).Show();
+        }
+
+        private void btnModificarDeposito_Click(object sender, EventArgs e)
+        {
+            Deposito deposito = (Deposito)dgvDepositos.CurrentRow.DataBoundItem;
+            new FrmModificarDeposito(deposito, this).Show();
+        }
+
+        private void dgvDepositos_DoubleClick(object sender, EventArgs e)
+        {
+            Deposito deposito = (Deposito)dgvDepositos.CurrentRow.DataBoundItem;
+
+            MessageBox.Show($"Seleccionado {deposito.Nombre}");
+        }
+
+        private void btnEliminarDeposito_Click(object sender, EventArgs e)
+        {
+            Deposito deposito = (Deposito) dgvDepositos.CurrentRow.DataBoundItem;
+            gestor.EliminarDeposito(deposito);
+            MostrarDepositos();
         }
     }
 }

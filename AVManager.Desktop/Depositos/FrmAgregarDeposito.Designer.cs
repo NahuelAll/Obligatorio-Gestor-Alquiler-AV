@@ -34,7 +34,7 @@
             tbxDireccion = new TextBox();
             tbxNombre = new TextBox();
             btnCerrar = new Button();
-            button1 = new Button();
+            btnAgregarDeposito = new Button();
             label1 = new Label();
             tbxTelefono = new TextBox();
             SuspendLayout();
@@ -98,14 +98,15 @@
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
             // 
-            // button1
+            // btnAgregarDeposito
             // 
-            button1.Location = new Point(313, 458);
-            button1.Name = "button1";
-            button1.Size = new Size(101, 34);
-            button1.TabIndex = 24;
-            button1.Text = "Agregar";
-            button1.UseVisualStyleBackColor = true;
+            btnAgregarDeposito.Location = new Point(313, 458);
+            btnAgregarDeposito.Name = "btnAgregarDeposito";
+            btnAgregarDeposito.Size = new Size(101, 34);
+            btnAgregarDeposito.TabIndex = 24;
+            btnAgregarDeposito.Text = "Agregar";
+            btnAgregarDeposito.UseVisualStyleBackColor = true;
+            btnAgregarDeposito.Click += btnAgregarDeposito_Click;
             // 
             // label1
             // 
@@ -139,7 +140,7 @@
             Controls.Add(tbxDireccion);
             Controls.Add(tbxNombre);
             Controls.Add(btnCerrar);
-            Controls.Add(button1);
+            Controls.Add(btnAgregarDeposito);
             Controls.Add(label1);
             Name = "FrmAgregarDeposito";
             Text = "FrmAgregarDeposito";
@@ -154,7 +155,7 @@
         private TextBox tbxDireccion;
         private TextBox tbxNombre;
         private Button btnCerrar;
-        private Button button1;
+        private Button btnAgregarDeposito;
         private Label label1;
         private TextBox tbxTelefono;
     }
