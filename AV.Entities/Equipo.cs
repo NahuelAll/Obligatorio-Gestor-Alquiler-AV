@@ -19,5 +19,11 @@ namespace AV.Entities
         public required GrupoEquipo Grupo { get; set; }
         public int CantidadTotal { get; set; } = 1;
         public decimal Precio { get; set; }
+
+        public string NombreDeposito
+        {
+            get { return Deposito?.Nombre; }
+        }
+
     }
 }
