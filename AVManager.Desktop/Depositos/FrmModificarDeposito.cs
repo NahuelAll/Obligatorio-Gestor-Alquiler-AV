@@ -39,31 +39,25 @@ namespace AVManager.Desktop.Depositos
 
         private void btnModificarDeposito_Click(object sender, EventArgs e)
         {
+            Deposito newDeposito = new Deposito()
+            {
+                Id = this.idExistente,
+                Nombre = tbxNombre.Text,
+                Direccion = tbxDireccion.Text,
+                Telefono = tbxTelefono.Text
+            };
+
             try
             {
-                Deposito newDeposito = new Deposito()
-                {
-                    Id = this.idExistente,
-                    Nombre = tbxNombre.Text,
-                    Direccion = tbxDireccion.Text,
-                    Telefono = tbxTelefono.Text
-                };
-                
                 gestor.ActualizarDeposito(newDeposito);
-
                 MessageBox.Show("Se modifico correctamente el deposito");
-
-                
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("no se pudo modificar el Deposito seleccionado");
-                throw new Exception("Fallo en modificar deposito");
-            }
-            finally
-            {
                 this.formDeposito.MostrarDepositos();
                 this.Close();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("no se pudo modificar el Deposito seleccionado " + ex.Message);
             }
         }
     }

@@ -70,7 +70,7 @@ namespace AV.Data.Repositorios
             }
         }
 
-        public SaldoContratacion ObtenerSaldo(int idContratacion)
+        public SaldoContratacion? ObtenerSaldo(int idContratacion)
         {
             SqlConnection conexionBD = conexion.ObtenerConexion();
             SqlDataReader? dataReader = null;

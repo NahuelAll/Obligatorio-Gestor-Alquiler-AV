@@ -70,13 +70,12 @@ namespace AV.Data.Repositorios
                 conexionBD.Open();
                 string consulta = @"update Solicitud
                                     set Estado = @Estado
-                                    where IdSolicitud = @Idsolicitud";
+                                    where IdSolicitud = @IdSolicitud";
                 SqlCommand comando = new SqlCommand(consulta, conexionBD);
                 comando.Parameters.AddWithValue("@Estado", estado.ToString());
                 comando.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
 
-                var resultado = comando.ExecuteNonQuery();
-                if (resultado == 0)
+                if (comando.ExecuteNonQuery() == 0)
                     throw new Exception("No se encontro la solicitud que quieres cambiar");
             }
             finally
@@ -89,7 +88,7 @@ namespace AV.Data.Repositorios
         public void ModificarSolicitud(Solicitud solicitud)
         {
             SqlConnection conexionBD = conexion.ObtenerConexion();
-            SqlTransaction transaction = null;
+            SqlTransaction? transaction = null;
             try
             {
                 conexionBD.Open();
@@ -97,14 +96,15 @@ namespace AV.Data.Repositorios
 
                 string consulta = @"update Solicitud
                                     set Estado = @Estado, IdCli = @IdCli, IdEvento = @IdEvento
-                                    where IdSolicitud = @Idsolicitud";
+                                    where IdSolicitud = @IdSolicitud";
+
                 SqlCommand comando = new SqlCommand(consulta, conexionBD, transaction);
                 comando.Parameters.AddWithValue("@Estado", EstadoSolicitud.Modificada.ToString());
                 comando.Parameters.AddWithValue("@IdCli", solicitud.IdCliente);
                 comando.Parameters.AddWithValue("@IdEvento", solicitud.IdEvento);
                 comando.Parameters.AddWithValue("@IdSolicitud", solicitud.Id);
                 if (comando.ExecuteNonQuery() == 0)
-                    throw new Exception("No se encontro la solicitud que quieres eliminar");
+                    throw new Exception("No se encontro la solicitud que quieres modificar");
 
 
                 consulta = @"delete from Solicitud_Equipo
@@ -117,6 +117,7 @@ namespace AV.Data.Repositorios
                 {
                     consulta = @"insert into Solicitud_Equipo(IdSolicitud, IdEquipo, CantidadRequerida)
                                  values (@IdSolicitud, @IdEquipo, @CantidadRequerida)";
+
                     comando = new SqlCommand(consulta, conexionBD, transaction);
                     comando.Parameters.AddWithValue("@IdSolicitud", solicitud.Id);
                     comando.Parameters.AddWithValue("@IdEquipo", solicitudEquipo.IdEquipo);
@@ -128,6 +129,68 @@ namespace AV.Data.Repositorios
                 solicitud.Estado = EstadoSolicitud.Modificada;
             }
             catch(Exception)
+            {
+                if (transaction != null)
+                    transaction.Rollback();
+                throw;
+            }
+            finally
+            {
+                if (conexionBD.State == System.Data.ConnectionState.Open)
+                    conexionBD.Close();
+            }
+        }
+
+        public void AceptarSolicitud(Solicitud solicitud, Contratacion contratacion)
+        {
+            SqlConnection conexionBD = conexion.ObtenerConexion();
+            SqlTransaction? transaction = null;
+            try
+            {
+                conexionBD.Open();
+                transaction = conexionBD.BeginTransaction();
+
+                string consulta = @"update Solicitud
+                                    set Estado = @Estado
+                                    where IdSolicitud = @IdSolicitud and (Estado = 'Pendiente' or Estado = 'Modificada')";
+
+                SqlCommand comando = new SqlCommand(consulta, conexionBD, transaction);
+                comando.Parameters.AddWithValue("@Estado", EstadoSolicitud.Aceptada.ToString());
+                comando.Parameters.AddWithValue("@IdSolicitud", solicitud.Id);
+                if (comando.ExecuteNonQuery() == 0)
+                    throw new Exception("La solicitud ya no esta pendiente o modificada");
+
+                consulta = @"insert into Contratacion(FechaDesde, FechaHasta, Estado, ImporteTotal, Observacion, IdSolicitud)
+                             output inserted.IdContrat
+                             values(@FechaDesde, @FechaHasta, @Estado, @ImporteTotal, @Observacion, @IdSolicitud)";
+
+                comando = new SqlCommand(consulta, conexionBD, transaction);
+                comando.Parameters.AddWithValue("@FechaDesde", solicitud.FechaDesde.Date);
+                comando.Parameters.AddWithValue("@FechaHasta", solicitud.FechaHasta.Date);
+                comando.Parameters.AddWithValue("@Estado", ((char)contratacion.Estado).ToString());
+                comando.Parameters.AddWithValue("@ImporteTotal", contratacion.ImporteTotal);
+                comando.Parameters.AddWithValue("@Observacion", (object?)contratacion.Observacion ?? DBNull.Value);
+                comando.Parameters.AddWithValue("@IdSolicitud", solicitud.Id);
+                contratacion.Id = (int)comando.ExecuteScalar();
+
+                int dias = (solicitud.FechaHasta.Date - solicitud.FechaDesde.Date).Days + 1;
+                foreach (SolicitudEquipo equipo in contratacion.Equipos)
+                {
+                    consulta = @"insert into Equipo_Contratacion(IdContrat, IdEquipo, Cantidad, DiasContratados, PrecioUnitario)
+                                 values(@IdContrat, @IdEquipo, @Cantidad, @Dias, @Precio)";
+                    comando = new SqlCommand(consulta, conexionBD, transaction);
+                    comando.Parameters.AddWithValue("@IdContrat", contratacion.Id);
+                    comando.Parameters.AddWithValue("@IdEquipo", equipo.IdEquipo);
+                    comando.Parameters.AddWithValue("@Cantidad", equipo.CantidadRequerida);
+                    comando.Parameters.AddWithValue("@Dias", dias);
+                    comando.Parameters.AddWithValue("@Precio", equipo.PrecioUnitario);
+                    comando.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+                solicitud.Estado = EstadoSolicitud.Aceptada;
+            }
+            catch (Exception)
             {
                 if (transaction != null)
                     transaction.Rollback();
@@ -167,28 +230,35 @@ namespace AV.Data.Repositorios
                 dataReader = comando.ExecuteReader();
                 if (!dataReader.Read())
                     throw new Exception("No se encontro el equipo");
-                string grupo = dataReader.GetString(0);
-                string estado = dataReader.GetString(1);
+                GrupoEquipo grupo = Enum.Parse<GrupoEquipo>(dataReader.GetString(0));
+                EstadoEquipo estado = Enum.Parse<EstadoEquipo>(dataReader.GetString(1), true);
                 dataReader.Close();
 
                 int total = 0;
-                if (grupo == GrupoEquipo.Cantidad.ToString())
+                if (grupo == GrupoEquipo.Cantidad)
                 {
                     consulta = @"select CantidadTotal
                                 from Existencia
                                 where IdEquipo = @IdEquipo";
+
                     comando = new SqlCommand(consulta, conexionBD);
                     comando.Parameters.AddWithValue("@IdEquipo", idEquipo);
                     dataReader = comando.ExecuteReader();
-                    if (dataReader.Read())
-                        total = dataReader.GetInt32(0);
+                    
+                    while (dataReader.Read())
+                        total += dataReader.GetInt32(0);
+
                     dataReader.Close();
                 }
-                else if (estado != EstadoEquipo.FueraDeServicio.ToString() && estado != EstadoEquipo.EnMantenimiento.ToString())
+                else if (grupo == GrupoEquipo.Individual)
                 {
-                    total = 1;
+                    if (estado != EstadoEquipo.FueraDeServicio &&
+                        estado != EstadoEquipo.EnMantenimiento)
+                    {
+                        total = 1;
+                    }
                 }
-
+                
                 int comprometido = 0;
                 consulta = @"select ec.Cantidad
                             from Equipo_Contratacion ec
@@ -223,10 +293,10 @@ namespace AV.Data.Repositorios
             try
             {
                 conexionBD.Open();
-                string consulta = @"select S.IdEquipo, E.NombreEquip, S.CantidadRequerida
-                                    from Solicitud_Equipo S
-                                    join Equipo E on E.IdEquipo = S.IdEquipo
-                                    where S.IdSolicitud = @IdSolicitud";
+                string consulta = @"select S.IdSolicitud, S.Fecha, S.Estado, S.IdCli, S.IdEvento, E.FechaInicio, E.FechaFin
+                                    from Solicitud S
+                                    join Evento E on E.IdEvento = S.IdEvento
+                                    order by S.IdSolicitud desc";
                 SqlCommand comando = new SqlCommand(consulta, conexionBD);
                 dataReader = comando.ExecuteReader();
 
@@ -238,7 +308,9 @@ namespace AV.Data.Repositorios
                         Fecha = dataReader.GetDateTime(1),
                         Estado = Enum.Parse<EstadoSolicitud>(dataReader.GetString(2)),
                         IdCliente = dataReader.GetGuid(3),
-                        IdEvento = dataReader.GetInt32(4)
+                        IdEvento = dataReader.GetInt32(4),
+                        FechaDesde = dataReader.GetDateTime(5),
+                        FechaHasta = dataReader.GetDateTime(6)
                     };
                     solicitudes.Add(solicitud);
                 }

@@ -27,6 +27,45 @@ namespace AV.LogicaNegocio
             repositorio.ModificarSolicitud(solicitud);
         }
 
+        public Contratacion AceptarSolicitud(Solicitud solicitud)
+        {
+            AlertaEstado(solicitud);
+            if (solicitud.FechaDesde == default || solicitud.FechaHasta == default)
+                throw new Exception("La solicitud no tiene fechas, recarga");
+
+            foreach (SolicitudEquipo solicitudEquipo in solicitud.Equipos)
+            {
+                if (solicitudEquipo.PrecioUnitario < 0)
+                    throw new Exception("El precio de " + solicitudEquipo.NombreEquipo + " no puede ser negativo");
+
+                int disponible = repositorio.ObtenerDisponibilidad(solicitudEquipo.IdEquipo, solicitud.IdEvento);
+                if (disponible < solicitudEquipo.CantidadRequerida)
+                {
+                    if (disponible < 0)
+                        disponible = 0;
+
+                    throw new Exception("No hay disponibilidad de " + solicitudEquipo.NombreEquipo + " para esas fechas. Pedido: " + solicitudEquipo.CantidadRequerida +
+                                        ", disponible: " + disponible);
+                }
+            }
+
+            int dias = (solicitud.FechaHasta.Date - solicitud.FechaDesde.Date).Days + 1;
+            decimal importeTotal = 0;
+            foreach (SolicitudEquipo solicitudEquipo in solicitud.Equipos)
+                importeTotal = importeTotal + solicitudEquipo.PrecioUnitario * solicitudEquipo.CantidadRequerida * dias;
+
+            Contratacion contratacion = new Contratacion()
+            {
+                Fecha = DateTime.Today,
+                Estado = EstadoContratacion.Acceptada,
+                ImporteTotal = importeTotal,
+                Solicitud = solicitud,
+                Equipos = solicitud.Equipos
+            };
+            repositorio.AceptarSolicitud(solicitud, contratacion);
+            return contratacion;
+        }
+
         public void RechazarSolicitud(Solicitud solicitud)
         {
             AlertaEstado(solicitud);
@@ -47,7 +86,7 @@ namespace AV.LogicaNegocio
         public void AlertaEstado(Solicitud solicitud)
         {
             if (solicitud.Estado != EstadoSolicitud.Pendiente && solicitud.Estado != EstadoSolicitud.Modificada)
-                throw new Exception("Solo se pueden cancelar, rechazar u modificar solicitudes que esten pendientes o modificadas");
+                throw new Exception("Solo se pueden acceptar, cancelar, rechazar u modificar solicitudes que esten pendientes o modificadas");
         }
 
         private void ValidaDatos(Solicitud solicitud)

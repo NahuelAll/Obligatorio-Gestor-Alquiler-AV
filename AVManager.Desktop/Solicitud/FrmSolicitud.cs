@@ -1,4 +1,5 @@
 ﻿using AV.Data.Repositorios;
+using AV.Entities;
 using AV.LogicaNegocio;
 using AVManager.Desktop.Pago;
 using AVManager.Desktop.Solicitud;
@@ -83,6 +84,7 @@ namespace AVManager.Desktop
             AgregarColumna("ResumenEquipos", "Equipos pedidos");
             AgregarBtnEnGrilla("Rechazar");
             AgregarBtnEnGrilla("Cancelar");
+            AgregarBtnEnGrilla("Aceptar");
 
             dgvSolicitud.DataSource = solicitudes;
         }
@@ -126,6 +128,17 @@ namespace AVManager.Desktop
 
             switch (columna)
             {
+                case "btnAceptar":
+                    if (solicitud.Estado != AV.Entities.Enumerators.EstadoSolicitud.Pendiente && solicitud.Estado != AV.Entities.Enumerators.EstadoSolicitud.Modificada)
+                    {
+                        MessageBox.Show("Solo se pueden aceptar solicitudes pendientes o modificadas");
+                        return;
+                    }
+                    FrmAceptarSolicitud frmAceptarSolicitud = new FrmAceptarSolicitud(solicitud);
+                    frmAceptarSolicitud.ShowDialog();
+                    MostrarDatos();
+                    break;
+
                 case "btnRechazar":
                     DialogResult resultado = MessageBox.Show(
                     "Estas seguro que quieres rechazar la solicitud?", "Rechazar", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
