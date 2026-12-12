@@ -26,7 +26,11 @@ namespace AVManager.Desktop
 
         internal void MostrarEquipos()
         {
-            dgvEquipos.DataSource = gestorEquipo.ObtenerEquipos();
+            List<Equipo> equipos = gestorEquipo.ObtenerEquipos();
+            dgvEquipos.DataSource = equipos;
+
+            dgvEquipos.Columns["Deposito"].Visible = false;
+            dgvEquipos.Columns["NombreDeposito"].HeaderText = "Deposito";
         }
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)

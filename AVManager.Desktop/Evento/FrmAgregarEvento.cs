@@ -18,6 +18,8 @@ namespace AVManager.Desktop
 
         public FrmAgregarEvento(AV.Entities.Evento evento) : this()
         {
+            lblAgregarEvento.Text = "Modificar Evento";
+
             idExistente = evento.Id;
             tbxNombre.Text = evento.Nombre;
             cbxTipo.SelectedItem = evento.TipoEvento;

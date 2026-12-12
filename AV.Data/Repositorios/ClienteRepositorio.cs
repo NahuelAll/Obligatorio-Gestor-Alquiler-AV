@@ -250,6 +250,10 @@ namespace AV.Data.Repositorios
                     clientes.Add(cliente);
                 }
             }
+            catch(Exception ex)
+            {
+                throw new Exception("No encontramos el tipo de cliente", ex);
+            }
             finally
             {
                 if (dataReader != null)
