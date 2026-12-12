@@ -164,7 +164,7 @@ namespace AV.Data.Repositorios
                                     e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo, x.CantidadTotal, e.Precio
                                     from Equipo e
                                     inner join Deposito d on e.IdDeposito = d.IdDeposito
-                                    left join Existencia x on x.IdEquipo = e.IdEquipo";
+                                    left join Existencia x on x.IdEquipo = e.IdEquipo"; 
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 

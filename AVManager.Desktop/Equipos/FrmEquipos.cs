@@ -19,13 +19,22 @@ namespace AVManager.Desktop
         public FrmEquipo()
         {
             InitializeComponent();
+
             IEquipoRepositorio repoE = new EquipoRepositorio();
             gestorEquipo = new GestorEquipo(repoE);
+
+            MostrarEquipos();
+            this.Activated += FrmEquipo_Activated;
+        }
+
+        private void FrmEquipo_Activated(object sender, EventArgs e)
+        {
             MostrarEquipos();
         }
 
         internal void MostrarEquipos()
         {
+            dgvEquipos.DataSource = null;
             dgvEquipos.DataSource = gestorEquipo.ObtenerEquipos();
         }
 
