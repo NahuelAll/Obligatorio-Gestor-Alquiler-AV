@@ -28,72 +28,46 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnModificarContratacion = new Button();
-            btnCerrar = new Button();
             lblTitulo = new Label();
-            dgvSolicitud = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dgvSolicitud).BeginInit();
+            dgvContratos = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvContratos).BeginInit();
             SuspendLayout();
-            // 
-            // btnModificarContratacion
-            // 
-            btnModificarContratacion.Location = new Point(695, 686);
-            btnModificarContratacion.Name = "btnModificarContratacion";
-            btnModificarContratacion.Size = new Size(138, 39);
-            btnModificarContratacion.TabIndex = 7;
-            btnModificarContratacion.Text = "Modificar Contratacion";
-            btnModificarContratacion.UseVisualStyleBackColor = true;
-            btnModificarContratacion.Click += btnModificarContratacion_Click;
-            // 
-            // btnCerrar
-            // 
-            btnCerrar.Location = new Point(201, 686);
-            btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(138, 39);
-            btnCerrar.TabIndex = 8;
-            btnCerrar.Text = "Cerrar";
-            btnCerrar.UseVisualStyleBackColor = true;
-            btnCerrar.Click += btnCerrar_Click;
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitulo.Location = new Point(418, 72);
+            lblTitulo.Location = new Point(440, 66);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(215, 37);
-            lblTitulo.TabIndex = 5;
-            lblTitulo.Text = "Contratacion";
+            lblTitulo.Size = new Size(168, 37);
+            lblTitulo.TabIndex = 12;
+            lblTitulo.Text = "Contratos";
             // 
-            // dgvSolicitud
+            // dgvContratos
             // 
-            dgvSolicitud.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSolicitud.Location = new Point(31, 151);
-            dgvSolicitud.Name = "dgvSolicitud";
-            dgvSolicitud.Size = new Size(1027, 411);
-            dgvSolicitud.TabIndex = 6;
+            dgvContratos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvContratos.Location = new Point(31, 153);
+            dgvContratos.Name = "dgvContratos";
+            dgvContratos.Size = new Size(1027, 411);
+            dgvContratos.TabIndex = 9;
             // 
             // FrmContratacion
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(btnModificarContratacion);
-            Controls.Add(btnCerrar);
             Controls.Add(lblTitulo);
-            Controls.Add(dgvSolicitud);
+            Controls.Add(dgvContratos);
             Name = "FrmContratacion";
-            Text = "FrmContratacion";
-            ((System.ComponentModel.ISupportInitialize)dgvSolicitud).EndInit();
+            Text = "Contratacion";
+            ((System.ComponentModel.ISupportInitialize)dgvContratos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Button btnModificarContratacion;
-        private Button btnCerrar;
         private Label lblTitulo;
-        private DataGridView dgvSolicitud;
+        private DataGridView dgvContratos;
     }
 }

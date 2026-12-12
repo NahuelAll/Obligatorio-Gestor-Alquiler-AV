@@ -229,7 +229,7 @@ namespace AVManager.Desktop
 
         private void btnContrataciones_Click(object sender, EventArgs e)
         {
-            FrmContratacion formC = new FrmContratacion(main);
+            FrmContratacion formC = new FrmContratacion();
             main.AbrirFormulario(formC);
         }
     }
