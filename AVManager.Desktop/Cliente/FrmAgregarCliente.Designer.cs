@@ -45,7 +45,7 @@
             lblNuevoCliente.Name = "lblNuevoCliente";
             lblNuevoCliente.RightToLeft = RightToLeft.No;
             lblNuevoCliente.Size = new Size(198, 32);
-            lblNuevoCliente.TabIndex = 2;
+            lblNuevoCliente.TabIndex = 1;
             lblNuevoCliente.Text = "Nuevo Cliente";
             lblNuevoCliente.TextAlign = ContentAlignment.TopCenter;
             // 
@@ -55,7 +55,7 @@
             cbxTipoCliente.Location = new Point(84, 86);
             cbxTipoCliente.Name = "cbxTipoCliente";
             cbxTipoCliente.Size = new Size(302, 23);
-            cbxTipoCliente.TabIndex = 1;
+            cbxTipoCliente.TabIndex = 3;
             cbxTipoCliente.SelectedIndexChanged += cbxResponsable_SelectedIndexChanged;
             // 
             // lblTipoCliente
@@ -65,7 +65,7 @@
             lblTipoCliente.Location = new Point(84, 62);
             lblTipoCliente.Name = "lblTipoCliente";
             lblTipoCliente.Size = new Size(123, 21);
-            lblTipoCliente.TabIndex = 5;
+            lblTipoCliente.TabIndex = 2;
             lblTipoCliente.Text = "Tipo de cliente:";
             // 
             // panelAgregarCliente

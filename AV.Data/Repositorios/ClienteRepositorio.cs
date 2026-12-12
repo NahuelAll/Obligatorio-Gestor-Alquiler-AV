@@ -54,7 +54,7 @@ namespace AV.Data.Repositorios
                     comando.Parameters.AddWithValue("@RUT", empresa.RUT);
                     comando.Parameters.AddWithValue("@RazonSocial", empresa.RazonSocial);
                 }
-                else if(cliente is Organizacion organizacion)
+                else if (cliente is Organizacion organizacion)
                 {
                     consulta = @"update Cliente_Organizacion
                                 set RUT = @RUT, NombreOrganizacion = @NombreOrganizacion, Proposito = @Proposito
@@ -156,12 +156,11 @@ namespace AV.Data.Repositorios
             try
             {
                 conexiondb.Open();
-                string consulta = @"
-                                    if exists (select 1 from Solicitud where IdCli = @IdCli)
-                                    throw 51404, 'El cliente tiene solicitudes registradas.', 1;
+                string consulta = @"if exists (select 1 from Solicitud where IdCli = @IdCli)
+                                    throw 81404, 'El cliente tiene solicitudes registradas.', 1;
 
                                     if exists (select 1 from Valoracion where IdCli = @IdCli)
-                                    throw 51404, 'El cliente tiene valoraciones registradas.', 1;
+                                    throw 81405, 'El cliente tiene valoraciones registradas.', 1;
 
                                     delete from Cliente_Particular
                                     where IdCli_P = @IdCli;
@@ -260,47 +259,6 @@ namespace AV.Data.Repositorios
                     conexiondb.Close();
             }
             return clientes;
-        }
-
-        public Cliente? ObtenerPorId(Guid id)
-        {
-            throw new NotImplementedException();
-            //List<Cliente> clientes = new List<Cliente>();
-            //SqlDataReader? dataReader = null;
-            //SqlConnection conexiondb = conexion.ObtenerConexion();
-
-            //try
-            //{
-            //    conexiondb.Open();
-
-            //    string consulta = @"select c.IdCli, c.EmailCli, c.TelCli, cp.IdCli_P, cp.CI, cp.NombreCli, cp.ApellidoCli,
-            //                        e.IdCli_E, e.RUT, e.RazonSocial, o.IdCli_O, o.RUT, o.NombreOrganizacion, o.Proposito
-            //                        from Cliente c
-            //                        left join Cliente_Particular cp on c.IdCli = cp.IdCli_P
-            //                        left join Cliente_Empresa e on c.IdCli = e.IdCli_E
-            //                        left join Cliente_Organizacion o on c.IdCli = o.IdCli_O";
-            //    SqlCommand comando = new SqlCommand(consulta, conexiondb);
-            //    dataReader = comando.ExecuteReader();
-
-            //    while (dataReader.Read())
-            //    {
-            //        id = dataReader.GetGuid(0);
-
-            //        Cliente cliente;
-            //    }
-            //    ;
-            //}
-            //catch (Exception)
-            //{
-            //    throw;
-            //}
-            //finally
-            //{
-            //    if (dataReader != null)
-            //        dataReader.Close();
-
-            //    if (conexiondb.State == System.Data.ConnectionState.Open)
-            //        conexiondb.Close();
         }
     }
 }

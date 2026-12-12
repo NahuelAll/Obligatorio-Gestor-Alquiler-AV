@@ -28,22 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button3 = new Button();
+            btnEliminarEvento = new Button();
             btnAgregarEvento = new Button();
-            button2 = new Button();
+            btnModificarEvento = new Button();
             label1 = new Label();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            dgvEventos = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvEventos).BeginInit();
             SuspendLayout();
             // 
-            // button3
+            // btnEliminarEvento
             // 
-            button3.Location = new Point(134, 662);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 39);
-            button3.TabIndex = 12;
-            button3.Text = "Modificar Equipo";
-            button3.UseVisualStyleBackColor = true;
+            btnEliminarEvento.Location = new Point(123, 662);
+            btnEliminarEvento.Name = "btnEliminarEvento";
+            btnEliminarEvento.Size = new Size(138, 39);
+            btnEliminarEvento.TabIndex = 12;
+            btnEliminarEvento.Text = "Eliminar Evento";
+            btnEliminarEvento.UseVisualStyleBackColor = true;
+            btnEliminarEvento.Click += btnEliminarEvento_Click;
             // 
             // btnAgregarEvento
             // 
@@ -55,14 +56,15 @@
             btnAgregarEvento.UseVisualStyleBackColor = true;
             btnAgregarEvento.Click += btnAgregarEvento_Click;
             // 
-            // button2
+            // btnModificarEvento
             // 
-            button2.Location = new Point(466, 662);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 39);
-            button2.TabIndex = 10;
-            button2.Text = "Modificar Evento";
-            button2.UseVisualStyleBackColor = true;
+            btnModificarEvento.Location = new Point(466, 662);
+            btnModificarEvento.Name = "btnModificarEvento";
+            btnModificarEvento.Size = new Size(138, 39);
+            btnModificarEvento.TabIndex = 10;
+            btnModificarEvento.Text = "Modificar Evento";
+            btnModificarEvento.UseVisualStyleBackColor = true;
+            btnModificarEvento.Click += btnModificarEvento_Click;
             // 
             // label1
             // 
@@ -74,27 +76,27 @@
             label1.TabIndex = 9;
             label1.Text = "Eventos";
             // 
-            // dataGridView1
+            // dgvEventos
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 8;
+            dgvEventos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvEventos.Location = new Point(30, 127);
+            dgvEventos.Name = "dgvEventos";
+            dgvEventos.Size = new Size(1027, 411);
+            dgvEventos.TabIndex = 8;
             // 
             // FrmEvento
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(button3);
+            Controls.Add(btnEliminarEvento);
             Controls.Add(btnAgregarEvento);
-            Controls.Add(button2);
+            Controls.Add(btnModificarEvento);
             Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvEventos);
             Name = "FrmEvento";
-            Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            Text = "Eventos";
+            ((System.ComponentModel.ISupportInitialize)dgvEventos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -103,10 +105,10 @@
 
         #endregion
 
-        private Button button3;
+        private Button btnEliminarEvento;
         private Button btnAgregarEvento;
-        private Button button2;
+        private Button btnModificarEvento;
         private Label label1;
-        private DataGridView dataGridView1;
+        private DataGridView dgvEventos;
     }
 }

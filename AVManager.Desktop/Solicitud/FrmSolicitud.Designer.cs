@@ -92,7 +92,7 @@
             Controls.Add(label1);
             Controls.Add(dataGridView1);
             Name = "FrmSolicitud";
-            Text = "Form1";
+            Text = "Solicitud";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -6,8 +6,9 @@ namespace AV.Entities.Enumerators
 {
     public enum EstadoContratacion
     {
-        EnProgreso = 1,
-        Cancelada,
-        Completada
+        Acceptada = 'A',
+        Modificada = 'M',
+        Rechazada = 'R',
+        Finalizada = 'F',
     }
 }

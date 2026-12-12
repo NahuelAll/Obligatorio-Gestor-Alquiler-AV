@@ -143,7 +143,7 @@
             Controls.Add(label1);
             Controls.Add(dgvClientes);
             Name = "FrmClientes";
-            Text = "Form1";
+            Text = "Clientes";
             ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
             ResumeLayout(false);
             PerformLayout();

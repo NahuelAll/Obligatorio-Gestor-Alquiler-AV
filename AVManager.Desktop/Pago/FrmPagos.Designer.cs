@@ -92,7 +92,7 @@
             Controls.Add(label1);
             Controls.Add(dataGridView1);
             Name = "FrmPagos";
-            Text = "Form1";
+            Text = "Pagos";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();

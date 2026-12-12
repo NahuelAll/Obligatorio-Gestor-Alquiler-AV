@@ -101,6 +101,7 @@
     <Build Include="dbo\Tables\EstadoEquipo.sql" />
     <Build Include="dbo\Tables\Tipo_Equipo.sql" />
     <Build Include="dbo\Tables\Solicitud_TipoEquipo.sql" />
+    <Build Include="dbo\Tables\Cargo.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="GestorAlquilerBD.refactorlog" />

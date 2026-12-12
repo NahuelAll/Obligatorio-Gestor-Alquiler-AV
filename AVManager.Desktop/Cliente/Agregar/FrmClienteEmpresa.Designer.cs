@@ -45,7 +45,7 @@
             btnCerrar.Location = new Point(82, 372);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(101, 35);
-            btnCerrar.TabIndex = 12;
+            btnCerrar.TabIndex = 10;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
@@ -55,7 +55,7 @@
             btnAgregar.Location = new Point(233, 372);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(101, 35);
-            btnAgregar.TabIndex = 11;
+            btnAgregar.TabIndex = 9;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
             btnAgregar.Click += btnAgregar_Click;
@@ -68,7 +68,7 @@
             lblRazonSocial.Location = new Point(82, 218);
             lblRazonSocial.Name = "lblRazonSocial";
             lblRazonSocial.Size = new Size(107, 21);
-            lblRazonSocial.TabIndex = 9;
+            lblRazonSocial.TabIndex = 7;
             lblRazonSocial.Text = "Razon Social";
             // 
             // tbxRazonSocial
@@ -77,7 +77,7 @@
             tbxRazonSocial.Multiline = true;
             tbxRazonSocial.Name = "tbxRazonSocial";
             tbxRazonSocial.Size = new Size(252, 23);
-            tbxRazonSocial.TabIndex = 10;
+            tbxRazonSocial.TabIndex = 8;
             // 
             // lblRUT
             // 
@@ -87,7 +87,7 @@
             lblRUT.Location = new Point(82, 151);
             lblRUT.Name = "lblRUT";
             lblRUT.Size = new Size(41, 21);
-            lblRUT.TabIndex = 19;
+            lblRUT.TabIndex = 5;
             lblRUT.Text = "RUT";
             // 
             // tbxRUT
@@ -95,7 +95,7 @@
             tbxRUT.Location = new Point(82, 175);
             tbxRUT.Name = "tbxRUT";
             tbxRUT.Size = new Size(252, 23);
-            tbxRUT.TabIndex = 20;
+            tbxRUT.TabIndex = 6;
             // 
             // lblTel
             // 
@@ -105,7 +105,7 @@
             lblTel.Location = new Point(82, 92);
             lblTel.Name = "lblTel";
             lblTel.Size = new Size(77, 21);
-            lblTel.TabIndex = 17;
+            lblTel.TabIndex = 3;
             lblTel.Text = "Telefono";
             // 
             // tbxTel
@@ -113,7 +113,7 @@
             tbxTel.Location = new Point(82, 116);
             tbxTel.Name = "tbxTel";
             tbxTel.Size = new Size(252, 23);
-            tbxTel.TabIndex = 18;
+            tbxTel.TabIndex = 4;
             // 
             // lblEmail
             // 
@@ -151,12 +151,10 @@
             Controls.Add(tbxRazonSocial);
             MaximizeBox = false;
             Name = "FrmClienteEmpresa";
-            Text = "Form1";
+            Text = "Empresa";
             ResumeLayout(false);
             PerformLayout();
         }
-
-        
 
         #endregion
 

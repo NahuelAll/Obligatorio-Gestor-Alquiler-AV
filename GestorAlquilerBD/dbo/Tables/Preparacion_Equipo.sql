@@ -5,7 +5,8 @@
     [FechaAsignada] DATE          DEFAULT (getdate()) NOT NULL,
     [Estado]        VARCHAR (50)  NULL,
     PRIMARY KEY CLUSTERED ([IdPreparacion] ASC, [IdEquipo] ASC),
-    CHECK ([FechaAsignada]>=getdate()),
+    CHECK ([FechaAsignada]>= CAST(GETDATE() AS DATE)),
+
     FOREIGN KEY ([IdEquipo]) REFERENCES [dbo].[Equipo] ([IdEquipo]),
     FOREIGN KEY ([IdPreparacion]) REFERENCES [dbo].[Preparacion] ([IdPreparacion])
 );

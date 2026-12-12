@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace AV.Persistencia
+namespace AV.LogicaNegocio
 {
     public class GestorClientes
     {
@@ -35,11 +35,6 @@ namespace AV.Persistencia
         public List<Cliente> LeerClientes()
         {
             return repositorio.ObtenerClientes();
-        }
-
-        public Cliente? ObtenerClienteId(Guid id)
-        {
-            return repositorio.ObtenerPorId(id);
         }
     }
 }

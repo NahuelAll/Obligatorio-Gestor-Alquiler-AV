@@ -6,8 +6,9 @@ namespace AV.Entities.Enumerators
 {
     public enum EstadoSolicitud
     {
-        Rechazada = 1,
-        Aceptada,
-        EnRevision
+        Aceptada = 1,
+        Modificada,
+        Rechazada,
+        Cancelada
     }
 }
