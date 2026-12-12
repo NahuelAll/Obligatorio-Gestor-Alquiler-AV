@@ -11,6 +11,7 @@ using System.Drawing;
 using System.Numerics;
 using System.Text;
 using System.Windows.Forms;
+using AV.LogicaNegocio;
 
 
 namespace AVManager.Desktop.Equipos
@@ -18,21 +19,23 @@ namespace AVManager.Desktop.Equipos
     public partial class FrmAgregarEquipo : Form
     {
         private GestorDeposito gestorDeposito;
-        private List<Deposito> Depositos;
+        private GestorEquipo gestorEquipo;
         private FrmEquipo formEquipos;
         public FrmAgregarEquipo(FrmEquipo formEq)
         {
             InitializeComponent();
-            IDepositoRepositorio repositorio = new DepositoRepositorio();
-            gestorDeposito = new GestorDeposito(repositorio);
+            
+            IDepositoRepositorio repoD = new DepositoRepositorio();
+            gestorDeposito = new GestorDeposito(repoD);
+
+            IEquipoRepositorio repoE = new EquipoRepositorio();
+            gestorEquipo = new GestorEquipo(repoE);
 
             formEquipos = formEq;
             
-            Depositos = gestorDeposito.ObtenerDepositos();
-
-            cbxDeposito.DataSource = Depositos;
+            cbxDeposito.DataSource = gestorDeposito.ObtenerDepositos();
             cbxDeposito.DisplayMember = "Nombre";
-            cbxDeposito.ValueMember = "Id";
+            
 
             cbxEstado.DataSource = Enum.GetValues(typeof(EstadoEquipo));
             cbxTipo.DataSource = Enum.GetValues(typeof(TipoEquipo));
@@ -47,28 +50,39 @@ namespace AVManager.Desktop.Equipos
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            string nroSerie = tbxNroSerie.Text;
-            string nombre = tbxNombre.Text;
-            string modelo = tbxModelo.Text;
-            string marca = tbxMarca.Text;
-            int anio = (int)numAnio.Value;
-            EstadoEquipo estado = (EstadoEquipo)cbxEstado.SelectedValue;
-            TipoEquipo tipo = (TipoEquipo)cbxTipo.SelectedValue;
-            int deposito = (int)cbxDeposito.SelectedValue;
-            GrupoEquipo grupo = (GrupoEquipo)cbxGrupo.SelectedValue;
-
-            Equipo equipo = new Equipo()
+            try
             {
-                NumeroSerie = nroSerie,
-                Nombre = nombre,
-                Modelo = modelo,
-                Marca = marca,
-                Anio = anio,
-                Estado = estado,
-                Tipo = tipo,
-                IdDeposito = deposito,
-                grupo = grupo
-            };
+                string nroSerie = tbxNroSerie.Text;
+                string nombre = tbxNombre.Text;
+                string modelo = tbxModelo.Text;
+                string marca = tbxMarca.Text;
+                int anio = (int)numAnio.Value;
+                EstadoEquipo estado = (EstadoEquipo)cbxEstado.SelectedValue;
+                TipoEquipo tipo = (TipoEquipo)cbxTipo.SelectedValue;
+                Deposito deposito = (Deposito)cbxDeposito.SelectedValue;
+                GrupoEquipo grupo = (GrupoEquipo)cbxGrupo.SelectedValue;
+
+                Equipo equipo = new Equipo()
+                {
+                    NumeroSerie = nroSerie,
+                    Nombre = nombre,
+                    Modelo = modelo,
+                    Marca = marca,
+                    Anio = anio,
+                    Estado = estado,
+                    Tipo = tipo,
+                    Deposito = deposito,
+                    Grupo = grupo
+                };
+
+                gestorEquipo.AgregarEquipo(equipo);
+                formEquipos.MostrarEquipos();
+            }
+            catch (Exception)
+            {
+
+                throw new Exception("No se pudo agregar el equipo");
+            }
 
         }
     }

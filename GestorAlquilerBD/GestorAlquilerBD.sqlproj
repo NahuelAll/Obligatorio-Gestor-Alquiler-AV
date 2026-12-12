@@ -62,47 +62,27 @@
     <Folder Include="dbo\Tables\" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Tables\Deposito.sql" />
-    <Build Include="dbo\Tables\Proveedor.sql" />
-    <Build Include="dbo\Tables\Cliente_Organizacion.sql" />
-    <Build Include="dbo\Tables\Compra.sql" />
-    <Build Include="dbo\Tables\TipoEquipo_Compra.sql" />
-    <Build Include="dbo\Tables\Equipo.sql" />
-    <Build Include="dbo\Tables\Existencia.sql" />
-    <Build Include="dbo\Tables\Caracteristica.sql" />
-    <Build Include="dbo\Tables\Equipo_Caracteristica.sql" />
-    <Build Include="dbo\Tables\Pago.sql" />
-    <Build Include="dbo\Tables\Entrega.sql" />
-    <Build Include="dbo\Tables\Devolucion.sql" />
-    <Build Include="dbo\Tables\Devolucion_TipoEquipo.sql" />
-    <Build Include="dbo\Tables\TipoEquipo_Contratacion.sql" />
-    <Build Include="dbo\Tables\Detalle_Devolucion.sql" />
-    <Build Include="dbo\Tables\Equipo_Devolucion.sql" />
-    <Build Include="dbo\Tables\Tecnico.sql" />
-    <Build Include="dbo\Tables\Tel_Tecnico.sql" />
-    <Build Include="dbo\Tables\Especializacion.sql" />
-    <Build Include="dbo\Tables\Tecnico_Especializacion.sql" />
-    <Build Include="dbo\Tables\Tecnico_Evento.sql" />
-    <Build Include="dbo\Tables\Preparacion.sql" />
-    <Build Include="dbo\Tables\Cliente.sql" />
-    <Build Include="dbo\Tables\Preparacion_Equipo.sql" />
-    <Build Include="dbo\Tables\Cliente_Particular.sql" />
-    <Build Include="dbo\Tables\Cliente_Empresa.sql" />
-    <Build Include="dbo\Tables\Traslado.sql" />
-    <Build Include="dbo\Tables\Equipo_Traslado.sql" />
-    <Build Include="dbo\Tables\Evento.sql" />
-    <Build Include="dbo\Tables\Tarifa.sql" />
-    <Build Include="dbo\Tables\Tarifa_Comun.sql" />
-    <Build Include="dbo\Tables\Solicitud.sql" />
-    <Build Include="dbo\Tables\Tarifa_Especial.sql" />
-    <Build Include="dbo\Tables\Contratacion.sql" />
-    <Build Include="dbo\Tables\Valoracion.sql" />
-    <Build Include="dbo\Tables\Mantenimiento.sql" />
-    <Build Include="dbo\Tables\EstadoEquipo.sql" />
-    <Build Include="dbo\Tables\Tipo_Equipo.sql" />
-    <Build Include="dbo\Tables\Solicitud_TipoEquipo.sql" />
+    <RefactorLog Include="GestorAlquilerBD.refactorlog" />
   </ItemGroup>
   <ItemGroup>
-    <RefactorLog Include="GestorAlquilerBD.refactorlog" />
+    <Build Include="dbo\Tables\Caracteristica.sql" />
+    <Build Include="dbo\Tables\Equipo_Caracteristica.sql" />
+    <Build Include="dbo\Tables\Existencia.sql" />
+    <Build Include="dbo\Tables\Pago.sql" />
+    <Build Include="dbo\Tables\Devolucion.sql" />
+    <Build Include="dbo\Tables\Devolucion_Equipo.sql" />
+    <Build Include="dbo\Tables\Equipo_Contratacion.sql" />
+    <Build Include="dbo\Tables\Equipo_Devolucion.sql" />
+    <Build Include="dbo\Tables\Preparacion.sql" />
+    <Build Include="dbo\Tables\Preparacion_Equipo.sql" />
+    <Build Include="dbo\Tables\Cliente.sql" />
+    <Build Include="dbo\Tables\Cliente_Particular.sql" />
+    <Build Include="dbo\Tables\Cliente_Empresa.sql" />
+    <Build Include="dbo\Tables\Cliente_Organizacion.sql" />
+    <Build Include="dbo\Tables\Evento.sql" />
+    <Build Include="dbo\Tables\Solicitud.sql" />
+    <Build Include="dbo\Tables\Contratacion.sql" />
+    <Build Include="dbo\Tables\Deposito.sql" />
+    <Build Include="dbo\Tables\Equipo.sql" />
   </ItemGroup>
 </Project>

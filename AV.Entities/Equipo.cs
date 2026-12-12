@@ -15,7 +15,7 @@ namespace AV.Entities
         public int Anio { get; set; }
         public required EstadoEquipo Estado{ get; set; }
         public required TipoEquipo Tipo { get; set; }
-        public required int IdDeposito { get; set; }
-        public required GrupoEquipo grupo { get; set; }
+        public required Deposito Deposito { get; set; }
+        public required GrupoEquipo Grupo { get; set; }
     }
 }

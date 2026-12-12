@@ -1,4 +1,5 @@
-﻿using AV.Entities;
+﻿using AV.LogicaNegocio;
+using AV.Entities;
 using AV.Data.Repositorios;
 using AV.Persistencia;
 using AV.Persistencia.Interfaces;
@@ -15,10 +16,7 @@ namespace AVManager.Desktop.Depositos
     public partial class FrmDepositos : Form
     {
         private GestorDeposito gestor;
-        internal void MostrarDepositos()
-        {
-            dgvDepositos.DataSource = gestor.ObtenerDepositos();
-        }
+        
         public FrmDepositos()
         {
             InitializeComponent();
@@ -26,7 +24,10 @@ namespace AVManager.Desktop.Depositos
             gestor = new GestorDeposito(repositorio);
             MostrarDepositos();
         }
-
+        internal void MostrarDepositos()
+        {
+            dgvDepositos.DataSource = gestor.ObtenerDepositos();
+        }
         private void btnAgregarDeposito_Click(object sender, EventArgs e)
         {
             new FrmAgregarDeposito(this).Show();

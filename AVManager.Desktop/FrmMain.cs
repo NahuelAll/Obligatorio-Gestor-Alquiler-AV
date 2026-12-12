@@ -1,5 +1,5 @@
 ﻿using AVManager.Desktop.Depositos;
-using AVManager.Desktop.Equipo;
+using AVManager.Desktop.Equipos;
 using AVManager.Desktop.Evento;
 using System;
 using System.Collections.Generic;

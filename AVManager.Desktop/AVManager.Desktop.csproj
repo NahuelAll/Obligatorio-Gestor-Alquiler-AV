@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AV.Data\AV.Data.csproj" />
     <ProjectReference Include="..\AV.Entities\AV.Entities.csproj" />
+    <ProjectReference Include="..\AV.LogicaNegocio\AV.LogicaNegocio.csproj" />
     <ProjectReference Include="..\AV.Persistencia\AV.Persistencia.csproj" />
   </ItemGroup>
 

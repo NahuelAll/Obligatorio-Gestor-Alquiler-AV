@@ -1,4 +1,7 @@
-﻿using AVManager.Desktop.Equipo;
+﻿using AV.Data.Repositorios;
+using AV.LogicaNegocio;
+using AV.Persistencia.Interfaces;
+using AVManager.Desktop.Equipos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,9 +14,17 @@ namespace AVManager.Desktop
 {
     public partial class FrmEquipo : Form
     {
+        private GestorEquipo gestorEquipo;
         public FrmEquipo()
         {
             InitializeComponent();
+            IEquipoRepositorio repoE = new EquipoRepositorio();
+            gestorEquipo = new GestorEquipo(repoE);
+        }
+
+        internal void MostrarEquipos()
+        {
+            gestorEquipo.ObtenerEquipos();
         }
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)

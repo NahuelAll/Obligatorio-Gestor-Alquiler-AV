@@ -4,7 +4,7 @@ namespace AV.Data
 {
     public class ConexionDB
     {
-        private readonly string conexionString = @"Data Source=localhost\SQLEXPRESS;Initial Catalog=Obligatorio_Alquiler_AV;Integrated Security=True;Trust Server Certificate=True";
+        private readonly string conexionString = @"Data Source=localhost\SQLEXPRESS;Initial Catalog=Obligatorio_Alquiler_AV_Definitivo;Integrated Security=True;Trust Server Certificate=True";
         
         public SqlConnection ObtenerConexion()
         {

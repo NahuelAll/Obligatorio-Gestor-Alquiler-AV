@@ -1,4 +1,6 @@
 ﻿using AV.Entities;
+using AV.Entities.Enumerators;
+using AV.Persistencia.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
@@ -6,7 +8,7 @@ using System.Text;
 
 namespace AV.Data.Repositorios
 {
-    public class EquipoRepositorio
+    public class EquipoRepositorio : IEquipoRepositorio
     {
         ConexionDB conexion = new ConexionDB();
         public void AgregarEquipo(Equipo equipo)
@@ -17,21 +19,26 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"insert into Equipo (NumSerie, NombreEquip,ModeloEquip, MarcaEquip, Anio, Estado, IdDeposito) values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @IdEstado, @IdDeposito)";
+                string consulta = @"insert into Equipo (NumSerie, NombreEquip,ModeloEquip, MarcaEquip, Anio, Estado,Tipo_Equipo, IdDeposito,Grupo) values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @Tipo_Equipo, @IdDeposito, @Grupo)";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
-                comando.Parameters.AddWithValue("@NombreDepo", equipo.NumeroSerie);
-                comando.Parameters.AddWithValue("@Direccion", equipo.Nombre);
-                comando.Parameters.AddWithValue("@TelDepo", equipo.Modelo);
+                comando.Parameters.AddWithValue("@NumSerie", equipo.NumeroSerie);
+                comando.Parameters.AddWithValue("@NombreEquip", equipo.Nombre);
+                comando.Parameters.AddWithValue("@ModeloEquip", equipo.Modelo);
+                comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
+                comando.Parameters.AddWithValue("@Anio", equipo.Anio);
+                comando.Parameters.AddWithValue("@Estado", equipo.Estado);
+                comando.Parameters.AddWithValue("@Tipo_Equipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
+                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
 
                 comando.ExecuteNonQuery();
 
             }
             catch (Exception)
             {
-                conexiondb.Close();
-                throw new Exception("No se ha podido agregar el deposito");
+                throw new Exception("No se ha podido agregar el Equipo");
             }
             finally
             {
@@ -40,7 +47,7 @@ namespace AV.Data.Repositorios
 
         }
 
-        public void ModificarDeposito(Deposito deposito)
+        public void ModificarEquipo(Equipo equipo)
         {
             SqlConnection conexiondb = conexion.ObtenerConexion();
 
@@ -48,21 +55,27 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"update Deposito set NombreDepo = @NombreDepo, Direccion = @Direccion, TelDepo = @TelDepo where IdDeposito = @IdDeposito";
+                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, Tipo_Equipo = @Tipo_Equipo, IdDeposito = @IdDeposito,Grupo = @Grupo where IdEquipo = @IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
-                comando.Parameters.AddWithValue("@NombreDepo", deposito.Nombre);
-                comando.Parameters.AddWithValue("@Direccion", deposito.Direccion);
-                comando.Parameters.AddWithValue("@TelDepo", deposito.Telefono);
-                comando.Parameters.AddWithValue("@IdDeposito", deposito.Id);
+                comando.Parameters.AddWithValue("@@NumSerie", equipo.NumeroSerie);
+                comando.Parameters.AddWithValue("@NombreEquip", equipo.Nombre);
+                comando.Parameters.AddWithValue("@ModeloEquip", equipo.Modelo);
+                comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
+                comando.Parameters.AddWithValue("@Anio", equipo.Anio);
+                comando.Parameters.AddWithValue("@Estado", equipo.Estado);
+                comando.Parameters.AddWithValue("@Tipo_Equipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
+                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
+
 
                 comando.ExecuteNonQuery();
             }
             catch (Exception)
             {
-                conexiondb.Close();
-                throw new Exception("No se ha podido actualizar la informacion del deposito");
+                throw new Exception("No se ha podido actualizar la informacion del Equipo");
             }
             finally
             {
@@ -70,7 +83,7 @@ namespace AV.Data.Repositorios
             }
         }
 
-        public void EliminarDeposito(Deposito deposito)
+        public void EliminarEquipo(Equipo equipo)
         {
             SqlConnection conexiondb = conexion.ObtenerConexion();
 
@@ -78,17 +91,16 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"delete from deposito where IdDeposito = @IdDeposito";
+                string consulta = @"delete from Equipo where IdEquipo = @IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
-                comando.Parameters.AddWithValue("@IdDeposito", deposito.Id);
+                comando.Parameters.AddWithValue("@IdDeposito", equipo.Id);
 
                 comando.ExecuteNonQuery();
             }
             catch (Exception)
             {
-                conexiondb.Close();
                 throw new Exception("No se pudo Eliminar el Deposito");
             }
             finally
@@ -97,10 +109,10 @@ namespace AV.Data.Repositorios
             }
         }
 
-        public List<Deposito> ObtenerDepositos()
+        public List<Equipo> ObtenerEquipos()
         {
 
-            List<Deposito> depositos = [];
+            List<Equipo> equipos = [];
 
             SqlConnection conexiondb = conexion.ObtenerConexion();
 
@@ -108,7 +120,7 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select * from Deposito";
+                string consulta = @"select e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.Estado, e.IdDeposito, e.Grupo from Equipo e inner join Deposito d on e.IdDeposito = d.IdDeposito";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -120,24 +132,38 @@ namespace AV.Data.Repositorios
                     {
                         Id = lector.GetInt32(0),
                         Nombre = lector.GetString(1),
-                        Telefono = lector.GetString(2),
-                        Direccion = lector.GetString(3)
+                        Direccion = lector.GetString(2),
+                        Telefono = lector.GetString(3)
                     };
 
-                    depositos.Add(deposito);
+                    Equipo equipo = new Equipo()
+                    {
+                        Id = lector.GetInt32(0),
+                        NumeroSerie = lector.GetString(1),
+                        Nombre = lector.GetString(2),
+                        Modelo = lector.GetString(3),
+                        Marca = lector.GetString(4),
+                        Anio = lector.GetInt32(5),
+                        Estado = Enum.Parse<EstadoEquipo>(lector.GetString(6)),
+                        Deposito = deposito,
+                        Tipo = Enum.Parse<TipoEquipo>(lector.GetString(8)),
+                        Grupo = Enum.Parse<GrupoEquipo>(lector.GetString(9))
+                    };
+
+                    equipos.Add(equipo);
                 }
             }
             catch (Exception)
             {
                 conexiondb.Close();
-                throw new Exception("No se ha podido retomar los datos de los depositos");
+                throw new Exception("No se ha podido retomar los datos de los Equipos");
             }
             finally
             {
                 conexiondb.Close();
             }
 
-            return depositos;
+            return equipos;
         }
     }
 }
