@@ -32,12 +32,13 @@
             btnModificarSolicitud = new Button();
             lblTitulo = new Label();
             dgvSolicitud = new DataGridView();
+            btnContrataciones = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSolicitud).BeginInit();
             SuspendLayout();
             // 
             // btnAgregarSolicitud
             // 
-            btnAgregarSolicitud.Location = new Point(694, 662);
+            btnAgregarSolicitud.Location = new Point(813, 662);
             btnAgregarSolicitud.Name = "btnAgregarSolicitud";
             btnAgregarSolicitud.Size = new Size(138, 39);
             btnAgregarSolicitud.TabIndex = 3;
@@ -47,7 +48,7 @@
             // 
             // btnModificarSolicitud
             // 
-            btnModificarSolicitud.Location = new Point(200, 662);
+            btnModificarSolicitud.Location = new Point(144, 662);
             btnModificarSolicitud.Name = "btnModificarSolicitud";
             btnModificarSolicitud.Size = new Size(138, 39);
             btnModificarSolicitud.TabIndex = 4;
@@ -73,11 +74,22 @@
             dgvSolicitud.Size = new Size(1027, 411);
             dgvSolicitud.TabIndex = 2;
             // 
+            // btnContrataciones
+            // 
+            btnContrataciones.Location = new Point(476, 662);
+            btnContrataciones.Name = "btnContrataciones";
+            btnContrataciones.Size = new Size(138, 39);
+            btnContrataciones.TabIndex = 5;
+            btnContrataciones.Text = "Ver Contrataciones";
+            btnContrataciones.UseVisualStyleBackColor = true;
+            btnContrataciones.Click += btnContrataciones_Click;
+            // 
             // FrmSolicitud
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
+            Controls.Add(btnContrataciones);
             Controls.Add(btnAgregarSolicitud);
             Controls.Add(btnModificarSolicitud);
             Controls.Add(lblTitulo);
@@ -94,5 +106,6 @@
         private Button btnModificarSolicitud;
         private Label lblTitulo;
         private DataGridView dgvSolicitud;
+        private Button btnContrataciones;
     }
 }

@@ -79,9 +79,9 @@
             // btnAgregar
             // 
             btnAgregar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnAgregar.Location = new Point(240, 402);
+            btnAgregar.Location = new Point(255, 420);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(91, 35);
+            btnAgregar.Size = new Size(115, 35);
             btnAgregar.TabIndex = 12;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
@@ -90,9 +90,9 @@
             // btnCancelar
             // 
             btnCancelar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnCancelar.Location = new Point(110, 402);
+            btnCancelar.Location = new Point(72, 420);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(91, 35);
+            btnCancelar.Size = new Size(115, 35);
             btnCancelar.TabIndex = 13;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
