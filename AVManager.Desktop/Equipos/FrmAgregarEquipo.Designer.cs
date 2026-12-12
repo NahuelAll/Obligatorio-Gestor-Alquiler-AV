@@ -51,8 +51,11 @@
             label10 = new Label();
             lblCantidadTotal = new Label();
             nudCantidadTotal = new NumericUpDown();
+            nudPrecio = new NumericUpDown();
+            lblPrecio = new Label();
             ((System.ComponentModel.ISupportInitialize)numAnio).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidadTotal).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudPrecio).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -68,20 +71,20 @@
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(307, 440);
+            btnAgregar.Location = new Point(304, 507);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(101, 34);
-            btnAgregar.TabIndex = 21;
+            btnAgregar.TabIndex = 23;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
             btnAgregar.Click += btnAgregar_Click;
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(76, 440);
+            btnCerrar.Location = new Point(82, 507);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(101, 34);
-            btnCerrar.TabIndex = 22;
+            btnCerrar.TabIndex = 24;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
@@ -95,7 +98,7 @@
             // 
             // tbxModelo
             // 
-            tbxModelo.Location = new Point(32, 250);
+            tbxModelo.Location = new Point(32, 228);
             tbxModelo.Name = "tbxModelo";
             tbxModelo.Size = new Size(197, 23);
             tbxModelo.TabIndex = 8;
@@ -110,7 +113,7 @@
             // cbxTipo
             // 
             cbxTipo.FormattingEnabled = true;
-            cbxTipo.Location = new Point(262, 320);
+            cbxTipo.Location = new Point(262, 299);
             cbxTipo.Name = "cbxTipo";
             cbxTipo.Size = new Size(182, 23);
             cbxTipo.TabIndex = 16;
@@ -128,7 +131,7 @@
             // cbxEstado
             // 
             cbxEstado.FormattingEnabled = true;
-            cbxEstado.Location = new Point(32, 320);
+            cbxEstado.Location = new Point(32, 298);
             cbxEstado.Name = "cbxEstado";
             cbxEstado.Size = new Size(197, 23);
             cbxEstado.TabIndex = 14;
@@ -149,7 +152,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label3.ForeColor = Color.AliceBlue;
-            label3.Location = new Point(32, 226);
+            label3.Location = new Point(32, 204);
             label3.Name = "label3";
             label3.Size = new Size(69, 21);
             label3.TabIndex = 7;
@@ -171,7 +174,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label6.ForeColor = Color.AliceBlue;
-            label6.Location = new Point(32, 297);
+            label6.Location = new Point(32, 275);
             label6.Name = "label6";
             label6.Size = new Size(61, 21);
             label6.TabIndex = 13;
@@ -193,7 +196,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label4.ForeColor = Color.AliceBlue;
-            label4.Location = new Point(262, 296);
+            label4.Location = new Point(262, 275);
             label4.Name = "label4";
             label4.Size = new Size(44, 21);
             label4.TabIndex = 15;
@@ -222,7 +225,7 @@
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label9.ForeColor = Color.AliceBlue;
-            label9.Location = new Point(32, 360);
+            label9.Location = new Point(32, 338);
             label9.Name = "label9";
             label9.Size = new Size(79, 21);
             label9.TabIndex = 17;
@@ -231,7 +234,7 @@
             // cbxDeposito
             // 
             cbxDeposito.FormattingEnabled = true;
-            cbxDeposito.Location = new Point(32, 384);
+            cbxDeposito.Location = new Point(32, 362);
             cbxDeposito.Name = "cbxDeposito";
             cbxDeposito.Size = new Size(197, 23);
             cbxDeposito.TabIndex = 18;
@@ -239,7 +242,7 @@
             // cbxGrupo
             // 
             cbxGrupo.FormattingEnabled = true;
-            cbxGrupo.Location = new Point(262, 384);
+            cbxGrupo.Location = new Point(262, 362);
             cbxGrupo.Name = "cbxGrupo";
             cbxGrupo.Size = new Size(182, 23);
             cbxGrupo.TabIndex = 20;
@@ -250,7 +253,7 @@
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label10.ForeColor = Color.AliceBlue;
-            label10.Location = new Point(262, 360);
+            label10.Location = new Point(262, 338);
             label10.Name = "label10";
             label10.Size = new Size(57, 21);
             label10.TabIndex = 19;
@@ -261,7 +264,7 @@
             lblCantidadTotal.AutoSize = true;
             lblCantidadTotal.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblCantidadTotal.ForeColor = Color.AliceBlue;
-            lblCantidadTotal.Location = new Point(262, 226);
+            lblCantidadTotal.Location = new Point(262, 204);
             lblCantidadTotal.Name = "lblCantidadTotal";
             lblCantidadTotal.Size = new Size(121, 21);
             lblCantidadTotal.TabIndex = 11;
@@ -269,7 +272,7 @@
             // 
             // nudCantidadTotal
             // 
-            nudCantidadTotal.Location = new Point(262, 250);
+            nudCantidadTotal.Location = new Point(262, 228);
             nudCantidadTotal.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudCantidadTotal.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudCantidadTotal.Name = "nudCantidadTotal";
@@ -277,12 +280,35 @@
             nudCantidadTotal.TabIndex = 12;
             nudCantidadTotal.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
+            // nudPrecio
+            // 
+            nudPrecio.DecimalPlaces = 2;
+            nudPrecio.Location = new Point(32, 437);
+            nudPrecio.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            nudPrecio.Name = "nudPrecio";
+            nudPrecio.Size = new Size(197, 23);
+            nudPrecio.TabIndex = 2;
+            nudPrecio.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // lblPrecio
+            // 
+            lblPrecio.AutoSize = true;
+            lblPrecio.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblPrecio.ForeColor = Color.AliceBlue;
+            lblPrecio.Location = new Point(32, 413);
+            lblPrecio.Name = "lblPrecio";
+            lblPrecio.Size = new Size(58, 21);
+            lblPrecio.TabIndex = 21;
+            lblPrecio.Text = "Precio";
+            // 
             // FrmAgregarEquipo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
-            ClientSize = new Size(488, 531);
+            ClientSize = new Size(488, 574);
+            Controls.Add(nudPrecio);
+            Controls.Add(lblPrecio);
             Controls.Add(nudCantidadTotal);
             Controls.Add(lblCantidadTotal);
             Controls.Add(cbxGrupo);
@@ -311,6 +337,7 @@
             Text = "Agregar Equipo";
             ((System.ComponentModel.ISupportInitialize)numAnio).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidadTotal).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudPrecio).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -340,5 +367,7 @@
         private Label label10;
         private Label lblCantidadTotal;
         private NumericUpDown nudCantidadTotal;
+        private NumericUpDown nudPrecio;
+        private Label lblPrecio;
     }
 }

@@ -41,7 +41,7 @@ namespace AVManager.Desktop.Solicitud
             AgregarColumna("Precio", "Precio unitario", false);
 
             foreach (AV.Entities.SolicitudEquipo equipo in solicitud.Equipos)
-                dgvPrecios.Rows.Add(equipo.NombreEquipo, equipo.CantidadRequerida, "0");
+                dgvPrecios.Rows.Add(equipo.NombreEquipo, equipo.CantidadRequerida, equipo.PrecioUnitario.ToString("0.00"));
         }
 
         private void AgregarColumna(string nombre, string textoMuestra, bool soloLectura)

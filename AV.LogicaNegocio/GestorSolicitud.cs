@@ -35,8 +35,8 @@ namespace AV.LogicaNegocio
 
             foreach (SolicitudEquipo solicitudEquipo in solicitud.Equipos)
             {
-                if (solicitudEquipo.PrecioUnitario < 0)
-                    throw new Exception("El precio de " + solicitudEquipo.NombreEquipo + " no puede ser negativo");
+                if (solicitudEquipo.PrecioUnitario <= 0)
+                    throw new Exception("El precio de " + solicitudEquipo.NombreEquipo + " debe ser mayor a 0");
 
                 int disponible = repositorio.ObtenerDisponibilidad(solicitudEquipo.IdEquipo, solicitud.IdEvento);
                 if (disponible < solicitudEquipo.CantidadRequerida)
@@ -57,7 +57,7 @@ namespace AV.LogicaNegocio
             Contratacion contratacion = new Contratacion()
             {
                 Fecha = DateTime.Today,
-                Estado = EstadoContratacion.Acceptada,
+                Estado = EstadoContratacion.Aceptada,
                 ImporteTotal = importeTotal,
                 Solicitud = solicitud,
                 Equipos = solicitud.Equipos

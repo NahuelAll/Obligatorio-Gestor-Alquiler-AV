@@ -338,7 +338,7 @@ namespace AV.Data.Repositorios
             try
             {
                 conexionBD.Open();
-                string consulta = @"select S.IdEquipo, E.NombreEquip, S.CantidadRequerida
+                string consulta = @"select S.IdEquipo, E.NombreEquip, S.CantidadRequerida, E.Precio
                                     from Solicitud_Equipo S
                                     join Equipo E on E.IdEquipo = S.IdEquipo
                                     where S.IdSolicitud = @IdSolicitud";
@@ -352,6 +352,7 @@ namespace AV.Data.Repositorios
                         IdEquipo = dataReader.GetInt32(0),
                         NombreEquipo = dataReader.GetString(1),
                         CantidadRequerida = dataReader.GetInt32(2),
+                        PrecioUnitario = dataReader.GetDecimal(3)
                     };
                     equipos.Add(solicitudEquipo);
                 }

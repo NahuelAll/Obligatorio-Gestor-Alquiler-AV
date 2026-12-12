@@ -45,6 +45,7 @@ namespace AVManager.Desktop.Equipos
             tbxMarca.Text = equipo.Marca;
             tbxModelo.Text = equipo.Modelo;
             numAnio.Value = equipo.Anio;
+            nudPrecio.Value = equipo.Precio;
 
             cbxEstado.SelectedItem = equipo.Estado;
             cbxTipo.SelectedItem = equipo.Tipo;
@@ -80,7 +81,7 @@ namespace AVManager.Desktop.Equipos
                     Tipo = tipo,
                     Grupo = grupo,
                     Deposito = deposito,
-                    CantidadTotal = (int)nudCantidadTotal.Value
+                    CantidadTotal = (int)nudCantidadTotal.Value,
                 };
 
                 gestor.ModificarEquipo(equipo);

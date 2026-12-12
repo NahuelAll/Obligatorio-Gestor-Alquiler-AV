@@ -74,7 +74,8 @@ namespace AVManager.Desktop.Equipos
                     Tipo = tipo,
                     Deposito = deposito,
                     Grupo = grupo,
-                    CantidadTotal = (int)nudCantidadTotal.Value
+                    CantidadTotal = (int)nudCantidadTotal.Value,
+                    Precio = nudPrecio.Value
                 };
 
                 gestorEquipo.AgregarEquipo(equipo);

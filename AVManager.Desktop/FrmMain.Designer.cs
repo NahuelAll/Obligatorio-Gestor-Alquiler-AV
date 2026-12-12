@@ -37,6 +37,7 @@
             btnPagos = new Button();
             btnCerrar = new Button();
             btnDeposito = new Button();
+            btnContratacion = new Button();
             SuspendLayout();
             // 
             // btnClientes
@@ -44,10 +45,10 @@
             btnClientes.BackColor = Color.PaleGreen;
             btnClientes.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClientes.ForeColor = SystemColors.ControlText;
-            btnClientes.Location = new Point(35, 170);
+            btnClientes.Location = new Point(35, 274);
             btnClientes.Name = "btnClientes";
             btnClientes.Size = new Size(187, 26);
-            btnClientes.TabIndex = 0;
+            btnClientes.TabIndex = 4;
             btnClientes.Text = "Clientes";
             btnClientes.UseVisualStyleBackColor = false;
             btnClientes.Click += btnClientes_Click;
@@ -57,17 +58,17 @@
             panelForms.Location = new Point(265, -3);
             panelForms.Name = "panelForms";
             panelForms.Size = new Size(1104, 835);
-            panelForms.TabIndex = 1;
+            panelForms.TabIndex = 0;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.ButtonHighlight;
-            label1.Location = new Point(12, 37);
+            label1.Location = new Point(12, 22);
             label1.Name = "label1";
             label1.Size = new Size(235, 74);
-            label1.TabIndex = 2;
+            label1.TabIndex = 1;
             label1.Text = "Alquiler\r\nAudiovisuales";
             label1.TextAlign = ContentAlignment.TopCenter;
             // 
@@ -76,10 +77,10 @@
             btnEquipo.BackColor = Color.PaleGreen;
             btnEquipo.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEquipo.ForeColor = SystemColors.ControlText;
-            btnEquipo.Location = new Point(35, 444);
+            btnEquipo.Location = new Point(35, 457);
             btnEquipo.Name = "btnEquipo";
             btnEquipo.Size = new Size(187, 26);
-            btnEquipo.TabIndex = 3;
+            btnEquipo.TabIndex = 6;
             btnEquipo.Text = "Equipo";
             btnEquipo.UseVisualStyleBackColor = false;
             btnEquipo.Click += btnEquipo_Click;
@@ -89,10 +90,10 @@
             btnEvento.BackColor = Color.PaleGreen;
             btnEvento.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEvento.ForeColor = SystemColors.ControlText;
-            btnEvento.Location = new Point(35, 349);
+            btnEvento.Location = new Point(35, 362);
             btnEvento.Name = "btnEvento";
             btnEvento.Size = new Size(187, 26);
-            btnEvento.TabIndex = 4;
+            btnEvento.TabIndex = 5;
             btnEvento.Text = "Evento";
             btnEvento.UseVisualStyleBackColor = false;
             btnEvento.Click += btnEvento_Click;
@@ -102,10 +103,10 @@
             btnSolicitud.BackColor = Color.PaleGreen;
             btnSolicitud.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSolicitud.ForeColor = SystemColors.ControlText;
-            btnSolicitud.Location = new Point(35, 263);
+            btnSolicitud.Location = new Point(35, 191);
             btnSolicitud.Name = "btnSolicitud";
             btnSolicitud.Size = new Size(187, 26);
-            btnSolicitud.TabIndex = 5;
+            btnSolicitud.TabIndex = 3;
             btnSolicitud.Text = "Solicitud";
             btnSolicitud.UseVisualStyleBackColor = false;
             btnSolicitud.Click += btnSolicitud_Click;
@@ -115,10 +116,10 @@
             btnPagos.BackColor = Color.PaleGreen;
             btnPagos.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPagos.ForeColor = SystemColors.ControlText;
-            btnPagos.Location = new Point(35, 543);
+            btnPagos.Location = new Point(35, 651);
             btnPagos.Name = "btnPagos";
             btnPagos.Size = new Size(187, 26);
-            btnPagos.TabIndex = 7;
+            btnPagos.TabIndex = 8;
             btnPagos.Text = "Pago";
             btnPagos.UseVisualStyleBackColor = false;
             btnPagos.Click += btnPagos_Click;
@@ -128,10 +129,10 @@
             btnCerrar.BackColor = Color.PaleGreen;
             btnCerrar.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCerrar.ForeColor = SystemColors.ControlText;
-            btnCerrar.Location = new Point(35, 709);
+            btnCerrar.Location = new Point(35, 750);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(187, 26);
-            btnCerrar.TabIndex = 8;
+            btnCerrar.TabIndex = 9;
             btnCerrar.Text = "Cerrar";
             btnCerrar.UseVisualStyleBackColor = false;
             btnCerrar.Click += btnCerrar_Click;
@@ -141,18 +142,32 @@
             btnDeposito.BackColor = Color.PaleGreen;
             btnDeposito.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDeposito.ForeColor = SystemColors.ControlText;
-            btnDeposito.Location = new Point(35, 633);
+            btnDeposito.Location = new Point(35, 556);
             btnDeposito.Name = "btnDeposito";
             btnDeposito.Size = new Size(187, 26);
-            btnDeposito.TabIndex = 9;
+            btnDeposito.TabIndex = 7;
             btnDeposito.Text = "Deposito";
             btnDeposito.UseVisualStyleBackColor = false;
             btnDeposito.Click += btnDeposito_Click;
+            // 
+            // btnContratacion
+            // 
+            btnContratacion.BackColor = Color.PaleGreen;
+            btnContratacion.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnContratacion.ForeColor = SystemColors.ControlText;
+            btnContratacion.Location = new Point(35, 111);
+            btnContratacion.Name = "btnContratacion";
+            btnContratacion.Size = new Size(187, 26);
+            btnContratacion.TabIndex = 2;
+            btnContratacion.Text = "Contratacion";
+            btnContratacion.UseVisualStyleBackColor = false;
+            btnContratacion.Click += btnContratacion_Click;
             // 
             // FrmMain
             // 
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(1367, 829);
+            Controls.Add(btnContratacion);
             Controls.Add(btnDeposito);
             Controls.Add(btnCerrar);
             Controls.Add(btnPagos);
@@ -182,5 +197,6 @@
         private Button btnPagos;
         private Button btnCerrar;
         private Button btnDeposito;
+        private Button btnContratacion;
     }
 }

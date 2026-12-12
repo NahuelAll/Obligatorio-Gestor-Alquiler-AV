@@ -19,9 +19,9 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"insert into Equipo (NumSerie, NombreEquip, ModeloEquip, MarcaEquip, Anio, Estado, TipoEquipo, IdDeposito, Grupo)
+                string consulta = @"insert into Equipo (NumSerie, NombreEquip, ModeloEquip, MarcaEquip, Anio, Estado, TipoEquipo, IdDeposito, Grupo, Precio)
                                     output inserted.IdEquipo
-                                    values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @TipoEquipo, @IdDeposito, @Grupo)";
+                                    values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @TipoEquipo, @IdDeposito, @Grupo, @Precio)";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -34,6 +34,7 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@Precio", equipo.Precio);
                 int idEquipo = (int)comando.ExecuteScalar();
                 
                 if (equipo.Grupo == GrupoEquipo.Cantidad)
@@ -66,7 +67,10 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, TipoEquipo = @TipoEquipo, IdDeposito = @IdDeposito,Grupo = @Grupo where IdEquipo = @IdEquipo";
+                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, 
+                                    MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, TipoEquipo = @TipoEquipo, IdDeposito = @IdDeposito,
+                                    Grupo = @Grupo, Precio = @Precio 
+                                    where IdEquipo = @IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -79,6 +83,7 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@Precio", equipo.Precio);
                 comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
 
 
@@ -155,7 +160,8 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select e.IdEquipo, e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.TipoEquipo, e.Estado, e.IdDeposito, e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo, x.CantidadTotal
+                string consulta = @"select e.IdEquipo, e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.TipoEquipo, e.Estado, e.IdDeposito, 
+                                    e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo, x.CantidadTotal, e.Precio
                                     from Equipo e
                                     inner join Deposito d on e.IdDeposito = d.IdDeposito
                                     left join Existencia x on x.IdEquipo = e.IdEquipo";
@@ -186,6 +192,7 @@ namespace AV.Data.Repositorios
                         Estado = Enum.Parse<EstadoEquipo>(lector.GetString(7)),
                         Deposito = deposito,
                         Grupo = Enum.Parse<GrupoEquipo>(lector.GetString(9)),
+                        Precio = lector.GetDecimal(15)
                     };
 
                     if (lector.IsDBNull(14))
