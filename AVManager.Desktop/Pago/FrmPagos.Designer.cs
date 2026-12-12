@@ -28,82 +28,71 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button3 = new Button();
-            btnAgregarEvento = new Button();
-            button2 = new Button();
-            label1 = new Label();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            btnAgregarPago = new Button();
+            lblTitulo = new Label();
+            dgvPagos = new DataGridView();
+            btnConsultarSaldo = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvPagos).BeginInit();
             SuspendLayout();
             // 
-            // button3
+            // btnAgregarPago
             // 
-            button3.Location = new Point(123, 662);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 39);
-            button3.TabIndex = 17;
-            button3.Text = "Buscar Pago";
-            button3.UseVisualStyleBackColor = true;
+            btnAgregarPago.Location = new Point(629, 662);
+            btnAgregarPago.Name = "btnAgregarPago";
+            btnAgregarPago.Size = new Size(138, 39);
+            btnAgregarPago.TabIndex = 3;
+            btnAgregarPago.Text = "Agregar Pago";
+            btnAgregarPago.UseVisualStyleBackColor = true;
+            btnAgregarPago.Click += btnAgregarPago_Click;
             // 
-            // btnAgregarEvento
+            // lblTitulo
             // 
-            btnAgregarEvento.Location = new Point(836, 662);
-            btnAgregarEvento.Name = "btnAgregarEvento";
-            btnAgregarEvento.Size = new Size(138, 39);
-            btnAgregarEvento.TabIndex = 16;
-            btnAgregarEvento.Text = "Agregar Pago";
-            btnAgregarEvento.UseVisualStyleBackColor = true;
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(460, 48);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(111, 37);
+            lblTitulo.TabIndex = 1;
+            lblTitulo.Text = "Pagos";
             // 
-            // button2
+            // dgvPagos
             // 
-            button2.Location = new Point(466, 662);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 39);
-            button2.TabIndex = 15;
-            button2.Text = "Modificar Pago";
-            button2.UseVisualStyleBackColor = true;
+            dgvPagos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPagos.Location = new Point(30, 127);
+            dgvPagos.Name = "dgvPagos";
+            dgvPagos.Size = new Size(1027, 411);
+            dgvPagos.TabIndex = 2;
             // 
-            // label1
+            // btnConsultarSaldo
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Arial", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(460, 48);
-            label1.Name = "label1";
-            label1.Size = new Size(111, 37);
-            label1.TabIndex = 14;
-            label1.Text = "Pagos";
-            // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 13;
+            btnConsultarSaldo.Location = new Point(252, 662);
+            btnConsultarSaldo.Name = "btnConsultarSaldo";
+            btnConsultarSaldo.Size = new Size(138, 39);
+            btnConsultarSaldo.TabIndex = 6;
+            btnConsultarSaldo.Text = "Consultar Saldo";
+            btnConsultarSaldo.UseVisualStyleBackColor = true;
+            btnConsultarSaldo.Click += btnConsultarSaldo_Click;
             // 
             // FrmPagos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(button3);
-            Controls.Add(btnAgregarEvento);
-            Controls.Add(button2);
-            Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(btnConsultarSaldo);
+            Controls.Add(btnAgregarPago);
+            Controls.Add(lblTitulo);
+            Controls.Add(dgvPagos);
             Name = "FrmPagos";
             Text = "Pagos";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPagos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button button3;
-        private Button btnAgregarEvento;
-        private Button button2;
-        private Label label1;
-        private DataGridView dataGridView1;
+        private Button btnAgregarPago;
+        private Label lblTitulo;
+        private DataGridView dgvPagos;
+        private Button btnConsultarSaldo;
     }
 }

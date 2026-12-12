@@ -2,11 +2,6 @@
 using AV.Entities.Enumerators;
 using AV.Persistencia.Interfaces;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
 
 namespace AV.Data.Repositorios
 {
@@ -58,7 +53,7 @@ namespace AV.Data.Repositorios
                         Id = dataReader.GetInt32(0),
                         Fecha = dataReader.GetDateTime(1),
                         Monto = dataReader.GetDecimal(2),
-                        MedioPago = (MedioPago)dataReader.GetString(3)[0],
+                        MedioPago = MetodoPagoCompleto(dataReader.GetString(3)[0]),
                         IdContratacion = dataReader.GetInt32(4)
                     };
                     pagos.Add(pago);
@@ -75,33 +70,60 @@ namespace AV.Data.Repositorios
             }
         }
 
-
-        public List<Pago> ObtenerPagosContratacion(int idContrat)
+        public SaldoContratacion ObtenerSaldo(int idContratacion)
         {
-            List<Pago> pagos = new List<Pago>();
             SqlConnection conexionBD = conexion.ObtenerConexion();
             SqlDataReader? dataReader = null;
             try
             {
                 conexionBD.Open();
-                string consulta = @"select IdPago, Fecha, Monto, MedioPago, IdContrat 
-                                    from Pago
+                string consulta = @"select ImporteTotal 
+                                    from Contratacion
                                     where IdContrat = @IdContrat";
                 SqlCommand comando = new SqlCommand(consulta, conexionBD);
-                comando.Parameters.AddWithValue("@IdContrat", idContrat);
+                comando.Parameters.AddWithValue("@IdContrat", idContratacion);
+                dataReader = comando.ExecuteReader();
+                if (!dataReader.Read())
+                    return null;
+                decimal importe = dataReader.GetDecimal(0);
+                dataReader.Close();
+
+                decimal cargos = 0;
+                consulta = @"select Monto
+                            from Cargo
+                            where IdContrat = @IdContrat";
+                comando = new SqlCommand(consulta, conexionBD);
+                comando.Parameters.AddWithValue("@IdContrat", idContratacion);
                 dataReader = comando.ExecuteReader();
                 while (dataReader.Read())
                 {
-                    Pago pago = new Pago()
-                    {
-                        Id = dataReader.GetInt32(0),
-                        Fecha = dataReader.GetDateTime(1),
-                        Monto = dataReader.GetDecimal(2),
-                        MedioPago = (MedioPago)dataReader.GetString(3)[0],
-                        IdContratacion = dataReader.GetInt32(4)
-                    };
-                    pagos.Add(pago);
+                    cargos = cargos + dataReader.GetDecimal(0);
                 }
+                dataReader.Close();
+
+                decimal pagos = 0;
+                consulta = @"select Monto
+                            from Pago
+                            where IdContrat = @IdContrat";
+                comando = new SqlCommand(consulta, conexionBD);
+                comando.Parameters.AddWithValue("@IdContrat", idContratacion);
+                dataReader = comando.ExecuteReader();
+                while (dataReader.Read())
+                {
+                    pagos = pagos + dataReader.GetDecimal(0);
+                }
+                dataReader.Close();
+
+                SaldoContratacion saldo = new SaldoContratacion()
+                {
+                    IdContratacion = idContratacion,
+                    ImporteTotal = importe,
+                    Cargos = cargos,
+                    Pagos = pagos
+                };
+                saldo.calcularSaldo();
+                return saldo;
+
             }
             finally
             {
@@ -110,24 +132,6 @@ namespace AV.Data.Repositorios
 
                 if (conexionBD.State == System.Data.ConnectionState.Open)
                     conexionBD.Close();
-            }
-            return pagos;
-        }
-
-        public SaldoContratacion ObtenerSaldo(int idContrat)
-        {
-            SaldoContratacion? saldo = null;
-            SqlConnection conexionBD = conexion.ObtenerConexion();
-            SqlDataReader? dataReader = null;
-            try
-            {
-                conexionBD.Open();
-                string consulta = @"select c.IdPago"
-            }
-            catch (Exception)
-            {
-
-                throw;
             }
         }
 

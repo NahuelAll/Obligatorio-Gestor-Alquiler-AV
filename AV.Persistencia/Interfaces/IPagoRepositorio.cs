@@ -9,7 +9,6 @@ namespace AV.Persistencia.Interfaces
     {
         void AgregarPago(Pago pago);
         List<Pago> ObtenerPagos();
-        List<Pago> ObtenerPagosContratacion(int idContrat);
         SaldoContratacion ObtenerSaldo(int idContrat);
     }
 }

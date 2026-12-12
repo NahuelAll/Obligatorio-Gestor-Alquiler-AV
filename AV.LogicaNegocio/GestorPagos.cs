@@ -24,5 +24,15 @@ namespace AV.LogicaNegocio
 
             repositorio.AgregarPago(pago);
         }
+
+        public List<Pago> LeerPagos()
+        {
+            return this.repositorio.ObtenerPagos();
+        }
+
+        public SaldoContratacion ObtenerSaldo(int idContratacion)
+        {
+            return this.repositorio.ObtenerSaldo(idContratacion);
+        }
     }
 }

@@ -28,127 +28,122 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button2 = new Button();
-            button1 = new Button();
-            label5 = new Label();
-            textBox5 = new TextBox();
-            label4 = new Label();
-            textBox4 = new TextBox();
-            label3 = new Label();
-            textBox3 = new TextBox();
-            label1 = new Label();
-            textBox2 = new TextBox();
-            label2 = new Label();
-            textBox1 = new TextBox();
+            lblFecha = new Label();
+            lblMonto = new Label();
+            lblMedioPago = new Label();
+            lblContratacion = new Label();
+            nudMonto = new NumericUpDown();
+            cbxMedioPago = new ComboBox();
+            dtpFecha = new DateTimePicker();
+            btnAgregar = new Button();
+            btnCancelar = new Button();
+            nudContratacion = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)nudMonto).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudContratacion).BeginInit();
             SuspendLayout();
             // 
-            // button2
+            // lblFecha
             // 
-            button2.Location = new Point(86, 374);
-            button2.Name = "button2";
-            button2.Size = new Size(101, 35);
-            button2.TabIndex = 28;
-            button2.Text = "Cerrar";
-            button2.UseVisualStyleBackColor = true;
+            lblFecha.AutoSize = true;
+            lblFecha.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblFecha.ForeColor = Color.AliceBlue;
+            lblFecha.Location = new Point(86, 245);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(54, 21);
+            lblFecha.TabIndex = 7;
+            lblFecha.Text = "Fecha";
             // 
-            // button1
+            // lblMonto
             // 
-            button1.Location = new Point(237, 374);
-            button1.Name = "button1";
-            button1.Size = new Size(101, 35);
-            button1.TabIndex = 27;
-            button1.Text = "Agregar";
-            button1.UseVisualStyleBackColor = true;
+            lblMonto.AutoSize = true;
+            lblMonto.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblMonto.ForeColor = Color.AliceBlue;
+            lblMonto.Location = new Point(86, 119);
+            lblMonto.Name = "lblMonto";
+            lblMonto.Size = new Size(61, 21);
+            lblMonto.TabIndex = 3;
+            lblMonto.Text = "Monto";
             // 
-            // label5
+            // lblMedioPago
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label5.ForeColor = Color.AliceBlue;
-            label5.Location = new Point(86, 293);
-            label5.Name = "label5";
-            label5.Size = new Size(75, 21);
-            label5.TabIndex = 26;
-            label5.Text = "Apellido";
+            lblMedioPago.AutoSize = true;
+            lblMedioPago.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblMedioPago.ForeColor = Color.AliceBlue;
+            lblMedioPago.Location = new Point(86, 178);
+            lblMedioPago.Name = "lblMedioPago";
+            lblMedioPago.Size = new Size(125, 21);
+            lblMedioPago.TabIndex = 5;
+            lblMedioPago.Text = "Medio de Pago";
             // 
-            // textBox5
+            // lblContratacion
             // 
-            textBox5.Location = new Point(86, 317);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(252, 23);
-            textBox5.TabIndex = 25;
+            lblContratacion.AutoSize = true;
+            lblContratacion.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblContratacion.ForeColor = Color.AliceBlue;
+            lblContratacion.Location = new Point(86, 52);
+            lblContratacion.Name = "lblContratacion";
+            lblContratacion.Size = new Size(142, 21);
+            lblContratacion.TabIndex = 1;
+            lblContratacion.Text = "Nro Contratacion";
             // 
-            // label4
+            // nudMonto
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label4.ForeColor = Color.AliceBlue;
-            label4.Location = new Point(86, 220);
-            label4.Name = "label4";
-            label4.Size = new Size(73, 21);
-            label4.TabIndex = 24;
-            label4.Text = "Nombre";
+            nudMonto.DecimalPlaces = 2;
+            nudMonto.Location = new Point(86, 143);
+            nudMonto.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
+            nudMonto.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudMonto.Name = "nudMonto";
+            nudMonto.Size = new Size(252, 23);
+            nudMonto.TabIndex = 4;
+            nudMonto.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
-            // textBox4
+            // cbxMedioPago
             // 
-            textBox4.Location = new Point(86, 244);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(252, 23);
-            textBox4.TabIndex = 23;
+            cbxMedioPago.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxMedioPago.FormattingEnabled = true;
+            cbxMedioPago.Location = new Point(86, 202);
+            cbxMedioPago.Name = "cbxMedioPago";
+            cbxMedioPago.Size = new Size(252, 23);
+            cbxMedioPago.TabIndex = 6;
             // 
-            // label3
+            // dtpFecha
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label3.ForeColor = Color.AliceBlue;
-            label3.Location = new Point(86, 94);
-            label3.Name = "label3";
-            label3.Size = new Size(141, 21);
-            label3.TabIndex = 22;
-            label3.Text = "Cedula identidad";
+            dtpFecha.CustomFormat = "dd/MM/yyyy";
+            dtpFecha.Format = DateTimePickerFormat.Custom;
+            dtpFecha.Location = new Point(86, 269);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(252, 23);
+            dtpFecha.TabIndex = 8;
             // 
-            // textBox3
+            // btnAgregar
             // 
-            textBox3.Location = new Point(86, 118);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(252, 23);
-            textBox3.TabIndex = 21;
+            btnAgregar.Location = new Point(263, 369);
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.Size = new Size(75, 23);
+            btnAgregar.TabIndex = 9;
+            btnAgregar.Text = "Agregar";
+            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
-            // label1
+            // btnCancelar
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label1.ForeColor = Color.AliceBlue;
-            label1.Location = new Point(86, 153);
-            label1.Name = "label1";
-            label1.Size = new Size(77, 21);
-            label1.TabIndex = 20;
-            label1.Text = "Telefono";
+            btnCancelar.Location = new Point(86, 369);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(75, 23);
+            btnCancelar.TabIndex = 10;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
-            // textBox2
+            // nudContratacion
             // 
-            textBox2.Location = new Point(86, 177);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(252, 23);
-            textBox2.TabIndex = 19;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label2.ForeColor = Color.AliceBlue;
-            label2.Location = new Point(86, 27);
-            label2.Name = "label2";
-            label2.Size = new Size(61, 21);
-            label2.TabIndex = 18;
-            label2.Text = "Monto";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(86, 51);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(252, 23);
-            textBox1.TabIndex = 17;
+            nudContratacion.Location = new Point(86, 76);
+            nudContratacion.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            nudContratacion.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudContratacion.Name = "nudContratacion";
+            nudContratacion.Size = new Size(252, 23);
+            nudContratacion.TabIndex = 2;
+            nudContratacion.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // FrmAgregarPagos
             // 
@@ -156,21 +151,21 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(420, 450);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(label5);
-            Controls.Add(textBox5);
-            Controls.Add(label4);
-            Controls.Add(textBox4);
-            Controls.Add(label3);
-            Controls.Add(textBox3);
-            Controls.Add(label1);
-            Controls.Add(textBox2);
-            Controls.Add(label2);
-            Controls.Add(textBox1);
+            Controls.Add(nudContratacion);
+            Controls.Add(btnCancelar);
+            Controls.Add(btnAgregar);
+            Controls.Add(dtpFecha);
+            Controls.Add(cbxMedioPago);
+            Controls.Add(nudMonto);
+            Controls.Add(lblFecha);
+            Controls.Add(lblMonto);
+            Controls.Add(lblMedioPago);
+            Controls.Add(lblContratacion);
             Name = "FrmAgregarPagos";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Agregar Pago";
+            ((System.ComponentModel.ISupportInitialize)nudMonto).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudContratacion).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -181,13 +176,15 @@
         private Button button1;
         private Label label5;
         private TextBox textBox5;
-        private Label label4;
-        private TextBox textBox4;
-        private Label label3;
-        private TextBox textBox3;
-        private Label label1;
-        private TextBox textBox2;
-        private Label label2;
-        private TextBox textBox1;
+        private Label lblFecha;
+        private Label lblMonto;
+        private Label lblMedioPago;
+        private Label lblContratacion;
+        private NumericUpDown nudMonto;
+        private ComboBox cbxMedioPago;
+        private DateTimePicker dtpFecha;
+        private Button btnAgregar;
+        private Button btnCancelar;
+        private NumericUpDown nudContratacion;
     }
 }

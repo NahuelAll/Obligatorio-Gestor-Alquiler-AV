@@ -14,8 +14,6 @@
     CHECK ([Anio]<=datepart(year,getdate())),
     FOREIGN KEY ([IdCompra]) REFERENCES [dbo].[Compra] ([IdCompra]),
     FOREIGN KEY ([IdDeposito]) REFERENCES [dbo].[Deposito] ([IdDeposito]),
-    FOREIGN KEY ([Estado]) REFERENCES [dbo].[EstadoEquipo] ([IdEstado]),
-    FOREIGN KEY ([Tipo_Equipo]) REFERENCES [dbo].[Tipo_Equipo] ([IdTipo_Equip]),
     UNIQUE NONCLUSTERED ([NumSerie] ASC)
 );
 
