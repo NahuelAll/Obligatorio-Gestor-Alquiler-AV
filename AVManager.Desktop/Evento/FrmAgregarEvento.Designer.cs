@@ -31,8 +31,6 @@
             lblAgregarEvento = new Label();
             lblTipo = new Label();
             cbxTipo = new ComboBox();
-            lblResponsable = new Label();
-            cbxResponsable = new ComboBox();
             lblFechaInicio = new Label();
             dtpFechaInicio = new DateTimePicker();
             lblHoraInicio = new Label();
@@ -45,6 +43,11 @@
             lblDireccion = new Label();
             btnCancelar = new Button();
             btnAgregar = new Button();
+            lblNombre = new Label();
+            tbxNombre = new TextBox();
+            lblAsistentes = new Label();
+            nudAsistentes = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)nudAsistentes).BeginInit();
             SuspendLayout();
             // 
             // lblAgregarEvento
@@ -65,7 +68,7 @@
             lblTipo.AutoSize = true;
             lblTipo.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblTipo.ForeColor = Color.AliceBlue;
-            lblTipo.Location = new Point(76, 117);
+            lblTipo.Location = new Point(80, 96);
             lblTipo.Name = "lblTipo";
             lblTipo.Size = new Size(49, 19);
             lblTipo.TabIndex = 4;
@@ -73,37 +76,19 @@
             // 
             // cbxTipo
             // 
+            cbxTipo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxTipo.FormattingEnabled = true;
-            cbxTipo.Location = new Point(76, 141);
+            cbxTipo.Location = new Point(80, 120);
             cbxTipo.Name = "cbxTipo";
             cbxTipo.Size = new Size(302, 23);
             cbxTipo.TabIndex = 5;
-            // 
-            // lblResponsable
-            // 
-            lblResponsable.AutoSize = true;
-            lblResponsable.Font = new Font("Arial", 12F, FontStyle.Bold);
-            lblResponsable.ForeColor = Color.AliceBlue;
-            lblResponsable.Location = new Point(76, 57);
-            lblResponsable.Name = "lblResponsable";
-            lblResponsable.Size = new Size(116, 19);
-            lblResponsable.TabIndex = 2;
-            lblResponsable.Text = "Responsable:";
-            // 
-            // cbxResponsable
-            // 
-            cbxResponsable.FormattingEnabled = true;
-            cbxResponsable.Location = new Point(76, 81);
-            cbxResponsable.Name = "cbxResponsable";
-            cbxResponsable.Size = new Size(302, 23);
-            cbxResponsable.TabIndex = 3;
             // 
             // lblFechaInicio
             // 
             lblFechaInicio.AutoSize = true;
             lblFechaInicio.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblFechaInicio.ForeColor = Color.AliceBlue;
-            lblFechaInicio.Location = new Point(76, 177);
+            lblFechaInicio.Location = new Point(80, 156);
             lblFechaInicio.Name = "lblFechaInicio";
             lblFechaInicio.Size = new Size(130, 19);
             lblFechaInicio.TabIndex = 6;
@@ -111,10 +96,9 @@
             // 
             // dtpFechaInicio
             // 
-            dtpFechaInicio.Checked = false;
             dtpFechaInicio.CustomFormat = "dd/MM/yyyy";
-            dtpFechaInicio.Format = DateTimePickerFormat.Short;
-            dtpFechaInicio.Location = new Point(76, 201);
+            dtpFechaInicio.Format = DateTimePickerFormat.Custom;
+            dtpFechaInicio.Location = new Point(80, 180);
             dtpFechaInicio.Name = "dtpFechaInicio";
             dtpFechaInicio.Size = new Size(136, 23);
             dtpFechaInicio.TabIndex = 7;
@@ -124,7 +108,7 @@
             lblHoraInicio.AutoSize = true;
             lblHoraInicio.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblHoraInicio.ForeColor = Color.AliceBlue;
-            lblHoraInicio.Location = new Point(76, 240);
+            lblHoraInicio.Location = new Point(80, 219);
             lblHoraInicio.Name = "lblHoraInicio";
             lblHoraInicio.Size = new Size(140, 19);
             lblHoraInicio.TabIndex = 10;
@@ -132,23 +116,20 @@
             // 
             // dtpHoraInicio
             // 
-            dtpHoraInicio.Checked = false;
-            dtpHoraInicio.CustomFormat = "HH : mm tt";
+            dtpHoraInicio.CustomFormat = "HH:mm";
             dtpHoraInicio.Format = DateTimePickerFormat.Custom;
-            dtpHoraInicio.Location = new Point(76, 264);
+            dtpHoraInicio.Location = new Point(80, 243);
             dtpHoraInicio.Name = "dtpHoraInicio";
             dtpHoraInicio.ShowUpDown = true;
             dtpHoraInicio.Size = new Size(136, 23);
             dtpHoraInicio.TabIndex = 11;
             dtpHoraInicio.Value = new DateTime(2026, 11, 20, 12, 0, 0, 0);
-            dtpHoraInicio.ValueChanged += dtpHoraInicio_ValueChanged;
             // 
             // dtpHoraFin
             // 
-            dtpHoraFin.Checked = false;
-            dtpHoraFin.CustomFormat = "HH : mm tt";
+            dtpHoraFin.CustomFormat = "HH:mm";
             dtpHoraFin.Format = DateTimePickerFormat.Custom;
-            dtpHoraFin.Location = new Point(242, 264);
+            dtpHoraFin.Location = new Point(246, 243);
             dtpHoraFin.Name = "dtpHoraFin";
             dtpHoraFin.ShowUpDown = true;
             dtpHoraFin.Size = new Size(136, 23);
@@ -160,7 +141,7 @@
             lblHoraFin.AutoSize = true;
             lblHoraFin.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblHoraFin.ForeColor = Color.AliceBlue;
-            lblHoraFin.Location = new Point(242, 240);
+            lblHoraFin.Location = new Point(246, 219);
             lblHoraFin.Name = "lblHoraFin";
             lblHoraFin.Size = new Size(108, 19);
             lblHoraFin.TabIndex = 12;
@@ -168,10 +149,9 @@
             // 
             // dtpFechaFin
             // 
-            dtpFechaFin.Checked = false;
             dtpFechaFin.CustomFormat = "dd/MM/yyyy";
-            dtpFechaFin.Format = DateTimePickerFormat.Short;
-            dtpFechaFin.Location = new Point(242, 201);
+            dtpFechaFin.Format = DateTimePickerFormat.Custom;
+            dtpFechaFin.Location = new Point(246, 180);
             dtpFechaFin.Name = "dtpFechaFin";
             dtpFechaFin.Size = new Size(136, 23);
             dtpFechaFin.TabIndex = 9;
@@ -181,7 +161,7 @@
             lblFechaFin.AutoSize = true;
             lblFechaFin.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblFechaFin.ForeColor = Color.AliceBlue;
-            lblFechaFin.Location = new Point(242, 177);
+            lblFechaFin.Location = new Point(246, 156);
             lblFechaFin.Name = "lblFechaFin";
             lblFechaFin.Size = new Size(103, 19);
             lblFechaFin.TabIndex = 8;
@@ -189,7 +169,7 @@
             // 
             // tbxDireccion
             // 
-            tbxDireccion.Location = new Point(76, 324);
+            tbxDireccion.Location = new Point(80, 302);
             tbxDireccion.Name = "tbxDireccion";
             tbxDireccion.Size = new Size(302, 23);
             tbxDireccion.TabIndex = 15;
@@ -199,7 +179,7 @@
             lblDireccion.AutoSize = true;
             lblDireccion.Font = new Font("Arial", 12F, FontStyle.Bold);
             lblDireccion.ForeColor = Color.AliceBlue;
-            lblDireccion.Location = new Point(76, 300);
+            lblDireccion.Location = new Point(80, 278);
             lblDireccion.Name = "lblDireccion";
             lblDireccion.Size = new Size(88, 19);
             lblDireccion.TabIndex = 14;
@@ -208,10 +188,10 @@
             // btnCancelar
             // 
             btnCancelar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnCancelar.Location = new Point(92, 403);
+            btnCancelar.Location = new Point(92, 410);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(91, 35);
-            btnCancelar.TabIndex = 16;
+            btnCancelar.TabIndex = 19;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
             btnCancelar.Click += btnCancelar_Click;
@@ -219,12 +199,50 @@
             // btnAgregar
             // 
             btnAgregar.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnAgregar.Location = new Point(256, 403);
+            btnAgregar.Location = new Point(256, 410);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(91, 35);
-            btnAgregar.TabIndex = 17;
+            btnAgregar.TabIndex = 18;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
+            // 
+            // lblNombre
+            // 
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblNombre.ForeColor = Color.AliceBlue;
+            lblNombre.Location = new Point(80, 46);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(76, 19);
+            lblNombre.TabIndex = 2;
+            lblNombre.Text = "Nombre:";
+            // 
+            // tbxNombre
+            // 
+            tbxNombre.Location = new Point(80, 68);
+            tbxNombre.Name = "tbxNombre";
+            tbxNombre.Size = new Size(302, 23);
+            tbxNombre.TabIndex = 3;
+            // 
+            // lblAsistentes
+            // 
+            lblAsistentes.AutoSize = true;
+            lblAsistentes.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblAsistentes.ForeColor = Color.AliceBlue;
+            lblAsistentes.Location = new Point(80, 338);
+            lblAsistentes.Name = "lblAsistentes";
+            lblAsistentes.Size = new Size(184, 19);
+            lblAsistentes.TabIndex = 16;
+            lblAsistentes.Text = "Cantidad de Asistentes";
+            // 
+            // nudAsistentes
+            // 
+            nudAsistentes.Location = new Point(80, 360);
+            nudAsistentes.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
+            nudAsistentes.Name = "nudAsistentes";
+            nudAsistentes.Size = new Size(302, 23);
+            nudAsistentes.TabIndex = 17;
             // 
             // FrmAgregarEvento
             // 
@@ -232,6 +250,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(449, 478);
+            Controls.Add(nudAsistentes);
+            Controls.Add(lblAsistentes);
+            Controls.Add(tbxNombre);
+            Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
             Controls.Add(btnCancelar);
             Controls.Add(lblDireccion);
@@ -244,14 +266,13 @@
             Controls.Add(lblHoraInicio);
             Controls.Add(dtpFechaInicio);
             Controls.Add(lblFechaInicio);
-            Controls.Add(cbxResponsable);
-            Controls.Add(lblResponsable);
             Controls.Add(cbxTipo);
             Controls.Add(lblTipo);
             Controls.Add(lblAgregarEvento);
             Name = "FrmAgregarEvento";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Agregar Evento";
+            ((System.ComponentModel.ISupportInitialize)nudAsistentes).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -261,8 +282,6 @@
         private Label lblAgregarEvento;
         private Label lblTipo;
         private ComboBox cbxTipo;
-        private Label lblResponsable;
-        private ComboBox cbxResponsable;
         private Label lblFechaInicio;
         private DateTimePicker dtpFechaInicio;
         private Label lblHoraInicio;
@@ -275,5 +294,9 @@
         private Label lblDireccion;
         private Button btnCancelar;
         private Button btnAgregar;
+        private Label lblNombre;
+        private TextBox tbxNombre;
+        private Label lblAsistentes;
+        private NumericUpDown nudAsistentes;
     }
 }

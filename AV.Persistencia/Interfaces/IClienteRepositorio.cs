@@ -9,7 +9,6 @@ namespace AV.Persistencia.Interfaces
     {
         void AgregarCliente(Cliente cliente);
         List<Cliente> ObtenerClientes();
-        Cliente? ObtenerPorId(Guid id);
         void ActualizarCliente(Cliente cliente);
         void EliminarCliente(Guid id);
     }

@@ -6,7 +6,7 @@ namespace AV.Entities.Enumerators
 {
     public enum MedioPago
     {
-        Efectivo = 1,
-        DebitoCredito
+        Efectivo = 'E',
+        DebitoCredito = 'T'
     }
 }

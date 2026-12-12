@@ -1,16 +1,9 @@
-﻿using System.Linq;
-using AV.Data.Repositorios;
+﻿using AV.Data.Repositorios;
 using AV.Entities.Clientes;
-using AV.Persistencia;
 using AVManager.Desktop.Cliente;
 using AVManager.Desktop.Cliente.Agregar;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+using AV.LogicaNegocio;
 
 
 namespace AVManager.Desktop

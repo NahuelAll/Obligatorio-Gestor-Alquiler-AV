@@ -172,7 +172,7 @@
             Controls.Add(tbxEmail);
             MaximizeBox = false;
             Name = "FrmClienteParticular";
-            Text = "Form1";
+            Text = "Particulares";
             ResumeLayout(false);
             PerformLayout();
         }
