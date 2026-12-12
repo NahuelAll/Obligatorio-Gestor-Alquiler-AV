@@ -123,8 +123,9 @@ namespace AV.Data.Repositorios
                     {
                         Id = lector.GetInt32(0),
                         Nombre = lector.GetString(1),
-                        Telefono = lector.GetString(2),
-                        Direccion = lector.GetString(3)
+                        Direccion = lector.GetString(2),
+                        Telefono = lector.GetString(3),
+                        
                     };
 
                     depositos.Add(deposito);

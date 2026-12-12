@@ -72,7 +72,6 @@
     <Build Include="dbo\Tables\Devolucion.sql" />
     <Build Include="dbo\Tables\Devolucion_Equipo.sql" />
     <Build Include="dbo\Tables\Equipo_Contratacion.sql" />
-    <Build Include="dbo\Tables\Equipo_Devolucion.sql" />
     <Build Include="dbo\Tables\Preparacion.sql" />
     <Build Include="dbo\Tables\Preparacion_Equipo.sql" />
     <Build Include="dbo\Tables\Cliente.sql" />
@@ -84,5 +83,7 @@
     <Build Include="dbo\Tables\Contratacion.sql" />
     <Build Include="dbo\Tables\Deposito.sql" />
     <Build Include="dbo\Tables\Equipo.sql" />
+    <Build Include="dbo\Tables\Solicitud_Equipo.sql" />
+    <Build Include="dbo\Tables\CargoAdicional.sql" />
   </ItemGroup>
 </Project>

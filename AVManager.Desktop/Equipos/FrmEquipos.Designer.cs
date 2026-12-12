@@ -28,21 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dataGridView1 = new DataGridView();
+            dgvEquipos = new DataGridView();
             btnAgregarEquipo = new Button();
-            button2 = new Button();
+            btnModificar = new Button();
             label1 = new Label();
-            button3 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            btnEliminar = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvEquipos).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvEquipos
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(30, 127);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1027, 411);
-            dataGridView1.TabIndex = 0;
+            dgvEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvEquipos.Location = new Point(30, 127);
+            dgvEquipos.Name = "dgvEquipos";
+            dgvEquipos.Size = new Size(1027, 411);
+            dgvEquipos.TabIndex = 0;
             // 
             // btnAgregarEquipo
             // 
@@ -54,14 +54,15 @@
             btnAgregarEquipo.UseVisualStyleBackColor = true;
             btnAgregarEquipo.Click += btnAgregarEquipo_Click;
             // 
-            // button2
+            // btnModificar
             // 
-            button2.Location = new Point(466, 662);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 39);
-            button2.TabIndex = 2;
-            button2.Text = "Modificar Equipo";
-            button2.UseVisualStyleBackColor = true;
+            btnModificar.Location = new Point(466, 662);
+            btnModificar.Name = "btnModificar";
+            btnModificar.Size = new Size(138, 39);
+            btnModificar.TabIndex = 2;
+            btnModificar.Text = "Modificar Equipo";
+            btnModificar.UseVisualStyleBackColor = true;
+            btnModificar.Click += btnModificar_Click;
             // 
             // label1
             // 
@@ -73,38 +74,39 @@
             label1.TabIndex = 3;
             label1.Text = "Equipamiento";
             // 
-            // button3
+            // btnEliminar
             // 
-            button3.Location = new Point(134, 662);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 39);
-            button3.TabIndex = 8;
-            button3.Text = "Modificar Equipo";
-            button3.UseVisualStyleBackColor = true;
+            btnEliminar.Location = new Point(134, 662);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Size = new Size(138, 39);
+            btnEliminar.TabIndex = 8;
+            btnEliminar.Text = "Eliminar Equipo";
+            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // FrmEquipo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1088, 796);
-            Controls.Add(button3);
+            Controls.Add(btnEliminar);
             Controls.Add(label1);
-            Controls.Add(button2);
+            Controls.Add(btnModificar);
             Controls.Add(btnAgregarEquipo);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvEquipos);
             Name = "FrmEquipo";
             Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvEquipos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvEquipos;
         private Button btnAgregarEquipo;
-        private Button button2;
+        private Button btnModificar;
         private Label label1;
-        private Button button3;
+        private Button btnEliminar;
     }
 }

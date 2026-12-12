@@ -19,7 +19,7 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"insert into Equipo (NumSerie, NombreEquip,ModeloEquip, MarcaEquip, Anio, Estado,Tipo_Equipo, IdDeposito,Grupo) values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @Tipo_Equipo, @IdDeposito, @Grupo)";
+                string consulta = @"insert into Equipo (NumSerie, NombreEquip,ModeloEquip, MarcaEquip, Anio, Estado,TipoEquipo, IdDeposito,Grupo) values (@NumSerie, @NombreEquip, @ModeloEquip, @MarcaEquip, @Anio, @Estado, @TipoEquipo, @IdDeposito, @Grupo)";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -29,16 +29,16 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
                 comando.Parameters.AddWithValue("@Anio", equipo.Anio);
                 comando.Parameters.AddWithValue("@Estado", equipo.Estado);
-                comando.Parameters.AddWithValue("@Tipo_Equipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
 
                 comando.ExecuteNonQuery();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw new Exception("No se ha podido agregar el Equipo");
+                throw new Exception("No se ha podido agregar el Equipo", ex);
             }
             finally
             {
@@ -55,17 +55,17 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, Tipo_Equipo = @Tipo_Equipo, IdDeposito = @IdDeposito,Grupo = @Grupo where IdEquipo = @IdEquipo";
+                string consulta = @"update Equipo set NumSerie = @NumSerie, NombreEquip = @NombreEquip,ModeloEquip = @ModeloEquip, MarcaEquip = @MarcaEquip, Anio = @Anio, Estado = @Estado, TipoEquipo = @TipoEquipo, IdDeposito = @IdDeposito,Grupo = @Grupo where IdEquipo = @IdEquipo";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
-                comando.Parameters.AddWithValue("@@NumSerie", equipo.NumeroSerie);
+                comando.Parameters.AddWithValue("@NumSerie", equipo.NumeroSerie);
                 comando.Parameters.AddWithValue("@NombreEquip", equipo.Nombre);
                 comando.Parameters.AddWithValue("@ModeloEquip", equipo.Modelo);
                 comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
                 comando.Parameters.AddWithValue("@Anio", equipo.Anio);
                 comando.Parameters.AddWithValue("@Estado", equipo.Estado);
-                comando.Parameters.AddWithValue("@Tipo_Equipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
                 comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
                 comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
@@ -73,9 +73,9 @@ namespace AV.Data.Repositorios
 
                 comando.ExecuteNonQuery();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw new Exception("No se ha podido actualizar la informacion del Equipo");
+                throw new Exception("No se ha podido actualizar la informacion del Equipo", ex);
             }
             finally
             {
@@ -95,13 +95,13 @@ namespace AV.Data.Repositorios
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
-                comando.Parameters.AddWithValue("@IdDeposito", equipo.Id);
+                comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
 
                 comando.ExecuteNonQuery();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw new Exception("No se pudo Eliminar el Deposito");
+                throw new Exception("No se pudo Eliminar el Deposito", ex);
             }
             finally
             {
@@ -120,7 +120,7 @@ namespace AV.Data.Repositorios
             {
                 conexiondb.Open();
 
-                string consulta = @"select e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.Estado, e.IdDeposito, e.Grupo from Equipo e inner join Deposito d on e.IdDeposito = d.IdDeposito";
+                string consulta = @"select e.IdEquipo, e.NumSerie, e.NombreEquip, e.ModeloEquip, e.MarcaEquip, e.Anio, e.TipoEquipo, e.Estado, e.IdDeposito, e.Grupo, d.IdDeposito, d.NombreDepo, d.Direccion, d.TelDepo from Equipo e inner join Deposito d on e.IdDeposito = d.IdDeposito";
 
                 SqlCommand comando = new SqlCommand(consulta, conexiondb);
 
@@ -130,10 +130,10 @@ namespace AV.Data.Repositorios
                 {
                     Deposito deposito = new Deposito()
                     {
-                        Id = lector.GetInt32(0),
-                        Nombre = lector.GetString(1),
-                        Direccion = lector.GetString(2),
-                        Telefono = lector.GetString(3)
+                        Id = lector.GetInt32(10),
+                        Nombre = lector.GetString(11),
+                        Direccion = lector.GetString(12),
+                        Telefono = lector.GetString(13)
                     };
 
                     Equipo equipo = new Equipo()
@@ -143,20 +143,19 @@ namespace AV.Data.Repositorios
                         Nombre = lector.GetString(2),
                         Modelo = lector.GetString(3),
                         Marca = lector.GetString(4),
-                        Anio = lector.GetInt32(5),
-                        Estado = Enum.Parse<EstadoEquipo>(lector.GetString(6)),
+                        Anio = lector.GetInt16(5),
+                        Tipo = Enum.Parse<TipoEquipo>(lector.GetString(6)),
+                        Estado = Enum.Parse<EstadoEquipo>(lector.GetString(7)),
                         Deposito = deposito,
-                        Tipo = Enum.Parse<TipoEquipo>(lector.GetString(8)),
                         Grupo = Enum.Parse<GrupoEquipo>(lector.GetString(9))
                     };
 
                     equipos.Add(equipo);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                conexiondb.Close();
-                throw new Exception("No se ha podido retomar los datos de los Equipos");
+                throw new Exception("No se ha podido retomar los datos de los Equipos", ex);
             }
             finally
             {

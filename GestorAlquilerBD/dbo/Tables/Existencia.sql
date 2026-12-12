@@ -7,7 +7,5 @@
     CHECK ([CantidadTotal]>=(0)),
     FOREIGN KEY ([IdDeposito]) REFERENCES [dbo].[Deposito] ([IdDeposito]),
     FOREIGN KEY ([IdEquipo]) REFERENCES [dbo].[Equipo] ([IdEquipo]),
-    UNIQUE NONCLUSTERED ([IdDeposito] ASC),
-    UNIQUE NONCLUSTERED ([IdEquipo] ASC)
 );
 

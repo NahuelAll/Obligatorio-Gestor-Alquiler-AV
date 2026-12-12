@@ -2,6 +2,7 @@
 using AV.LogicaNegocio;
 using AV.Persistencia.Interfaces;
 using AVManager.Desktop.Equipos;
+using AV.Entities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,16 +21,35 @@ namespace AVManager.Desktop
             InitializeComponent();
             IEquipoRepositorio repoE = new EquipoRepositorio();
             gestorEquipo = new GestorEquipo(repoE);
+            MostrarEquipos();
         }
 
         internal void MostrarEquipos()
         {
-            gestorEquipo.ObtenerEquipos();
+            dgvEquipos.DataSource = gestorEquipo.ObtenerEquipos();
         }
 
         private void btnAgregarEquipo_Click(object sender, EventArgs e)
         {
             new FrmAgregarEquipo(this).Show();
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            Equipo equipo = (Equipo)dgvEquipos.CurrentRow.DataBoundItem;
+            new FrmModificarEquipo(equipo, this).Show();
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            Equipo equipo = (Equipo)dgvEquipos.CurrentRow.DataBoundItem;
+            
+            DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {equipo.Nombre}?","Eliminar Equipo",MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+            
+            if (result == DialogResult.Yes)
+                gestorEquipo.EliminarEquipo(equipo);
+                
+            MostrarEquipos();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿CREATE TABLE [dbo].[Devolucion_Equipo] (
     [IdEquipo]     INT           NOT NULL,
+    IdDetalleDevolucion INT IDENTITY(1,1) PRIMARY KEY,
     [IdDevolucion] INT           NOT NULL,
     [Cantidad]     SMALLINT      NOT NULL,
     [Estado]       VARCHAR (3)   NULL,

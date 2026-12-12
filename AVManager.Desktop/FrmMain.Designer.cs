@@ -36,6 +36,7 @@
             btnSolicitud = new Button();
             btnPagos = new Button();
             btnCerrar = new Button();
+            btnDeposito = new Button();
             SuspendLayout();
             // 
             // btnClientes
@@ -43,7 +44,7 @@
             btnClientes.BackColor = Color.PaleGreen;
             btnClientes.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClientes.ForeColor = SystemColors.ControlText;
-            btnClientes.Location = new Point(35, 241);
+            btnClientes.Location = new Point(35, 170);
             btnClientes.Name = "btnClientes";
             btnClientes.Size = new Size(187, 26);
             btnClientes.TabIndex = 0;
@@ -75,7 +76,7 @@
             btnEquipo.BackColor = Color.PaleGreen;
             btnEquipo.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEquipo.ForeColor = SystemColors.ControlText;
-            btnEquipo.Location = new Point(35, 515);
+            btnEquipo.Location = new Point(35, 444);
             btnEquipo.Name = "btnEquipo";
             btnEquipo.Size = new Size(187, 26);
             btnEquipo.TabIndex = 3;
@@ -88,7 +89,7 @@
             btnEvento.BackColor = Color.PaleGreen;
             btnEvento.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEvento.ForeColor = SystemColors.ControlText;
-            btnEvento.Location = new Point(35, 420);
+            btnEvento.Location = new Point(35, 349);
             btnEvento.Name = "btnEvento";
             btnEvento.Size = new Size(187, 26);
             btnEvento.TabIndex = 4;
@@ -101,7 +102,7 @@
             btnSolicitud.BackColor = Color.PaleGreen;
             btnSolicitud.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSolicitud.ForeColor = SystemColors.ControlText;
-            btnSolicitud.Location = new Point(35, 334);
+            btnSolicitud.Location = new Point(35, 263);
             btnSolicitud.Name = "btnSolicitud";
             btnSolicitud.Size = new Size(187, 26);
             btnSolicitud.TabIndex = 5;
@@ -114,7 +115,7 @@
             btnPagos.BackColor = Color.PaleGreen;
             btnPagos.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPagos.ForeColor = SystemColors.ControlText;
-            btnPagos.Location = new Point(35, 614);
+            btnPagos.Location = new Point(35, 543);
             btnPagos.Name = "btnPagos";
             btnPagos.Size = new Size(187, 26);
             btnPagos.TabIndex = 7;
@@ -135,10 +136,24 @@
             btnCerrar.UseVisualStyleBackColor = false;
             btnCerrar.Click += btnCerrar_Click;
             // 
+            // btnDeposito
+            // 
+            btnDeposito.BackColor = Color.PaleGreen;
+            btnDeposito.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeposito.ForeColor = SystemColors.ControlText;
+            btnDeposito.Location = new Point(35, 633);
+            btnDeposito.Name = "btnDeposito";
+            btnDeposito.Size = new Size(187, 26);
+            btnDeposito.TabIndex = 9;
+            btnDeposito.Text = "Deposito";
+            btnDeposito.UseVisualStyleBackColor = false;
+            btnDeposito.Click += btnDeposito_Click;
+            // 
             // FrmMain
             // 
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(1367, 829);
+            Controls.Add(btnDeposito);
             Controls.Add(btnCerrar);
             Controls.Add(btnPagos);
             Controls.Add(btnSolicitud);
@@ -166,5 +181,6 @@
         private Button btnSolicitud;
         private Button btnPagos;
         private Button btnCerrar;
+        private Button btnDeposito;
     }
 }

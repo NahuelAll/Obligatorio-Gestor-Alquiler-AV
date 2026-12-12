@@ -59,7 +59,7 @@ namespace AVManager.Desktop.Equipos
                 int anio = (int)numAnio.Value;
                 EstadoEquipo estado = (EstadoEquipo)cbxEstado.SelectedValue;
                 TipoEquipo tipo = (TipoEquipo)cbxTipo.SelectedValue;
-                Deposito deposito = (Deposito)cbxDeposito.SelectedValue;
+                Deposito deposito = (Deposito)cbxDeposito.SelectedItem;
                 GrupoEquipo grupo = (GrupoEquipo)cbxGrupo.SelectedValue;
 
                 Equipo equipo = new Equipo()
@@ -78,10 +78,10 @@ namespace AVManager.Desktop.Equipos
                 gestorEquipo.AgregarEquipo(equipo);
                 formEquipos.MostrarEquipos();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
 
-                throw new Exception("No se pudo agregar el equipo");
+                throw new Exception("No se pudo agregar el equipo", ex);
             }
 
         }
