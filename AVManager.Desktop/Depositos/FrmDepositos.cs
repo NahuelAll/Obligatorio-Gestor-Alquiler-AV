@@ -49,7 +49,12 @@ namespace AVManager.Desktop.Depositos
         private void btnEliminarDeposito_Click(object sender, EventArgs e)
         {
             Deposito deposito = (Deposito) dgvDepositos.CurrentRow.DataBoundItem;
-            gestor.EliminarDeposito(deposito);
+
+            DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {deposito.Nombre}?", "Eliminar Equipo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if(result == DialogResult.Yes)
+                gestor.EliminarDeposito(deposito);
+
             MostrarDepositos();
         }
     }

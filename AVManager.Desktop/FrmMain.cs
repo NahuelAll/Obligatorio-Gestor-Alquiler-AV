@@ -1,13 +1,6 @@
 ﻿using AVManager.Desktop.Depositos;
 using AVManager.Desktop.Equipos;
 using AVManager.Desktop.Evento;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace AVManager.Desktop
 {

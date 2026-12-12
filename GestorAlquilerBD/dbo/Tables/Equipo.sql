@@ -9,7 +9,6 @@
     [Estado]      VARCHAR (50) NOT NULL,
     [Grupo]       VARCHAR (50) NOT NULL,
     [IdDeposito]  INT          NOT NULL,
-    [IdCompra]    INT          NOT NULL,
     PRIMARY KEY CLUSTERED ([IdEquipo] ASC),
     CHECK ([Anio]<=datepart(year,getdate())),
     FOREIGN KEY ([IdDeposito]) REFERENCES [dbo].[Deposito] ([IdDeposito]),
