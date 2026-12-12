@@ -1,6 +1,7 @@
 ﻿using AV.Data.Repositorios;
 using AV.Entities.Enumerators;
 using AV.LogicaNegocio;
+using AVManager.Desktop.Devolucion;
 using AVManager.Desktop.Pago;
 using System;
 using System.Collections.Generic;
@@ -92,6 +93,7 @@ namespace AVManager.Desktop.Contratacion
             AgregarColumna("ImporteTotal", "Importe", "N2");
             AgregarColumna("SaldoPendiente", "Saldo pendiente", "N2");
             AgregarBtnEnGrilla("Pagar");
+            AgregarBtnEnGrilla("Devolver");
 
             dgvContratos.DataSource = contrataciones;
         }
@@ -139,6 +141,17 @@ namespace AVManager.Desktop.Contratacion
                 case "btnPagar":
                     FrmAgregarPagos frmAgregarPagos = new FrmAgregarPagos(contratacion.Id);
                     frmAgregarPagos.ShowDialog();
+                    MostrarDatos();
+                    break;
+
+                case "btnDevolver":
+                    if (contratacion.Estado != "Aceptada" && contratacion.Estado != "Modificada")
+                    {
+                        MessageBox.Show("Solo se puede registrar la devolucion de contrataciones aceptadas o modificadas");
+                        return;
+                    }
+                    FrmDevolucion frmDevolucion = new FrmDevolucion(contratacion.Id);
+                    frmDevolucion.ShowDialog();
                     MostrarDatos();
                     break;
             }

@@ -64,6 +64,11 @@ namespace AVManager.Desktop
         private void btnDeposito_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new FrmDepositos());
-        }        
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmReporte());
+        }
     }
 }

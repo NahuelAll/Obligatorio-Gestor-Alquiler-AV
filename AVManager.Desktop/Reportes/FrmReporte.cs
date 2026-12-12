@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace AVManager.Desktop.Reportes
+namespace AVManager.Desktop
 {
-    public partial class FrmReporte : Form
+    public partial class frmReporte : Form
     {
-        public FrmReporte()
+        public frmReporte()
         {
             InitializeComponent();
         }
