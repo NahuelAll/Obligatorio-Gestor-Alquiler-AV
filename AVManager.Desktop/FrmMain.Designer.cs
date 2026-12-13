@@ -38,7 +38,6 @@
             btnCerrar = new Button();
             btnDeposito = new Button();
             btnContratacion = new Button();
-            btnReporte = new Button();
             SuspendLayout();
             // 
             // btnClientes
@@ -46,7 +45,7 @@
             btnClientes.BackColor = Color.PaleGreen;
             btnClientes.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClientes.ForeColor = SystemColors.ControlText;
-            btnClientes.Location = new Point(35, 223);
+            btnClientes.Location = new Point(35, 276);
             btnClientes.Name = "btnClientes";
             btnClientes.Size = new Size(187, 26);
             btnClientes.TabIndex = 4;
@@ -78,7 +77,7 @@
             btnEquipo.BackColor = Color.PaleGreen;
             btnEquipo.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEquipo.ForeColor = SystemColors.ControlText;
-            btnEquipo.Location = new Point(35, 358);
+            btnEquipo.Location = new Point(35, 411);
             btnEquipo.Name = "btnEquipo";
             btnEquipo.Size = new Size(187, 26);
             btnEquipo.TabIndex = 6;
@@ -91,7 +90,7 @@
             btnEvento.BackColor = Color.PaleGreen;
             btnEvento.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEvento.ForeColor = SystemColors.ControlText;
-            btnEvento.Location = new Point(35, 288);
+            btnEvento.Location = new Point(35, 341);
             btnEvento.Name = "btnEvento";
             btnEvento.Size = new Size(187, 26);
             btnEvento.TabIndex = 5;
@@ -104,7 +103,7 @@
             btnSolicitud.BackColor = Color.PaleGreen;
             btnSolicitud.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSolicitud.ForeColor = SystemColors.ControlText;
-            btnSolicitud.Location = new Point(35, 168);
+            btnSolicitud.Location = new Point(35, 221);
             btnSolicitud.Name = "btnSolicitud";
             btnSolicitud.Size = new Size(187, 26);
             btnSolicitud.TabIndex = 3;
@@ -117,7 +116,7 @@
             btnPagos.BackColor = Color.PaleGreen;
             btnPagos.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPagos.ForeColor = SystemColors.ControlText;
-            btnPagos.Location = new Point(35, 491);
+            btnPagos.Location = new Point(35, 544);
             btnPagos.Name = "btnPagos";
             btnPagos.Size = new Size(187, 26);
             btnPagos.TabIndex = 8;
@@ -143,7 +142,7 @@
             btnDeposito.BackColor = Color.PaleGreen;
             btnDeposito.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDeposito.ForeColor = SystemColors.ControlText;
-            btnDeposito.Location = new Point(35, 421);
+            btnDeposito.Location = new Point(35, 474);
             btnDeposito.Name = "btnDeposito";
             btnDeposito.Size = new Size(187, 26);
             btnDeposito.TabIndex = 7;
@@ -156,7 +155,7 @@
             btnContratacion.BackColor = Color.PaleGreen;
             btnContratacion.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnContratacion.ForeColor = SystemColors.ControlText;
-            btnContratacion.Location = new Point(35, 111);
+            btnContratacion.Location = new Point(35, 164);
             btnContratacion.Name = "btnContratacion";
             btnContratacion.Size = new Size(187, 26);
             btnContratacion.TabIndex = 2;
@@ -164,24 +163,10 @@
             btnContratacion.UseVisualStyleBackColor = false;
             btnContratacion.Click += btnContratacion_Click;
             // 
-            // btnReporte
-            // 
-            btnReporte.BackColor = Color.PaleGreen;
-            btnReporte.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnReporte.ForeColor = SystemColors.ControlText;
-            btnReporte.Location = new Point(35, 566);
-            btnReporte.Name = "btnReporte";
-            btnReporte.Size = new Size(187, 26);
-            btnReporte.TabIndex = 9;
-            btnReporte.Text = "Reportes";
-            btnReporte.UseVisualStyleBackColor = false;
-            btnReporte.Click += btnReporte_Click;
-            // 
             // FrmMain
             // 
             BackColor = Color.DarkSlateGray;
             ClientSize = new Size(1367, 829);
-            Controls.Add(btnReporte);
             Controls.Add(btnContratacion);
             Controls.Add(btnDeposito);
             Controls.Add(btnCerrar);
@@ -213,6 +198,5 @@
         private Button btnCerrar;
         private Button btnDeposito;
         private Button btnContratacion;
-        private Button btnReporte;
     }
 }

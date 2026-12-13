@@ -48,14 +48,22 @@ namespace AVManager.Desktop.Depositos
 
         private void btnEliminarDeposito_Click(object sender, EventArgs e)
         {
-            Deposito deposito = (Deposito) dgvDepositos.CurrentRow.DataBoundItem;
+            try
+            {
+                Deposito deposito = (Deposito)dgvDepositos.CurrentRow.DataBoundItem;
 
-            DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {deposito.Nombre}?", "Eliminar Equipo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {deposito.Nombre}?", "Eliminar Equipo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
-            if(result == DialogResult.Yes)
-                gestor.EliminarDeposito(deposito);
+                if (result == DialogResult.Yes)
+                    gestor.EliminarDeposito(deposito);
 
-            MostrarDepositos();
+                MostrarDepositos();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se ha podido eliminar el deposito, verificar que no haya un equipo vinculado al deposito", "eliminar Deposito", MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                throw new Exception("No se ha podido eliminar el deposito", ex);
+            }
         }
     }
 }

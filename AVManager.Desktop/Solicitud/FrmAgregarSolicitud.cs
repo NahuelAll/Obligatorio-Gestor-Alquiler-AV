@@ -75,27 +75,35 @@ namespace AVManager.Desktop.Solicitud
         }
         private void btnAgregarEquipo_Click(object sender, EventArgs e)
         {
-            AV.Entities.Equipo? equipo = cbxEquipo.SelectedItem as AV.Entities.Equipo;
-            if (equipo == null)
+            try
             {
-                MessageBox.Show("Selecciona un equipo");
-                return;
-            }
+                AV.Entities.Equipo? equipo = cbxEquipo.SelectedItem as AV.Entities.Equipo;
+                if (equipo == null)
+                {
+                    MessageBox.Show("Selecciona un equipo");
+                    return;
+                }
 
-            int cantidad = (int)nudCantidad.Value;
-            if (equipo.Grupo == GrupoEquipo.Individual && cantidad != 1)
-            {
-                MessageBox.Show("Los equipos individuales se piden de a 1 unidad");
-                return;
-            }
+                int cantidad = (int)nudCantidad.Value;
+                if (equipo.Grupo == GrupoEquipo.Individual && cantidad != 1)
+                {
+                    MessageBox.Show("Los equipos individuales se piden de a 1 unidad");
+                    return;
+                }
 
-            solicitud.Equipos.Add(new AV.Entities.SolicitudEquipo()
+                solicitud.Equipos.Add(new AV.Entities.SolicitudEquipo()
+                {
+                    IdEquipo = equipo.Id,
+                    NombreEquipo = equipo.Nombre,
+                    CantidadRequerida = (int)nudCantidad.Value
+                });
+                MostrarDatos();
+            }
+            catch (Exception ex)
             {
-                IdEquipo = equipo.Id,
-                NombreEquipo = equipo.Nombre,
-                CantidadRequerida = (int)nudCantidad.Value
-            });
-            MostrarDatos();
+
+                MessageBox.Show($"No se ha podido registrar el equipo: {ex.Message}","Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            }
         }
 
         private void btnQuitarEquipo_Click(object sender, EventArgs e)

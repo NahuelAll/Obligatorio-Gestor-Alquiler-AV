@@ -89,10 +89,10 @@ namespace AV.Data.Repositorios
 
                 comando.ExecuteNonQuery();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 conexiondb.Close();
-                throw new Exception("No se pudo Eliminar el Deposito");
+                throw new Exception("No se pudo Eliminar el Deposito", ex);
             }
             finally
             {
