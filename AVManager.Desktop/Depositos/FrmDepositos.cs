@@ -35,6 +35,11 @@ namespace AVManager.Desktop.Depositos
 
         private void btnModificarDeposito_Click(object sender, EventArgs e)
         {
+            if (dgvDepositos.CurrentRow == null)
+            {
+                MessageBox.Show("Selecciona un deposito");
+                return;
+            }
             Deposito deposito = (Deposito)dgvDepositos.CurrentRow.DataBoundItem;
             new FrmModificarDeposito(deposito, this).Show();
         }
@@ -50,6 +55,11 @@ namespace AVManager.Desktop.Depositos
         {
             try
             {
+                if (dgvDepositos.CurrentRow == null)
+                {
+                    MessageBox.Show("Selecciona un deposito");
+                    return;
+                }
                 Deposito deposito = (Deposito)dgvDepositos.CurrentRow.DataBoundItem;
 
                 DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {deposito.Nombre}?", "Eliminar Equipo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
@@ -62,7 +72,6 @@ namespace AVManager.Desktop.Depositos
             catch (Exception ex)
             {
                 MessageBox.Show("No se ha podido eliminar el deposito, verificar que no haya un equipo vinculado al deposito", "eliminar Deposito", MessageBoxButtons.OK,MessageBoxIcon.Warning);
-                throw new Exception("No se ha podido eliminar el deposito", ex);
             }
         }
     }

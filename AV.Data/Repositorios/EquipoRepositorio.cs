@@ -30,10 +30,10 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@ModeloEquip", equipo.Modelo);
                 comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
                 comando.Parameters.AddWithValue("@Anio", equipo.Anio);
-                comando.Parameters.AddWithValue("@Estado", equipo.Estado);
-                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@Estado", equipo.Estado.ToString());
+                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo.ToString());
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
-                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo.ToString());
                 comando.Parameters.AddWithValue("@Precio", equipo.Precio);
                 int idEquipo = (int)comando.ExecuteScalar();
                 
@@ -79,10 +79,10 @@ namespace AV.Data.Repositorios
                 comando.Parameters.AddWithValue("@ModeloEquip", equipo.Modelo);
                 comando.Parameters.AddWithValue("@MarcaEquip", equipo.Marca);
                 comando.Parameters.AddWithValue("@Anio", equipo.Anio);
-                comando.Parameters.AddWithValue("@Estado", equipo.Estado);
-                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo);
+                comando.Parameters.AddWithValue("@Estado", equipo.Estado.ToString());
+                comando.Parameters.AddWithValue("@TipoEquipo", equipo.Tipo.ToString());
                 comando.Parameters.AddWithValue("@IdDeposito", equipo.Deposito.Id);
-                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo);
+                comando.Parameters.AddWithValue("@Grupo", equipo.Grupo.ToString());
                 comando.Parameters.AddWithValue("@Precio", equipo.Precio);
                 comando.Parameters.AddWithValue("@IdEquipo", equipo.Id);
 
@@ -141,7 +141,7 @@ namespace AV.Data.Repositorios
             }
             catch (Exception ex)
             {
-                throw new Exception("No se pudo Eliminar el Deposito", ex);
+                throw new Exception("No se pudo Eliminar el Equipo", ex);
             }
             finally
             {

@@ -206,7 +206,7 @@ namespace AVManager.Desktop
             }
 
             FrmAgregarSolicitud frmAgregarSolicitud = new FrmAgregarSolicitud(solicitud);
-            frmAgregarSolicitud.Show();
+            frmAgregarSolicitud.ShowDialog();
             MostrarDatos();
         }
 

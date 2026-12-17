@@ -159,9 +159,6 @@ namespace AV.Data.Repositorios
                 string consulta = @"if exists (select 1 from Solicitud where IdCli = @IdCli)
                                     throw 81404, 'El cliente tiene solicitudes registradas.', 1;
 
-                                    if exists (select 1 from Valoracion where IdCli = @IdCli)
-                                    throw 81405, 'El cliente tiene valoraciones registradas.', 1;
-
                                     delete from Cliente_Particular
                                     where IdCli_P = @IdCli;
                                     

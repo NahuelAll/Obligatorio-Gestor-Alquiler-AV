@@ -50,9 +50,6 @@ namespace AV.Data.Repositorios
                 string consulta = @"if exists (select 1 from Solicitud where IdEvento = @Id)
                                     throw 71404, 'El evento tiene solicitudes registradas.', 1;
 
-                                    delete from Tecnico_Evento
-                                    where IdEvento = @Id;
-
                                     delete from Evento
                                     where IdEvento = @Id;";
 

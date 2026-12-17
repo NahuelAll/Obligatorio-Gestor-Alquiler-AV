@@ -48,20 +48,38 @@ namespace AVManager.Desktop
 
         private void btnModificar_Click(object sender, EventArgs e)
         {
+            if (dgvEquipos.CurrentRow == null)
+            {
+                MessageBox.Show("Selecciona un equipo");
+                return;
+            }
             Equipo equipo = (Equipo)dgvEquipos.CurrentRow.DataBoundItem;
             new FrmModificarEquipo(equipo, this).Show();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            if (dgvEquipos.CurrentRow == null)
+            {
+                MessageBox.Show("Selecciona un equipo");
+                return;
+            }
+
             Equipo equipo = (Equipo)dgvEquipos.CurrentRow.DataBoundItem;
-            
-            DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {equipo.Nombre}?","Eliminar Equipo",MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
-            
-            if (result == DialogResult.Yes)
+            DialogResult result = MessageBox.Show($"Seguro que quieres eliminar {equipo.Nombre}?", "Eliminar Equipo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (result == DialogResult.No)
+                return;
+            try
+            {
                 gestorEquipo.EliminarEquipo(equipo);
-                
-            MostrarEquipos();
+                MessageBox.Show("Se elimino el equipo correctamente");
+                MostrarEquipos();
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("No se elimino el equipo, revise que no este solicitado o en una contratacion " + ex.Message);
+            }
         }
     }
 }
