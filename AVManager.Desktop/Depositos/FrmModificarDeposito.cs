@@ -1,5 +1,6 @@
 ﻿using AV.Data.Repositorios;
 using AV.Entities;
+using AV.LogicaNegocio;
 using AV.Persistencia;
 using AV.Persistencia.Interfaces;
 using System;

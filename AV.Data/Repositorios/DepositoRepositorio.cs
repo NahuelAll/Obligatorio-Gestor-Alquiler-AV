@@ -143,48 +143,5 @@ namespace AV.Data.Repositorios
 
             return depositos; 
         }
-
-        //public Deposito ObtenerDepositoPorId(int id)
-        //{
-
-        //    int ID = id;
-
-        //    SqlConnection conexiondb = conexion.ObtenerConexion();
-
-        //    try
-        //    {
-        //        conexiondb.Open();
-
-        //        string consulta = @"select * from Deposito";
-
-        //        SqlCommand comando = new SqlCommand(consulta, conexiondb);
-
-        //        SqlDataReader lector = comando.ExecuteReader();
-
-        //        while (lector.Read())
-        //        {
-        //            Deposito deposito = new Deposito()
-        //            {
-        //                Id = lector.GetInt32(0),
-        //                Nombre = lector.GetString(1),
-        //                Telefono = lector.GetString(2),
-        //                Direccion = lector.GetString(3)
-        //            };
-
-        //            depositos.Add(deposito);
-        //        }
-        //    }
-        //    catch (Exception)
-        //    {
-        //        conexiondb.Close();
-        //        throw new Exception("No se ha podido retomar los datos de los depositos");
-        //    }
-        //    finally
-        //    {
-        //        conexiondb.Close();
-        //    }
-
-        //    return depositos;
-        //}
     }
 }

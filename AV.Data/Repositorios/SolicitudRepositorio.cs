@@ -218,6 +218,7 @@ namespace AV.Data.Repositorios
                 dataReader = comando.ExecuteReader();
                 if (!dataReader.Read())
                     throw new Exception("No se encontro el evento");
+
                 DateTime fechaInicio = dataReader.GetDateTime(0);
                 DateTime fechaFin = dataReader.GetDateTime(1);
                 dataReader.Close();
@@ -230,6 +231,7 @@ namespace AV.Data.Repositorios
                 dataReader = comando.ExecuteReader();
                 if (!dataReader.Read())
                     throw new Exception("No se encontro el equipo");
+
                 GrupoEquipo grupo = Enum.Parse<GrupoEquipo>(dataReader.GetString(0));
                 EstadoEquipo estado = Enum.Parse<EstadoEquipo>(dataReader.GetString(1), true);
                 dataReader.Close();
